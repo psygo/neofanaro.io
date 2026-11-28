@@ -322,7 +322,15 @@ function WikipediaTimeline() {
             ? "Um componente de linha do tempo para a Wikipédia"
             : "A Timeline Component for Wikipedia"}
         </p>
-        <Tags tags={["react", "typescript", "component"]} />
+        <Tags
+          tags={[
+            "wikipedia",
+            "lua",
+            "ai",
+            "web component",
+            "react",
+          ]}
+        />
       </div>
     </Link>
   )
