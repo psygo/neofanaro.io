@@ -79,6 +79,16 @@ export function GoHallOfFame({ article }: ArticleProps) {
           </ArticleLink>
           .
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          Check out the article about the{" "}
+          <ArticleLink
+            internal
+            href="/articles/wikipedia-timeline"
+          >
+            Wikipedia Timeline Component
+          </ArticleLink>
+          .
+        </ArticleBlockQuote>
         <ArticleImageWithLegend
           src="/articles/go-hall-of-fame/wikipedia_timeline.png"
           width={600}

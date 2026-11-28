@@ -54,6 +54,16 @@ export function WikipediaTimeline({
           asking myself why other websites, such as
           Wikipedia itself, didn&apos;t have one.
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          Checkout the{" "}
+          <ArticleLink
+            internal
+            href="/articles/go-hall-of-fame"
+          >
+            Go Hall of Fame
+          </ArticleLink>{" "}
+          article.
+        </ArticleBlockQuote>
         <ArticleImageWithLegend
           src="/articles/go-hall-of-fame/timeline_1.png"
           width={600}
