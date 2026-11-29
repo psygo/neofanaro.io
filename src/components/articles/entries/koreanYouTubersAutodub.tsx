@@ -54,7 +54,9 @@ export function KoreanYouTubersAutodub({
             Lee Hyunwook 이현욱 9p
           </ArticleLink>
           &apos;s channel. A Korean 9p offering us free
-          commentary is a real gift to be cherished.
+          commentary is a real gift to be cherished. He also
+          does have a membership tier, so, if possible, do
+          try to offer him some support!
         </ArticleParagraph>
         <ArticleTable>
           <ArticleTableHead>
@@ -106,6 +108,36 @@ export function KoreanYouTubersAutodub({
                 Commentary
               </ArticleTableCell>
               <ArticleTableCell>1p</ArticleTableCell>
+            </ArticleTableRow>
+            <ArticleTableRow>
+              <ArticleTableCell>프로연우</ArticleTableCell>
+              <ArticleTableCell>
+                <ArticleLink href="https://www.youtube.com/@%EB%B0%94%EB%91%91%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%EB%82%A8%EC%9E%90">
+                  @바둑알려주는남자
+                </ArticleLink>
+              </ArticleTableCell>
+              <ArticleTableCell className="text-center font-bold">
+                ✓
+              </ArticleTableCell>
+              <ArticleTableCell>
+                Commentary
+              </ArticleTableCell>
+              <ArticleTableCell>Unknown</ArticleTableCell>
+            </ArticleTableRow>
+            <ArticleTableRow>
+              <ArticleTableCell>프로연우</ArticleTableCell>
+              <ArticleTableCell>
+                <ArticleLink href="https://www.youtube.com/@%EC%B5%9C%EA%B3%A0%EC%9D%98%ED%95%9C%EC%88%98">
+                  @최고의한수
+                </ArticleLink>
+              </ArticleTableCell>
+              <ArticleTableCell className="text-center font-bold">
+                ✓
+              </ArticleTableCell>
+              <ArticleTableCell>
+                Commentary
+              </ArticleTableCell>
+              <ArticleTableCell>Unknown</ArticleTableCell>
             </ArticleTableRow>
             <ArticleTableRow>
               <ArticleTableCell>
@@ -206,12 +238,39 @@ export function KoreanYouTubersAutodub({
           </ArticleTableBody>
         </ArticleTable>
         <ArticleParagraph>
-          One channel which really puzzles me is{" "}
+          One channel which really makes me uncomfortable is{" "}
           <ArticleLink href="https://www.youtube.com/@%EA%B9%80%EC%84%B1%EB%A3%A1%EB%B0%94%EB%91%91%EB%9E%A9">
             Kim Seongryong 김성룡
           </ArticleLink>
-          &apos;s. I really don&apos;t know how he is able
-          to pump out so much high quality content.
+          &apos;s. Mr. Kim here is the former caster who was
+          accused of improper sexual abuse by{" "}
+          <ArticleLink href="https://senseis.xmp.net/?DianaKoszegi">
+            Diana Koszegi 2p
+          </ArticleLink>
+          , which had him eventually losing his commentator
+          position at Baduk TV. That case didn&apos;t get a
+          conclusive verdict as far as I know, but I have to
+          say his shaming tone on many of his videos does
+          make me wonder. It seems he takes a real pleasure
+          in shaming non-Korean players, and that might be
+          what gets him so many views. Besides that feature,
+          since he is not a pro, compared to Lee Hyunwook
+          9p, he is not as accurate with some variations.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          Likely the only channel which beats Kim Seongryong
+          in terms of output is{" "}
+          <ArticleLink href="https://www.youtube.com/@%EB%B0%94%EB%91%91%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%EB%82%A8%EC%9E%90">
+            @바둑알려주는남자
+          </ArticleLink>{" "}
+          (Baalnam) , which is composed of two people. Their
+          commentary is of really high quality and I highly
+          recommend it! They have a second channel,{" "}
+          <ArticleLink href="https://www.youtube.com/@%EC%B5%9C%EA%B3%A0%EC%9D%98%ED%95%9C%EC%88%98">
+            최고의한수
+          </ArticleLink>{" "}
+          (The Best Move), which focuses on the bigger
+          highlights.
         </ArticleParagraph>
       </ArticleSection>
     </Article>
