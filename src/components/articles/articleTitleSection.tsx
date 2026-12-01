@@ -90,7 +90,7 @@ export function ArticleSeriesLabel({
         e.stopPropagation()
         router.push(href)
       }}
-      className="neo:rounded-none neo:border-2 neo:border-black neo:bg-slate-200 neo:text-black neo:uppercase neo:dark:border-white neo:dark:bg-slate-800 neo:dark:text-white w-fit cursor-pointer self-start rounded-md border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 hover:bg-gray-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+      className="neo:rounded-none neo:border-2 neo:border-black neo:bg-slate-200 neo:text-black neo:uppercase neo:dark:border-white neo:dark:bg-slate-800 neo:dark:text-white w-fit cursor-pointer self-start rounded-md border border-gray-300 bg-gray-100 px-1.5 py-0.5 text-xs font-semibold text-gray-700 hover:bg-gray-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
     >
       {localizedText(series.titleEn, series.titlePt, lang)}
     </button>
