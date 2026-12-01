@@ -10,34 +10,27 @@ import {
 } from "@types"
 
 import { getCurrentPlayer } from "@server/auth/session"
-import {
-  db,
-  articlesTable,
-  articleVotesTable,
-  seriesTable,
-} from "@db"
+import { getSeriesByArticleIds } from "@server/utils/articleSeries"
+import { db, articlesTable, articleVotesTable } from "@db"
 
 export async function get_article(path: string) {
   try {
     const rows = await db
-      .select({
-        article: articlesTable,
-        series: seriesTable,
-      })
+      .select()
       .from(articlesTable)
-      .leftJoin(
-        seriesTable,
-        eq(articlesTable.seriesId, seriesTable.id),
-      )
       .where(eq(articlesTable.path, path))
       .limit(1)
 
-    const row = rows.first()
-    if (!row) return undefined
+    const article = rows.first()
+    if (!article) return undefined
+
+    const seriesMap = await getSeriesByArticleIds([
+      article.id,
+    ])
 
     return {
-      ...row.article,
-      series: row.series,
+      ...article,
+      series: seriesMap.get(article.id) ?? [],
     } as ArticleFromDb
   } catch (e) {
     console.error(e)
@@ -102,11 +95,6 @@ export async function get_articles(
         views: articlesTable.views,
         tags: articlesTable.tags,
         draft: articlesTable.draft,
-        series: {
-          slug: seriesTable.slug,
-          titleEn: seriesTable.titleEn,
-          titlePt: seriesTable.titlePt,
-        },
         upvotes,
         downvotes,
         myVote,
@@ -116,19 +104,22 @@ export async function get_articles(
         articleVotesTable,
         eq(articleVotesTable.articleId, articlesTable.id),
       )
-      .leftJoin(
-        seriesTable,
-        eq(articlesTable.seriesId, seriesTable.id),
-      )
       .where(condition)
-      .groupBy(articlesTable.id, seriesTable.id)
+      .groupBy(articlesTable.id)
       .orderBy(
         direction === "asc"
           ? asc(sortColumn)
           : desc(sortColumn),
       )
 
-    return articles as ArticleWithVotes[]
+    const seriesMap = await getSeriesByArticleIds(
+      articles.map((article) => article.id),
+    )
+
+    return articles.map((article) => ({
+      ...article,
+      series: seriesMap.get(article.id) ?? [],
+    })) as ArticleWithVotes[]
   } catch (e) {
     console.error(e)
   }

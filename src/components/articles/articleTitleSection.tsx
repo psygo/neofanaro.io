@@ -1,3 +1,5 @@
+import { useRouter } from "next/navigation"
+
 import { ArticleSeries, WithReactChildren } from "@types"
 
 import { useLang } from "@hooks"
@@ -70,11 +72,46 @@ export function ArticleSeriesLabel({
   series,
 }: ArticleSeriesLabelProps) {
   const lang = useLang()
+  const router = useRouter()
+
+  const href =
+    lang === "en"
+      ? `/articles/series/${series.slug}`
+      : `/articles/series/${series.slug}?lang=${lang}`
 
   return (
-    <p className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+    <button
+      type="button"
+      // Nested inside <ArticleCard>'s own <Link>, so a plain <a>
+      // here would be invalid HTML — this intercepts the click
+      // before it bubbles up to the card's navigation.
+      onClick={(e) => {
+        e.preventDefault()
+        e.stopPropagation()
+        router.push(href)
+      }}
+      className="neo:rounded-none neo:border-2 neo:border-black neo:bg-slate-200 neo:text-black neo:uppercase neo:dark:border-white neo:dark:bg-slate-800 neo:dark:text-white w-fit cursor-pointer self-start rounded-md border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 hover:bg-gray-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+    >
       {localizedText(series.titleEn, series.titlePt, lang)}
-    </p>
+    </button>
+  )
+}
+
+type ArticleSeriesLabelsProps = {
+  series: ArticleSeries[]
+}
+
+export function ArticleSeriesLabels({
+  series,
+}: ArticleSeriesLabelsProps) {
+  if (series.length === 0) return null
+
+  return (
+    <div className="flex w-fit flex-wrap gap-2">
+      {series.map((s) => (
+        <ArticleSeriesLabel key={s.slug} series={s} />
+      ))}
+    </div>
   )
 }
 

@@ -16,7 +16,7 @@ import { ArticleWidthSlider } from "./articleWidthSlider"
 import {
   ArticleDate,
   ArticleLangs,
-  ArticleSeriesLabel,
+  ArticleSeriesLabels,
   ArticleTags,
   ArticleTitle,
   ArticleTitleSection,
@@ -102,8 +102,10 @@ export function Article({
         </div>
         <ArticleViews views={article.views || 0} />
         <ArticleDate date={new Date(article.date)} />
-        {article.series && (
-          <ArticleSeriesLabel series={article.series} />
+        {article.series.length > 0 && (
+          <div className="pb-1">
+            <ArticleSeriesLabels series={article.series} />
+          </div>
         )}
         <div className="flex flex-wrap items-center gap-3">
           <ArticleTags tags={article.tags} />

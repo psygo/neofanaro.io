@@ -18,7 +18,7 @@ import { VoteButtons } from "./voteButtons"
 import {
   ArticleDate,
   ArticleLangs,
-  ArticleSeriesLabel,
+  ArticleSeriesLabels,
   ArticleTags,
   ArticleViews,
 } from "./articleTitleSection"
@@ -72,9 +72,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
           />
           <div className="relative flex min-w-0 flex-1 flex-col gap-3">
             <ArticleTitle>{title}</ArticleTitle>
-            {post.series && (
-              <ArticleSeriesLabel series={post.series} />
-            )}
+            <ArticleSeriesLabels series={post.series} />
             <div className="flex flex-wrap items-center gap-3">
               <ArticleViews
                 views={post.views}

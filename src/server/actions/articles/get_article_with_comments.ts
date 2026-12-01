@@ -8,13 +8,13 @@ import {
 } from "@types"
 
 import { getCurrentPlayer } from "@server/auth/session"
+import { getSeriesByArticleIds } from "@server/utils/articleSeries"
 import {
   db,
   articlesTable,
   commentsTable,
   commentVotesTable,
   players,
-  seriesTable,
 } from "@db"
 
 export async function get_article_with_comments(
@@ -22,21 +22,18 @@ export async function get_article_with_comments(
 ): Promise<ArticleWithComments | undefined> {
   try {
     const [row] = await db
-      .select({
-        article: articlesTable,
-        series: seriesTable,
-      })
+      .select()
       .from(articlesTable)
-      .leftJoin(
-        seriesTable,
-        eq(articlesTable.seriesId, seriesTable.id),
-      )
       .where(eq(articlesTable.path, path))
       .limit(1)
 
     if (!row) return undefined
 
-    const article = { ...row.article, series: row.series }
+    const seriesMap = await getSeriesByArticleIds([row.id])
+    const article = {
+      ...row,
+      series: seriesMap.get(row.id) ?? [],
+    }
 
     const currentPlayer = await getCurrentPlayer()
 

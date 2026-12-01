@@ -35,25 +35,21 @@ export const articlesTable = pgTable(
     views: integer().notNull().default(0),
     tags: json().notNull().default([]),
     draft: boolean().notNull().default(true),
-    seriesId: integer("series_id"),
   },
   (table) => [uniqueIndex("path_idx").on(table.path)],
 )
 
 export const articlesRelations = relations(
   articlesTable,
-  ({ one, many }) => ({
+  ({ many }) => ({
     comments: many(commentsTable),
     votes: many(articleVotesTable),
-    series: one(seriesTable, {
-      fields: [articlesTable.seriesId],
-      references: [seriesTable.id],
-    }),
+    articleSeries: many(articleSeriesArticlesTable),
   }),
 )
 
 export const seriesTable = pgTable(
-  "series",
+  "article_series",
   {
     id: serial().primaryKey(),
     slug: text().notNull(),
@@ -68,7 +64,39 @@ export const seriesTable = pgTable(
 export const seriesRelations = relations(
   seriesTable,
   ({ many }) => ({
-    articles: many(articlesTable),
+    articleSeries: many(articleSeriesArticlesTable),
+  }),
+)
+
+// An article can belong to more than one series (e.g. a Tesuji
+// Encyclopedia transcription that's also a Go Book), hence a join
+// table rather than a single series_id FK on articles.
+export const articleSeriesArticlesTable = pgTable(
+  "article_series_articles",
+  {
+    id: serial().primaryKey(),
+    articleId: integer("article_id").notNull(),
+    seriesId: integer("series_id").notNull(),
+  },
+  (table) => [
+    uniqueIndex("article_series_articles_idx").on(
+      table.articleId,
+      table.seriesId,
+    ),
+  ],
+)
+
+export const articleSeriesArticlesRelations = relations(
+  articleSeriesArticlesTable,
+  ({ one }) => ({
+    article: one(articlesTable, {
+      fields: [articleSeriesArticlesTable.articleId],
+      references: [articlesTable.id],
+    }),
+    series: one(seriesTable, {
+      fields: [articleSeriesArticlesTable.seriesId],
+      references: [seriesTable.id],
+    }),
   }),
 )
 

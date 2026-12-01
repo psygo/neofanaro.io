@@ -5,12 +5,8 @@ import { and, desc, eq, sql, type SQL } from "drizzle-orm"
 import { ArticleWithVotes } from "@types"
 
 import { getCurrentPlayer } from "@server/auth/session"
-import {
-  db,
-  articlesTable,
-  articleVotesTable,
-  seriesTable,
-} from "@db"
+import { getSeriesByArticleIds } from "@server/utils/articleSeries"
+import { db, articlesTable, articleVotesTable } from "@db"
 
 const ARTICLES_PER_CATEGORY = 3
 
@@ -51,11 +47,6 @@ async function get_most_viewed(
       views: articlesTable.views,
       tags: articlesTable.tags,
       draft: articlesTable.draft,
-      series: {
-        slug: seriesTable.slug,
-        titleEn: seriesTable.titleEn,
-        titlePt: seriesTable.titlePt,
-      },
       upvotes,
       downvotes,
       myVote,
@@ -65,21 +56,24 @@ async function get_most_viewed(
       articleVotesTable,
       eq(articleVotesTable.articleId, articlesTable.id),
     )
-    .leftJoin(
-      seriesTable,
-      eq(articlesTable.seriesId, seriesTable.id),
-    )
     .where(
       and(
         eq(articlesTable.draft, false),
         categoryCondition,
       ),
     )
-    .groupBy(articlesTable.id, seriesTable.id)
+    .groupBy(articlesTable.id)
     .orderBy(desc(articlesTable.views))
     .limit(ARTICLES_PER_CATEGORY)
 
-  return articles as ArticleWithVotes[]
+  const seriesMap = await getSeriesByArticleIds(
+    articles.map((article) => article.id),
+  )
+
+  return articles.map((article) => ({
+    ...article,
+    series: seriesMap.get(article.id) ?? [],
+  })) as ArticleWithVotes[]
 }
 
 export async function get_popular_articles_by_category(): Promise<PopularArticlesByCategory> {

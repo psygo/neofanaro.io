@@ -22,7 +22,7 @@ export type ArticleFromDb = {
   views: number
   tags: string[]
   draft: boolean
-  series: ArticleSeries | null
+  series: ArticleSeries[]
 }
 
 export type ArticleWithVotes = ArticleFromDb & VoteSummary
@@ -34,4 +34,8 @@ export type ArticleWithComments = ArticleFromDb & {
 
 export type ArticleProps = {
   article: ArticleWithComments
+}
+
+export type SeriesWithArticles = ArticleSeries & {
+  articles: ArticleWithVotes[]
 }

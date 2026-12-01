@@ -176,6 +176,20 @@
       "when": 1796130689992,
       "tag": "0024_bent_flatman",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796132333035,
+      "tag": "0025_rename_series_to_article_series",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796133338697,
+      "tag": "0026_article_series_many_to_many",
+      "breakpoints": true
     }
   ]
 }
