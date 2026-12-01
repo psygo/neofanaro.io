@@ -1,6 +1,7 @@
-import { WithReactChildren } from "@types"
+import { ArticleSeries, WithReactChildren } from "@types"
 
 import { useLang } from "@hooks"
+import { localizedText } from "@utils"
 
 export function ArticleTitleSection({
   children,
@@ -59,6 +60,22 @@ export function ArticleDate({
   )
 
   return <h6 className={className}>{formattedDate}</h6>
+}
+
+type ArticleSeriesLabelProps = {
+  series: ArticleSeries
+}
+
+export function ArticleSeriesLabel({
+  series,
+}: ArticleSeriesLabelProps) {
+  const lang = useLang()
+
+  return (
+    <p className="text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+      {localizedText(series.titleEn, series.titlePt, lang)}
+    </p>
+  )
 }
 
 export function ArticleTag({

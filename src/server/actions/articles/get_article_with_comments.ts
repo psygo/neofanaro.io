@@ -14,19 +14,29 @@ import {
   commentsTable,
   commentVotesTable,
   players,
+  seriesTable,
 } from "@db"
 
 export async function get_article_with_comments(
   path: string,
 ): Promise<ArticleWithComments | undefined> {
   try {
-    const [article] = await db
-      .select()
+    const [row] = await db
+      .select({
+        article: articlesTable,
+        series: seriesTable,
+      })
       .from(articlesTable)
+      .leftJoin(
+        seriesTable,
+        eq(articlesTable.seriesId, seriesTable.id),
+      )
       .where(eq(articlesTable.path, path))
       .limit(1)
 
-    if (!article) return undefined
+    if (!row) return undefined
+
+    const article = { ...row.article, series: row.series }
 
     const currentPlayer = await getCurrentPlayer()
 

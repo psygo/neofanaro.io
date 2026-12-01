@@ -3,6 +3,12 @@ import type { Player } from "@server/auth/session"
 import { CommentWithAuthor } from "./comment"
 import { VoteSummary } from "./vote"
 
+export type ArticleSeries = {
+  slug: string
+  titleEn: string
+  titlePt: string
+}
+
 export type ArticleFromDb = {
   id: number
   path: string
@@ -16,6 +22,7 @@ export type ArticleFromDb = {
   views: number
   tags: string[]
   draft: boolean
+  series: ArticleSeries | null
 }
 
 export type ArticleWithVotes = ArticleFromDb & VoteSummary

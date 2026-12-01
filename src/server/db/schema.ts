@@ -35,15 +35,40 @@ export const articlesTable = pgTable(
     views: integer().notNull().default(0),
     tags: json().notNull().default([]),
     draft: boolean().notNull().default(true),
+    seriesId: integer("series_id"),
   },
   (table) => [uniqueIndex("path_idx").on(table.path)],
 )
 
 export const articlesRelations = relations(
   articlesTable,
-  ({ many }) => ({
+  ({ one, many }) => ({
     comments: many(commentsTable),
     votes: many(articleVotesTable),
+    series: one(seriesTable, {
+      fields: [articlesTable.seriesId],
+      references: [seriesTable.id],
+    }),
+  }),
+)
+
+export const seriesTable = pgTable(
+  "series",
+  {
+    id: serial().primaryKey(),
+    slug: text().notNull(),
+    titleEn: text("title_en").notNull(),
+    titlePt: text("title_pt").notNull(),
+  },
+  (table) => [
+    uniqueIndex("series_slug_idx").on(table.slug),
+  ],
+)
+
+export const seriesRelations = relations(
+  seriesTable,
+  ({ many }) => ({
+    articles: many(articlesTable),
   }),
 )
 

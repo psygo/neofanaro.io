@@ -169,6 +169,13 @@
       "when": 1793366059052,
       "tag": "0023_milky_mandrill",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796130689992,
+      "tag": "0024_bent_flatman",
+      "breakpoints": true
     }
   ]
 }

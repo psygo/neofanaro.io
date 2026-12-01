@@ -10,17 +10,35 @@ import {
 } from "@types"
 
 import { getCurrentPlayer } from "@server/auth/session"
-import { db, articlesTable, articleVotesTable } from "@db"
+import {
+  db,
+  articlesTable,
+  articleVotesTable,
+  seriesTable,
+} from "@db"
 
 export async function get_article(path: string) {
   try {
-    const article = await db
-      .select()
+    const rows = await db
+      .select({
+        article: articlesTable,
+        series: seriesTable,
+      })
       .from(articlesTable)
+      .leftJoin(
+        seriesTable,
+        eq(articlesTable.seriesId, seriesTable.id),
+      )
       .where(eq(articlesTable.path, path))
       .limit(1)
 
-    return article.first() as ArticleFromDb
+    const row = rows.first()
+    if (!row) return undefined
+
+    return {
+      ...row.article,
+      series: row.series,
+    } as ArticleFromDb
   } catch (e) {
     console.error(e)
   }
@@ -84,6 +102,11 @@ export async function get_articles(
         views: articlesTable.views,
         tags: articlesTable.tags,
         draft: articlesTable.draft,
+        series: {
+          slug: seriesTable.slug,
+          titleEn: seriesTable.titleEn,
+          titlePt: seriesTable.titlePt,
+        },
         upvotes,
         downvotes,
         myVote,
@@ -93,8 +116,12 @@ export async function get_articles(
         articleVotesTable,
         eq(articleVotesTable.articleId, articlesTable.id),
       )
+      .leftJoin(
+        seriesTable,
+        eq(articlesTable.seriesId, seriesTable.id),
+      )
       .where(condition)
-      .groupBy(articlesTable.id)
+      .groupBy(articlesTable.id, seriesTable.id)
       .orderBy(
         direction === "asc"
           ? asc(sortColumn)
