@@ -15,6 +15,7 @@ import {
   ArticleImageWithLegend,
   ImageLegend,
   ArticleQuote,
+  ArticleBlockQuote,
 } from "../articleContent"
 
 export function BestGamesOf2026({ article }: ArticleProps) {
@@ -198,7 +199,7 @@ export function BestGamesOf2026({ article }: ArticleProps) {
         </ArticleSubSection>
         <ArticleSubSection>
           <ArticleSubSectionTitle>
-            Li Weiqing 9p vs Byun Sangil 9p &mdash; Samsung
+            Li Qincheng 9p vs Byun Sangil 9p &mdash; Samsung
             Cup - Final - Game 3
           </ArticleSubSectionTitle>
           <ArticleParagraph>
@@ -238,10 +239,22 @@ export function BestGamesOf2026({ article }: ArticleProps) {
             All that said, as Go Games Series&apos;s
             Jiangqiu Chen emphasizes, it looks more and more
             as if this behavior is actually a psychological
-            impediment or limitation for Li Weiqing 9p,
+            impediment or limitation for Li Qincheng 9p,
             maybe he has extreme difficulties to be able to
             focus for long stretches of time.
           </ArticleParagraph>
+          <ArticleBlockQuote>
+            Another player who had similar issues was{" "}
+            <ArticleLink href="https://senseis.xmp.net/?XieKe">
+              Xie Ke 9p
+            </ArticleLink>
+            , who lost the prestigious{" "}
+            <ArticleLink href="https://senseis.xmp.net/?IngCup">
+              Ing Cup
+            </ArticleLink>{" "}
+            to Ichiriki Ryo 9p in 2024, while having plenty
+            of time on the clock.
+          </ArticleBlockQuote>
           <ArticleParagraph>
             And I guess I&apos;m on the same boat, since I
             also played a move in an important game while
@@ -256,19 +269,19 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           </ArticleParagraph>
           <ArticleYouTubeIframe
             src="https://www.youtube.com/embed/dAR8K40-GdA"
-            title="Baduk TV - Li Weiqing 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
+            title="Baduk TV - Li Qincheng 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
           />
           <ArticleYouTubeIframe
             src="https://www.youtube.com/embed/ENC4KWGDbVE"
-            title="Lee Hyunwook - Li Weiqing 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
+            title="Lee Hyunwook - Li Qincheng 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
           />
           <ArticleYouTubeIframe
             src="https://www.youtube.com/embed/YwMLi4x8Fho"
-            title="Go Games Series - Li Weiqing 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
+            title="Go Games Series - Li Qincheng 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
           />
           <ArticleAiSenseiIframe
             src="https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/11116c83-aa4c-4037-9a68-5cb2de8c87d3?move=116"
-            title="Baduk TV - Li Weiqing 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
+            title="Baduk TV - Li Qincheng 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
             move={84}
           />
         </ArticleSubSection>
