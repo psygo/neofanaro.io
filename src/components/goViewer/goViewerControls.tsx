@@ -1,5 +1,7 @@
 "use client"
 
+import { useRef } from "react"
+
 import { useGoViewer } from "./goViewerContext"
 
 // Sized off the shared <GoViewer>'s own container width (`cqw`, see
@@ -8,7 +10,7 @@ import { useGoViewer } from "./goViewerContext"
 // — capped at a comfortable tap-target size on a wide board, down to
 // a smaller one once the container (and so the board) gets tight.
 const buttonClasses =
-  "flex h-[clamp(1.625rem,9cqw,2rem)] w-[clamp(1.625rem,9cqw,2rem)] cursor-pointer items-center justify-center rounded-md text-slate-700 transition duration-150 hover:bg-slate-200 active:bg-slate-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:bg-transparent dark:text-slate-300 dark:hover:bg-slate-700 dark:active:bg-slate-600"
+  "flex h-[clamp(1.625rem,9cqw,2rem)] w-[clamp(1.625rem,9cqw,2rem)] cursor-pointer items-center justify-center rounded-md text-slate-700 transition duration-150 outline-none hover:bg-slate-200 active:bg-slate-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:bg-transparent dark:text-slate-300 dark:hover:bg-slate-700 dark:active:bg-slate-600"
 const moveCounterClasses =
   "min-w-[2rem] px-1 text-center text-[clamp(0.75rem,3.4cqw,0.875rem)] font-semibold text-slate-700 tabular-nums dark:text-slate-300"
 const buttonIconTextClasses =
@@ -153,6 +155,22 @@ export function GoViewerControls({
   const atStart = moveNumber === 0
   const atEnd = moveNumber === totalMoves
 
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  // A clicked nav button can become `disabled` right after acting
+  // (e.g. stepping back to move 0 disables "Previous move"), and a
+  // disabled element can't hold focus — the browser drops focus
+  // instead of handing it anywhere else, which would silently kill
+  // the keydown handler below. Re-focusing this always-enabled
+  // container after every click keeps arrow-key nav alive no matter
+  // which button the current move count disables.
+  function runAndKeepFocus(action: () => void) {
+    return () => {
+      action()
+      containerRef.current?.focus()
+    }
+  }
+
   return (
     // Two rows, always — nav on top, move-numbers/pass/reset below —
     // rather than a single row that only wraps once the viewport
@@ -163,14 +181,36 @@ export function GoViewerControls({
     // `dia-diagram` counter <GoViewerLegend> relies on and breaks
     // "Dia. N." numbering across sibling diagrams.
     <div
-      className={`mx-auto flex max-w-full flex-col items-center gap-[clamp(0.125rem,1cqw,0.25rem)] rounded-lg p-1 dark:bg-slate-950 ${className}`}
+      ref={containerRef}
+      tabIndex={-1}
+      className={`mx-auto flex max-w-full flex-col items-center gap-[clamp(0.125rem,1cqw,0.25rem)] rounded-lg p-1 outline-none dark:bg-slate-950 ${className}`}
       style={{ containerType: "inline-size" }}
+      // Keyboard nav only kicks in once a control button has been
+      // clicked and so holds focus — this handler fires from that
+      // focused button bubbling up, never from the page at large,
+      // so it can't hijack arrow keys elsewhere with multiple
+      // diagrams on the same page.
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault()
+          if (!atStart) {
+            if (e.shiftKey) jumpBack(jumpSteps)
+            else stepBack()
+          }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault()
+          if (!atEnd) {
+            if (e.shiftKey) jumpForward(jumpSteps)
+            else stepForward()
+          }
+        }
+      }}
     >
       <div className="flex items-center gap-[clamp(0.125rem,1cqw,0.25rem)]">
         <button
           type="button"
           title="Go to start"
-          onClick={goToStart}
+          onClick={runAndKeepFocus(goToStart)}
           disabled={atStart}
           className={buttonClasses}
         >
@@ -179,7 +219,9 @@ export function GoViewerControls({
         <button
           type="button"
           title={`Back ${jumpSteps} moves`}
-          onClick={() => jumpBack(jumpSteps)}
+          onClick={runAndKeepFocus(() =>
+            jumpBack(jumpSteps),
+          )}
           disabled={atStart}
           className={buttonClasses}
         >
@@ -188,7 +230,7 @@ export function GoViewerControls({
         <button
           type="button"
           title="Previous move"
-          onClick={stepBack}
+          onClick={runAndKeepFocus(stepBack)}
           disabled={atStart}
           className={buttonClasses}
         >
@@ -200,7 +242,7 @@ export function GoViewerControls({
         <button
           type="button"
           title="Next move"
-          onClick={stepForward}
+          onClick={runAndKeepFocus(stepForward)}
           disabled={atEnd}
           className={buttonClasses}
         >
@@ -209,7 +251,9 @@ export function GoViewerControls({
         <button
           type="button"
           title={`Forward ${jumpSteps} moves`}
-          onClick={() => jumpForward(jumpSteps)}
+          onClick={runAndKeepFocus(() =>
+            jumpForward(jumpSteps),
+          )}
           disabled={atEnd}
           className={buttonClasses}
         >
@@ -218,7 +262,7 @@ export function GoViewerControls({
         <button
           type="button"
           title="Go to end"
-          onClick={goToEnd}
+          onClick={runAndKeepFocus(goToEnd)}
           disabled={atEnd}
           className={buttonClasses}
         >
@@ -233,7 +277,7 @@ export function GoViewerControls({
               ? "Hide move numbers"
               : "Show move numbers"
           }
-          onClick={toggleShowMoveNumbers}
+          onClick={runAndKeepFocus(toggleShowMoveNumbers)}
           className={buttonClasses}
         >
           <MoveNumbersIcon />
@@ -241,7 +285,7 @@ export function GoViewerControls({
         <button
           type="button"
           title="Pass"
-          onClick={pass}
+          onClick={runAndKeepFocus(pass)}
           className={buttonClasses}
         >
           <PassIcon />
@@ -249,7 +293,7 @@ export function GoViewerControls({
         <button
           type="button"
           title="Reset"
-          onClick={reset}
+          onClick={runAndKeepFocus(reset)}
           className={buttonClasses}
         >
           <ResetIcon />
