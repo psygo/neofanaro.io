@@ -969,7 +969,7 @@ export function GoViewerBoard({
                         ? whiteStoneColor
                         : blackStoneColor
                     }
-                    strokeWidth={1.25}
+                    strokeWidth={1.75}
                   />
                 )
               )}
