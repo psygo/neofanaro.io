@@ -1,6 +1,11 @@
 "use client"
 
-import { useLayoutEffect, useRef, useState } from "react"
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import { preload } from "react-dom"
 
 import { useTheme } from "next-themes"
@@ -19,6 +24,10 @@ import {
   goViewerKayaTheme,
   resolveGoViewerTheme,
 } from "./goViewerTheme"
+import {
+  GoViewerResizeHandles,
+  type GoViewerResizeAxis,
+} from "./goViewerResizeHandles"
 
 const defaultCellSize = 32
 const defaultPadding = 20
@@ -31,6 +40,13 @@ const defaultWhiteStoneBorderColor = "#161616"
 // Standard Go column lettering skips "I" (too easily confused with
 // "1"/"J" historically) — A..H, then J..
 const columnLetters = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
+
+// Bounds for the manual resize handles below — loose enough to
+// shrink a diagram down to barely-legible or blow it up past any
+// article's own column width, since the handles are themselves
+// bounded by how far a reader will actually bother dragging.
+const minResizePx = 100
+const maxResizePx = 1200
 
 function hoshiPoints(
   size: number,
@@ -416,6 +432,15 @@ export function GoViewerBoard({
     loadId,
   } = useGoViewer()
 
+  // A manual drag always overrides whatever width/height/size this
+  // board would otherwise resolve to below — set once a resize
+  // handle is used, and from then on the source of truth for this
+  // board's rendered size.
+  const [userSize, setUserSize] = useState<{
+    width: number
+    height: number
+  } | null>(null)
+
   // An explicit `width`/`height`/`size` on the board itself always
   // wins; otherwise falls back to the shared <GoViewer width={...}>
   // (see its own doc) — same aspect-preserving behavior as if that
@@ -434,7 +459,8 @@ export function GoViewerBoard({
     region !== undefined &&
     sizeProp === undefined &&
     widthOverride === undefined &&
-    heightOverride === undefined
+    heightOverride === undefined &&
+    userSize === null
   const size = sizeProp ?? (region ? 400 : undefined)
 
   // `true` is the same as the unset default, so it still follows the
@@ -459,6 +485,73 @@ export function GoViewerBoard({
     row: number
     col: number
   } | null>(null)
+
+  const svgRef = useRef<SVGSVGElement>(null)
+  const resizeDrag = useRef<{
+    startX: number
+    startY: number
+    startWidth: number
+    startHeight: number
+    axis: GoViewerResizeAxis
+  } | null>(null)
+
+  useEffect(() => {
+    function onMouseMove(e: MouseEvent) {
+      const drag = resizeDrag.current
+      if (!drag) return
+      const deltaX = e.clientX - drag.startX
+      const deltaY = e.clientY - drag.startY
+      const startAspect = drag.startWidth / drag.startHeight
+      const axisCount =
+        (drag.axis.dx !== 0 ? 1 : 0) +
+        (drag.axis.dy !== 0 ? 1 : 0)
+      // Both a vertical and a horizontal drag grow the very same
+      // "size" — a Go grid's cells have to stay square, so an edge
+      // handle scales both dimensions together rather than letting
+      // width/height drift independently (which would stretch the
+      // grid into rectangular cells). A vertical delta is converted
+      // into its width-equivalent via the aspect ratio so every
+      // handle feels equally sensitive to drag distance.
+      const widthDelta =
+        (drag.axis.dx * deltaX +
+          drag.axis.dy * deltaY * startAspect) /
+        axisCount
+      const newWidth = Math.min(
+        maxResizePx,
+        Math.max(minResizePx, drag.startWidth + widthDelta),
+      )
+      setUserSize({
+        width: newWidth,
+        height: newWidth / startAspect,
+      })
+    }
+    function onMouseUp() {
+      resizeDrag.current = null
+    }
+    document.addEventListener("mousemove", onMouseMove)
+    document.addEventListener("mouseup", onMouseUp)
+    return () => {
+      document.removeEventListener("mousemove", onMouseMove)
+      document.removeEventListener("mouseup", onMouseUp)
+    }
+  }, [])
+
+  function startResize(
+    axis: GoViewerResizeAxis,
+    e: React.MouseEvent,
+  ) {
+    e.preventDefault()
+    e.stopPropagation()
+    const rect = svgRef.current?.getBoundingClientRect()
+    if (!rect) return
+    resizeDrag.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      startWidth: rect.width,
+      startHeight: rect.height,
+      axis,
+    }
+  }
 
   const visibleRegion: BoardRegion = region ?? {
     minRow: 0,
@@ -566,6 +659,13 @@ export function GoViewerBoard({
     svgWidth = naturalWidth
     svgHeight = naturalHeight
   }
+  // A manual drag always wins over whatever the props above resolved
+  // to, the same way dragging a native <img>'s resize handle would
+  // override its own width/height attributes.
+  if (userSize) {
+    svgWidth = userSize.width
+    svgHeight = userSize.height
+  }
   // With none of `size`/`width`/`height` given, the board stretches
   // to fill its container (an article's own width, typically) rather
   // than capping at its own intrinsic pixel size — the container is
@@ -574,7 +674,8 @@ export function GoViewerBoard({
   const hasExplicitSize =
     size !== undefined ||
     widthOverride !== undefined ||
-    heightOverride !== undefined
+    heightOverride !== undefined ||
+    userSize !== null
 
   const lineLeft =
     pixelX(cols[0]) - (hasCutLeft ? cutOverhang : 0)
@@ -758,173 +859,199 @@ export function GoViewerBoard({
     ))
   })
 
+  const maxWidthStyle = usesDefaultPartialWidth
+    ? undefined
+    : hasExplicitSize
+      ? `${svgWidth}px`
+      : "100%"
+
   return (
-    <svg
-      role="img"
-      aria-label={`Go board, ${boardSize}x${boardSize}`}
-      viewBox={`0 0 ${naturalWidth} ${naturalHeight}`}
-      width={svgWidth}
-      height={svgHeight}
-      className={`rounded-sm ${usesDefaultPartialWidth ? "max-w-87.5 sm:max-w-100" : ""} ${className}`}
-      style={{
-        backgroundColor,
-        backgroundImage: backgroundImage
-          ? `url(${backgroundImage})`
-          : undefined,
-        backgroundSize: "cover",
-        // `width`/`height`/`size` set the board's max render size,
-        // not a fixed one — same convention as <GoDiagram>'s own
-        // `width`/`height` props — so it still shrinks to fit a
-        // viewport narrower than that, rather than overflowing or
-        // forcing horizontal scroll.
-        width: "100%",
-        height: "auto",
-        // `usesDefaultPartialWidth` is capped via the responsive
-        // `max-w-*` classes above instead — an inline `maxWidth`
-        // here would always win over them regardless of viewport.
-        maxWidth: usesDefaultPartialWidth
-          ? undefined
-          : hasExplicitSize
-            ? `${svgWidth}px`
-            : "100%",
-      }}
+    <div
+      className={`relative w-full ${usesDefaultPartialWidth ? "max-w-87.5 sm:max-w-100" : ""}`}
+      style={{ maxWidth: maxWidthStyle }}
     >
-      {horizontalSegments}
-      {verticalSegments}
+      <svg
+        ref={svgRef}
+        role="img"
+        aria-label={`Go board, ${boardSize}x${boardSize}`}
+        viewBox={`0 0 ${naturalWidth} ${naturalHeight}`}
+        width={svgWidth}
+        height={svgHeight}
+        className={`rounded-sm ${className}`}
+        style={{
+          backgroundColor,
+          backgroundImage: backgroundImage
+            ? `url(${backgroundImage})`
+            : undefined,
+          backgroundSize: "cover",
+          // `width`/`height`/`size` set the board's max render size,
+          // not a fixed one — same convention as <GoDiagram>'s own
+          // `width`/`height` props — so it still shrinks to fit a
+          // viewport narrower than that, rather than overflowing or
+          // forcing horizontal scroll.
+          width: "100%",
+          height: "auto",
+          display: "block",
+        }}
+      >
+        {horizontalSegments}
+        {verticalSegments}
 
-      {hoshiPoints(boardSize)
-        .filter(
-          (point) =>
-            point.row >= visibleRegion.minRow &&
-            point.row <= visibleRegion.maxRow &&
-            point.col >= visibleRegion.minCol &&
-            point.col <= visibleRegion.maxCol &&
-            !hasLabelGap(point.row, point.col),
-        )
-        .map((point) => (
-          <circle
-            key={`hoshi-${point.row}-${point.col}`}
-            cx={pixelX(point.col)}
-            cy={pixelY(point.row)}
-            r={cellSize * 0.09}
-            fill={gridColor}
-          />
-        ))}
-
-      {showCoordinates &&
-        cols.map((col) => (
-          <CenteredText
-            key={`coord-col-${col}`}
-            x={pixelX(col)}
-            y={lineBottom + coordinatePadding}
-            fontFamily={fontFamily}
-            fontSize={cellSize * 0.56}
-            fill={gridColor}
-          >
-            {colLabel(col)}
-          </CenteredText>
-        ))}
-      {showCoordinates &&
-        rows.map((row) => (
-          <CenteredText
-            key={`coord-row-${row}`}
-            x={lineLeft - coordinatePadding}
-            y={pixelY(row)}
-            fontFamily={fontFamily}
-            fontSize={cellSize * 0.56}
-            fill={gridColor}
-          >
-            {rowLabel(row)}
-          </CenteredText>
-        ))}
-
-      {rows.map((row) =>
-        cols.map((col) => {
-          const stone = board[row][col]
-          const isLastMove =
-            lastMove?.row === row && lastMove?.col === col
-          const isKoPoint =
-            koPoint?.row === row && koPoint?.col === col
-          const moveNumber = moveNumberAt[`${row},${col}`]
-          const captured = showCapturedStones
-            ? capturedStoneAt.get(`${row},${col}`)
-            : undefined
-          const displayStone =
-            stone ?? captured?.color ?? null
-          const displayMoveNumber =
-            moveNumber ?? captured?.moveNumber
-          const label = labels.find(
-            (candidate) =>
-              candidate.row === row &&
-              candidate.col === col &&
-              candidate.moveIndex === viewIndex,
+        {hoshiPoints(boardSize)
+          .filter(
+            (point) =>
+              point.row >= visibleRegion.minRow &&
+              point.row <= visibleRegion.maxRow &&
+              point.col >= visibleRegion.minCol &&
+              point.col <= visibleRegion.maxCol &&
+              !hasLabelGap(point.row, point.col),
           )
+          .map((point) => (
+            <circle
+              key={`hoshi-${point.row}-${point.col}`}
+              cx={pixelX(point.col)}
+              cy={pixelY(point.row)}
+              r={cellSize * 0.09}
+              fill={gridColor}
+            />
+          ))}
 
-          return (
-            <g key={`point-${row}-${col}`}>
-              {displayStone === "B" &&
-                (blackStoneImage ? (
-                  <image
-                    href={blackStoneImage}
-                    x={pixelX(col) - stoneRadius}
-                    y={pixelY(row) - stoneRadius}
-                    width={stoneRadius * 2}
-                    height={stoneRadius * 2}
-                  />
-                ) : (
-                  <circle
-                    cx={pixelX(col)}
-                    cy={pixelY(row)}
-                    r={stoneRadius}
-                    fill={blackStoneColor}
-                    stroke={blackStoneBorderColor}
-                    strokeWidth={
-                      blackStoneBorderColor ? 1 : 0
-                    }
-                  />
-                ))}
-              {displayStone === "W" &&
-                (whiteStoneImage ? (
-                  <image
-                    href={whiteStoneImage}
-                    x={pixelX(col) - stoneRadius}
-                    y={pixelY(row) - stoneRadius}
-                    width={stoneRadius * 2}
-                    height={stoneRadius * 2}
-                  />
-                ) : (
-                  <circle
-                    cx={pixelX(col)}
-                    cy={pixelY(row)}
-                    r={stoneRadius}
-                    fill={whiteStoneColor}
-                    stroke={whiteStoneBorderColor}
-                    strokeWidth={
-                      whiteStoneBorderColor ? 1 : 0
-                    }
-                  />
-                ))}
-              {displayStone && label ? (
-                markShapes[label.text] ? (
-                  <PointMark
-                    x={pixelX(col)}
-                    y={pixelY(row)}
-                    radius={stoneRadius * 0.66}
-                    stroke={
-                      displayStone === "B"
-                        ? whiteStoneColor
-                        : blackStoneColor
-                    }
-                    shape={markShapes[label.text]}
-                  />
-                ) : (
+        {showCoordinates &&
+          cols.map((col) => (
+            <CenteredText
+              key={`coord-col-${col}`}
+              x={pixelX(col)}
+              y={lineBottom + coordinatePadding}
+              fontFamily={fontFamily}
+              fontSize={cellSize * 0.56}
+              fill={gridColor}
+            >
+              {colLabel(col)}
+            </CenteredText>
+          ))}
+        {showCoordinates &&
+          rows.map((row) => (
+            <CenteredText
+              key={`coord-row-${row}`}
+              x={lineLeft - coordinatePadding}
+              y={pixelY(row)}
+              fontFamily={fontFamily}
+              fontSize={cellSize * 0.56}
+              fill={gridColor}
+            >
+              {rowLabel(row)}
+            </CenteredText>
+          ))}
+
+        {rows.map((row) =>
+          cols.map((col) => {
+            const stone = board[row][col]
+            const isLastMove =
+              lastMove?.row === row && lastMove?.col === col
+            const isKoPoint =
+              koPoint?.row === row && koPoint?.col === col
+            const moveNumber = moveNumberAt[`${row},${col}`]
+            const captured = showCapturedStones
+              ? capturedStoneAt.get(`${row},${col}`)
+              : undefined
+            const displayStone =
+              stone ?? captured?.color ?? null
+            const displayMoveNumber =
+              moveNumber ?? captured?.moveNumber
+            const label = labels.find(
+              (candidate) =>
+                candidate.row === row &&
+                candidate.col === col &&
+                candidate.moveIndex === viewIndex,
+            )
+
+            return (
+              <g key={`point-${row}-${col}`}>
+                {displayStone === "B" &&
+                  (blackStoneImage ? (
+                    <image
+                      href={blackStoneImage}
+                      x={pixelX(col) - stoneRadius}
+                      y={pixelY(row) - stoneRadius}
+                      width={stoneRadius * 2}
+                      height={stoneRadius * 2}
+                    />
+                  ) : (
+                    <circle
+                      cx={pixelX(col)}
+                      cy={pixelY(row)}
+                      r={stoneRadius}
+                      fill={blackStoneColor}
+                      stroke={blackStoneBorderColor}
+                      strokeWidth={
+                        blackStoneBorderColor ? 1 : 0
+                      }
+                    />
+                  ))}
+                {displayStone === "W" &&
+                  (whiteStoneImage ? (
+                    <image
+                      href={whiteStoneImage}
+                      x={pixelX(col) - stoneRadius}
+                      y={pixelY(row) - stoneRadius}
+                      width={stoneRadius * 2}
+                      height={stoneRadius * 2}
+                    />
+                  ) : (
+                    <circle
+                      cx={pixelX(col)}
+                      cy={pixelY(row)}
+                      r={stoneRadius}
+                      fill={whiteStoneColor}
+                      stroke={whiteStoneBorderColor}
+                      strokeWidth={
+                        whiteStoneBorderColor ? 1 : 0
+                      }
+                    />
+                  ))}
+                {displayStone && label ? (
+                  markShapes[label.text] ? (
+                    <PointMark
+                      x={pixelX(col)}
+                      y={pixelY(row)}
+                      radius={stoneRadius * 0.66}
+                      stroke={
+                        displayStone === "B"
+                          ? whiteStoneColor
+                          : blackStoneColor
+                      }
+                      shape={markShapes[label.text]}
+                    />
+                  ) : (
+                    <CenteredText
+                      x={pixelX(col)}
+                      y={pixelY(row)}
+                      fontFamily={fontFamily}
+                      fontSize={shrinkForMultiDigit(
+                        stoneRadius * 1.15,
+                        label.text,
+                      )}
+                      fontWeight="bold"
+                      fill={
+                        displayStone === "B"
+                          ? whiteStoneColor
+                          : blackStoneColor
+                      }
+                    >
+                      {label.text}
+                    </CenteredText>
+                  )
+                ) : showMoveNumbers &&
+                  displayStone &&
+                  displayMoveNumber &&
+                  displayMoveNumber >= fromNumber ? (
                   <CenteredText
                     x={pixelX(col)}
                     y={pixelY(row)}
                     fontFamily={fontFamily}
                     fontSize={shrinkForMultiDigit(
                       stoneRadius * 1.15,
-                      label.text,
+                      displayMoveNumber,
                     )}
                     fontWeight="bold"
                     fill={
@@ -933,124 +1060,106 @@ export function GoViewerBoard({
                         : blackStoneColor
                     }
                   >
-                    {label.text}
+                    {displayMoveNumber}
                   </CenteredText>
-                )
-              ) : showMoveNumbers &&
-                displayStone &&
-                displayMoveNumber &&
-                displayMoveNumber >= fromNumber ? (
-                <CenteredText
-                  x={pixelX(col)}
-                  y={pixelY(row)}
-                  fontFamily={fontFamily}
-                  fontSize={shrinkForMultiDigit(
-                    stoneRadius * 1.15,
-                    displayMoveNumber,
-                  )}
-                  fontWeight="bold"
-                  fill={
-                    displayStone === "B"
-                      ? whiteStoneColor
-                      : blackStoneColor
-                  }
-                >
-                  {displayMoveNumber}
-                </CenteredText>
-              ) : (
-                isLastMove && (
-                  <circle
-                    cx={pixelX(col)}
-                    cy={pixelY(row)}
-                    r={stoneRadius * 0.35}
-                    fill="none"
-                    stroke={
-                      stone === "B"
-                        ? whiteStoneColor
-                        : blackStoneColor
-                    }
-                    strokeWidth={1.75}
-                  />
-                )
-              )}
-              {isKoPoint && !displayStone && (
-                <circle
-                  cx={pixelX(col)}
-                  cy={pixelY(row)}
-                  r={stoneRadius * 0.25}
-                  fill={gridColor}
-                  opacity={0.5}
-                />
-              )}
-              {label &&
-                !displayStone &&
-                (markShapes[label.text] ? (
-                  <PointMark
-                    x={pixelX(col)}
-                    y={pixelY(row)}
-                    radius={offStoneMarkRadius}
-                    stroke={blackStoneColor}
-                    shape={markShapes[label.text]}
-                    centerInBackdrop
-                  />
                 ) : (
-                  <CenteredText
-                    x={pixelX(col)}
-                    y={pixelY(row)}
-                    fontFamily={fontFamily}
-                    fontSize={shrinkForMultiDigit(
-                      cellSize * 0.56,
-                      label.text,
-                    )}
-                    fontWeight="bold"
-                    fill={blackStoneColor}
-                  >
-                    {label.text}
-                  </CenteredText>
-                ))}
-              {interactive &&
-                !stone &&
-                hoveredPoint?.row === row &&
-                hoveredPoint?.col === col && (
+                  isLastMove && (
+                    <circle
+                      cx={pixelX(col)}
+                      cy={pixelY(row)}
+                      r={stoneRadius * 0.35}
+                      fill="none"
+                      stroke={
+                        stone === "B"
+                          ? whiteStoneColor
+                          : blackStoneColor
+                      }
+                      strokeWidth={1.75}
+                    />
+                  )
+                )}
+                {isKoPoint && !displayStone && (
                   <circle
                     cx={pixelX(col)}
                     cy={pixelY(row)}
-                    r={stoneRadius}
-                    fill={
-                      toMove === "B"
-                        ? blackStoneColor
-                        : whiteStoneColor
-                    }
-                    opacity={0.35}
-                    pointerEvents="none"
+                    r={stoneRadius * 0.25}
+                    fill={gridColor}
+                    opacity={0.5}
                   />
                 )}
-              {interactive && (
-                <rect
-                  x={pixelX(col) - cellSize / 2}
-                  y={pixelY(row) - cellSize / 2}
-                  width={cellSize}
-                  height={cellSize}
-                  fill="transparent"
-                  className="cursor-pointer"
-                  onClick={() => handlePointClick(row, col)}
-                  onMouseEnter={() =>
-                    setHoveredPoint({ row, col })
-                  }
-                  onMouseLeave={() =>
-                    setHoveredPoint((current) =>
-                      current?.row === row &&
-                      current?.col === col
-                        ? null
-                        : current,
-                    )
-                  }
-                />
-              )}
-            </g>
-          )
-        }),
-      )}
-    </svg>
+                {label &&
+                  !displayStone &&
+                  (markShapes[label.text] ? (
+                    <PointMark
+                      x={pixelX(col)}
+                      y={pixelY(row)}
+                      radius={offStoneMarkRadius}
+                      stroke={blackStoneColor}
+                      shape={markShapes[label.text]}
+                      centerInBackdrop
+                    />
+                  ) : (
+                    <CenteredText
+                      x={pixelX(col)}
+                      y={pixelY(row)}
+                      fontFamily={fontFamily}
+                      fontSize={shrinkForMultiDigit(
+                        cellSize * 0.56,
+                        label.text,
+                      )}
+                      fontWeight="bold"
+                      fill={blackStoneColor}
+                    >
+                      {label.text}
+                    </CenteredText>
+                  ))}
+                {interactive &&
+                  !stone &&
+                  hoveredPoint?.row === row &&
+                  hoveredPoint?.col === col && (
+                    <circle
+                      cx={pixelX(col)}
+                      cy={pixelY(row)}
+                      r={stoneRadius}
+                      fill={
+                        toMove === "B"
+                          ? blackStoneColor
+                          : whiteStoneColor
+                      }
+                      opacity={0.35}
+                      pointerEvents="none"
+                    />
+                  )}
+                {interactive && (
+                  <rect
+                    x={pixelX(col) - cellSize / 2}
+                    y={pixelY(row) - cellSize / 2}
+                    width={cellSize}
+                    height={cellSize}
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onClick={() =>
+                      handlePointClick(row, col)
+                    }
+                    onMouseEnter={() =>
+                      setHoveredPoint({ row, col })
+                    }
+                    onMouseLeave={() =>
+                      setHoveredPoint((current) =>
+                        current?.row === row &&
+                        current?.col === col
+                          ? null
+                          : current,
+                      )
+                    }
+                  />
+                )}
+              </g>
+            )
+          }),
+        )}
+      </svg>
+      <GoViewerResizeHandles onDragStart={startResize} />
+    </div>
   )
 }

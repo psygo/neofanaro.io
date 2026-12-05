@@ -6,6 +6,7 @@ import {
   ArticleSection,
   ArticleLink,
   ArticleYouTubeIframe,
+  ArticleBlockQuote,
 } from "../articleContent"
 import {
   ArticleTable,
@@ -27,11 +28,11 @@ export function ChineseYouTubersAutodub({
           YouTube&apos;s autodubbing has become impressively
           good. Now, we&apos;re starting to get access to
           high quality content created directly for CJK
-          audiences, but in English, or perhaps even other
+          audiences in English, or perhaps even other
           languages, if the channel&apos;s owner makes it
           available.
         </ArticleParagraph>
-        <ArticleParagraph>
+        <ArticleBlockQuote>
           Most creators can enable autodubbing in their
           settings, if YouTube hasn&apos;t enabled it
           automatically already. For older videos,{" "}
@@ -39,16 +40,16 @@ export function ChineseYouTubersAutodub({
             some requirements might need to be filled
           </ArticleLink>
           .
+        </ArticleBlockQuote>
+        <ArticleParagraph>
+          Most Chinese video content creators are probably
+          still locked to Youku or Bilibili, but we do find
+          some who manage to repost content to YouTube, and
+          some others who are natives from Taiwan, which do
+          have access to YouTube.
         </ArticleParagraph>
         <ArticleParagraph>
-          Most video content creators are probably locked to
-          Youku or Bilibili, but we do find some who manage
-          to repost content to YouTube, and some who are
-          natives from Taiwan, which do have access to
-          YouTube.
-        </ArticleParagraph>
-        <ArticleParagraph>
-          These past few days I was quite surprised at how
+          These past few weeks I was quite surprised at how
           few Go creators I knew in Chinese, namely{" "}
           <ArticleLink href="https://www.youtube.com/@teacherliugo">
             @teacherliugo
@@ -72,7 +73,7 @@ export function ChineseYouTubersAutodub({
               Channel&apos;s Handle
             </ArticleTableHeaderCell>
             <ArticleTableHeaderCell>
-              Has Autodubbing?
+              Autodubbing?
             </ArticleTableHeaderCell>
             <ArticleTableHeaderCell>
               Main Type of Content
@@ -225,8 +226,9 @@ export function ChineseYouTubersAutodub({
           <ArticleLink href="https://space.bilibili.com/en/271671622">
             棋手唐天源 (Tang Tianyuan)
           </ArticleLink>
-          , thanks to Alexandre Amaro 8d Fox. And, in
-          Korean, with autodubbing, I mostly only watch{" "}
+          , thanks once again to Alexandre Amaro 8d Fox.
+          And, in Korean, with autodubbing, I mostly only
+          watch{" "}
           <ArticleLink href="https://www.youtube.com/@leehyunwooktv">
             이현욱바둑TV[프로바둑9단] (Lee Hyunwook 9p)
           </ArticleLink>
@@ -253,8 +255,8 @@ export function ChineseYouTubersAutodub({
         </ArticleParagraph>
         <ArticleParagraph>
           I&apos;ll see if I can research more on the rest
-          of the CJK channels! Leave other channels in the
-          comments!
+          of the CJK channels! Leave your channel
+          recommendations in the comments!
         </ArticleParagraph>
       </ArticleSection>
     </Article>
