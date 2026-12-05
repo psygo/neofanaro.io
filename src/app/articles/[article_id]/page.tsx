@@ -47,6 +47,7 @@ import {
   TewariDelight2,
   TopBlunders,
   WhatIsGoAbout,
+  WikipediaBoardGameViewers,
   WikipediaTimeline,
   ZhangqiCheating,
 } from "@components/articles/entries/exports"
@@ -170,6 +171,8 @@ function whichArticle(
       return <WhatIsGoAbout article={post} />
     case "wikipedia-timeline":
       return <WikipediaTimeline article={post} />
+    case "wikipedia-board-game-viewers":
+      return <WikipediaBoardGameViewers article={post} />
     case "zhangqi-cheating":
       return <ZhangqiCheating article={post} />
     default:
