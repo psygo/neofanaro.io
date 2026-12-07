@@ -175,7 +175,7 @@ function YouTubeKbdNav({ starTotal }: RepoCardProps) {
 
   return (
     <GithubRepoCard
-      href="https://github.com/FanaroEngineering/youtube_kbd_nav"
+      href="https://github.com/psygo/youtube_kbd_nav"
       imageSrc="/software_work/yt_kbd_nav.svg"
       imageSize={90}
       title="YouTube Kbd Nav"

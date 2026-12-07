@@ -16,10 +16,7 @@ export async function get_software_work_github_stars(): Promise<SoftwareWorkGith
         "fast_immutable_collections",
       ),
       get_github_repo_stars("psygo", "tecnicas_de_go"),
-      get_github_repo_stars(
-        "FanaroEngineering",
-        "youtube_kbd_nav",
-      ),
+      get_github_repo_stars("psygo", "youtube_kbd_nav"),
     ])
 
   return { fic, tecnicasDeGo, youtubeKbdNav }

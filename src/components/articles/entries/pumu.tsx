@@ -37,7 +37,7 @@ export function Pumu({ article }: ArticleProps) {
           </ArticleLink>{" "}
           when I saw an interesting dark theme for gobans
           which reminded me of my{" "}
-          <ArticleLink href="https://github.com/FanaroEngineering/fanaro_sabaki_theme_collection">
+          <ArticleLink href="https://github.com/psygo/fanaro_sabaki_theme_collection">
             Sabaki Theme Collection
           </ArticleLink>
           , a repo I created in a couple of days many years
@@ -133,7 +133,7 @@ export function Pumu({ article }: ArticleProps) {
         <ArticleParagraph>
           If you&apos;re curious about how to package his
           themes for use in Sabaki, I suggest you use{" "}
-          <ArticleLink href="https://github.com/FanaroEngineering/fanaro_sabaki_theme_collection/tree/master/Bluish%20Purple%20Squared">
+          <ArticleLink href="https://github.com/psygo/fanaro_sabaki_theme_collection/tree/master/Bluish%20Purple%20Squared">
             one of my themes on my Sabaki Theme Collection
           </ArticleLink>{" "}
           as reference. In short, the CSS code is gonna look

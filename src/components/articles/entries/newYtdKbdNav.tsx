@@ -31,7 +31,7 @@ export function NewYtdKbdNav({ article }: ArticleProps) {
         </ArticleBlockQuote>
         <ArticleParagraph>
           After 5 years, I&apos;m finally updating my{" "}
-          <ArticleLink href="https://github.com/FanaroEngineering/youtube_kbd_nav">
+          <ArticleLink href="https://github.com/psygo/youtube_kbd_nav">
             YouTube Keyboard Navigation
           </ArticleLink>{" "}
           browser extension.
@@ -78,7 +78,7 @@ export function NewYtdKbdNav({ article }: ArticleProps) {
             The YouTube Kbd Nav logo.
           </ImageLegend>
         </ArticleImageWithLegend>
-        <ArticleGitHubReadme href="https://github.com/FanaroEngineering/youtube_kbd_nav" />
+        <ArticleGitHubReadme href="https://github.com/psygo/youtube_kbd_nav" />
       </ArticleSection>
     </Article>
   )
