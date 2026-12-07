@@ -99,6 +99,21 @@ export function ChineseYouTubersAutodub({
               <ArticleTableCell>9p</ArticleTableCell>
             </ArticleTableRow>
             <ArticleTableRow>
+              <ArticleTableCell>笑说围棋</ArticleTableCell>
+              <ArticleTableCell>
+                <ArticleLink href="https://www.youtube.com/@xiaoshuoweiqi">
+                  @xiaoshuoweiqi
+                </ArticleLink>
+              </ArticleTableCell>
+              <ArticleTableCell className="text-center font-bold">
+                ✓
+              </ArticleTableCell>
+              <ArticleTableCell>
+                Commentary
+              </ArticleTableCell>
+              <ArticleTableCell>Unknown</ArticleTableCell>
+            </ArticleTableRow>
+            <ArticleTableRow>
               <ArticleTableCell>
                 職業棋士劉建昌
               </ArticleTableCell>
