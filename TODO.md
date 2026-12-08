@@ -29,6 +29,11 @@
   - Dealing with the rules, then ataris, then second line basic patterns, etc.
   - Dealing with the clock is also another layer, I suppose.
   - Where am I in the layers?
+  - Some more notes:
+    - Categorical vs In-Categorical Thinking, for improvement
+    - If improvement is non-linear (typically sigma curves), then that implies jumps.
+    - Since improving in Go is ultimately reaching for excellence, and we also need jumps, that means we will need experiences which push us through hard and abruptly.
+    - That's why getting push-backs from teachers and friends on lackluster patterns we play is so essential.
 - [Tewari Delight #1](https://youtu.be/c3GU2td0To8)
 - [How many Go positions with 3-4, 3-3 and 4-4](https://chatgpt.com/share/6af31b46-5e38-83e8-a841-4eb0247108b1)
   - Much more complicated than expected.

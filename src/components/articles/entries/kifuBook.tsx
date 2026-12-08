@@ -5,9 +5,11 @@ import { ArticleProps } from "@types"
 import { Article } from "@components/articles/article"
 import {
   ArticleBlockQuote,
+  ArticleImageWithLegend,
   ArticleLink,
   ArticleParagraph,
   ArticleSection,
+  ImageLegend,
 } from "../articleContent"
 import { ArticlePDFViewer } from "@components/articles/articlePDFViewer"
 
@@ -46,6 +48,15 @@ export function KifuBook({ article }: ArticleProps) {
           </ArticleLink>
           .
         </ArticleParagraph>
+        <ArticleImageWithLegend
+          src="/articles/kifu-book/reader_index.png"
+          width={600}
+        >
+          <ImageLegend>
+            I&apos;ve also added a reader-editable index for
+            finding games more easily within the book.
+          </ImageLegend>
+        </ArticleImageWithLegend>
         <ArticleParagraph>
           One major benefit of doing things with code is the
           ease of editing and customizing. For example, if
