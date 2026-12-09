@@ -36,6 +36,7 @@ import {
   MinCJKForGo,
   MyFavoriteManga,
   NewYtdKbdNav,
+  ObsBadukCoordinates,
   OkaoigoAiArticles,
   OneYearInAsia,
   PostAiOpeningHierarchy,
@@ -149,6 +150,8 @@ function whichArticle(
       return <MyFavoriteManga article={post} />
     case "new-ytd-kbd-nav":
       return <NewYtdKbdNav article={post} />
+    case "obs-baduk-coordinates":
+      return <ObsBadukCoordinates article={post} />
     case "okaoigo-ai-articles":
       return <OkaoigoAiArticles article={post} />
     case "one-year-in-asia":
