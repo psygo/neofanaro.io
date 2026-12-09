@@ -17,7 +17,7 @@ export function Haengma4({ article }: ArticleProps) {
       <ArticleSection>
         <ArticleParagraph>
           A few months ago, I shared here{" "}
-          <ArticleLink href="/articles/haengma3">
+          <ArticleLink internal href="/articles/haengma3">
             my edition of Haengma 3
           </ArticleLink>
           . Now I share my edition of of the respective 4th
@@ -49,6 +49,13 @@ export function Haengma4({ article }: ArticleProps) {
           I actually do for what I&apos;m able to get for
           free and end up liking.{" "}
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          You can find the answers to all the problems{" "}
+          <ArticleLink href="https://drive.google.com/file/d/1dnAVBmcBz3dOtgxLYvJ6XPSf8XjQMRp7/view?usp=drive_link">
+            here
+          </ArticleLink>
+          .
+        </ArticleBlockQuote>
         <ArticleParagraph>
           And, if Joy School takes a note from many Western
           companies which struggled with piracy, then it
@@ -57,9 +64,9 @@ export function Haengma4({ article }: ArticleProps) {
           have known about them.
         </ArticleParagraph>
         <ArticleBlockQuote>
-          You can find the answers to all the problems{" "}
-          <ArticleLink href="https://drive.google.com/file/d/1dnAVBmcBz3dOtgxLYvJ6XPSf8XjQMRp7/view?usp=drive_link">
-            here
+          My book was programmatically created here:{" "}
+          <ArticleLink href="https://github.com/psygo/tsumego_workbooks">
+            @psygo/tsumego_workbooks
           </ArticleLink>
           .
         </ArticleBlockQuote>
