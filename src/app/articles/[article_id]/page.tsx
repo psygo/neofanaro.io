@@ -15,6 +15,7 @@ import {
   ChoChikunAuto,
   ChristmasTsumegos2026,
   DowonPairGo,
+  EyeSurgery,
   Gerentia,
   GobanWeb,
   GoHallOfFame,
@@ -105,6 +106,8 @@ function whichArticle(
       return <ChristmasTsumegos2026 article={post} />
     case "dowon-pairgo":
       return <DowonPairGo article={post} />
+    case "eye-surgery":
+      return <EyeSurgery article={post} />
     case "gerentia":
       return <Gerentia article={post} />
     case "goban-web":
