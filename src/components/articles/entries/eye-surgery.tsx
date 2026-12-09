@@ -4,6 +4,7 @@ import { ArticleProps } from "@types"
 
 import { Article } from "@components/articles/article"
 import {
+  ArticleBlockQuote,
   ArticleImageWithLegend,
   ArticleLink,
   ArticleParagraph,
@@ -17,8 +18,8 @@ export function EyeSurgery({ article }: ArticleProps) {
       <ArticleSection>
         <ArticleParagraph>
           As my eyes feel like bleeding, I write here in the
-          hopes I can prevent someone from going through the
-          same experience.
+          hopes I can prevent someone else from going
+          through the same experience.
         </ArticleParagraph>
         <ArticleParagraph>
           About 5 years ago, I finally managed to get rid of
@@ -27,23 +28,23 @@ export function EyeSurgery({ article }: ArticleProps) {
         </ArticleParagraph>
         <ArticleParagraph>
           The LASIK surgery I went through was a resounding
-          success, but my doctor never warned me about the
+          success, but my doctor never warned me about its
           side-effects, the most common and important of
           which being <em>dry eyes</em>.
         </ArticleParagraph>
         <ArticleParagraph>
           LASIK works by making a cut to your cornea and
           reshaping it, the new shape correcting your
-          vision. However, that cut damages many your nerves
-          responsible for lacrimation, meaning your eyes
-          will be way less aware they&apos;re dry. For most
-          people, and most of normal, natural human life,
-          this isn&apos;t an issue, but, since a lot of
-          modern life revolves around computers, this issue
-          could devolve into chronic dryness.
+          vision. However, that cut damages many of your
+          nerves responsible for lacrimation, meaning your
+          eyes will be way less aware when they&apos;re dry.
+          For most people, and most of normal, natural,
+          human life, this isn&apos;t an issue, but, since a
+          lot of modern life revolves around computers, this
+          problem could devolve into chronic dryness.
         </ArticleParagraph>
         <ArticleParagraph>
-          Being a programmer only makes this issue even
+          Being a programmer only makes the situation even
           harder to bear, although I typically don&apos;t
           experience it if all I do throughout the day is
           software development.
@@ -62,9 +63,10 @@ export function EyeSurgery({ article }: ArticleProps) {
           playing Go on a screen. And, no, this isn&apos;t
           about glare or contrast &mdash; though they are
           indeed a factor &mdash;, but about the combined
-          effects of us blinking 30-60% when on a screen and
-          LASIK&apos;s side-effects. And I would say I blink
-          way less than that when playing Go online.
+          effects of us blinking 30-60% less when on a
+          screen, plus LASIK&apos;s side-effects. And I
+          would say I blink way less than that when playing
+          Go online.
         </ArticleParagraph>
         <ArticleParagraph>
           You might be thinking I&apos;m talking about
@@ -78,24 +80,34 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleParagraph>
           For the past 3 months especially, I have been
           probably feeling some sort of dryness at least 80%
-          of the time, trying to lower the pain with a
-          variety of eye drops, and rest. It&apos;s been a
-          recurring seesaw of increasing pain for about 5
-          days, with me trying to recover in one or two
-          days, only to restart the cycle right after.{" "}
+          of the time, all the while trying to lower the
+          pain with a variety of eye drops, and rest.
+          It&apos;s been a recurring seesaw of increasing
+          pain for about 5 days, with me trying to recover
+          in the next one or two days, only to restart the
+          cycle right after.
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          <ArticleParagraph>
+            By the way, if you follow my videos and ever
+            wondered why the lighting on my is usually
+            pretty bad, that&apos;s mostly due to this
+            problem. Extra lights on my face have my eyes
+            drying much faster, and it hurts a lot.
+          </ArticleParagraph>
+        </ArticleBlockQuote>
         <ArticleParagraph>
           And, at least twice, things got so out of hand
           that even my eyesight felt damaged. That&apos;s
           because if your eyes reach the point of having
           almost no lubricant on them, your eyelids act as
-          almost sandpaper, scratching your cornea, blurring
-          your vision.
+          sandpaper, scratching your cornea, blurring your
+          vision.
         </ArticleParagraph>
         <ArticleParagraph>
           Now, try reading through complicated variations
-          while experiencing pain and struggling with your
-          vision. Sounds like fun.
+          while experiencing pain and struggling with even
+          seeing the where the stones are. Sounds like fun.
         </ArticleParagraph>
         <ArticleParagraph>
           Dry eyes were one of the reasons{" "}
@@ -104,11 +116,11 @@ export function EyeSurgery({ article }: ArticleProps) {
             href="/articles/one-year-in-asia"
           >
             I went to Asia to study Go
-          </ArticleLink>{" "}
-          even. I had many other reasons, but by being there
-          I was hoping to not need to play Go online, since
-          there are so many more players in that part of the
-          globe.
+          </ArticleLink>
+          . I had many other reasons trumping it for sure,
+          but by being there I was hoping to not need to
+          play Go online, since there are so many more
+          players in that part of the globe.
         </ArticleParagraph>
         <ArticleParagraph>
           For years, I just couldn&apos;t articulate this
@@ -144,8 +156,8 @@ export function EyeSurgery({ article }: ArticleProps) {
           Correcting my eyesight made me realize how much of
           a handicap being nearsighted really is, especially
           if you had a high prescription as I did &mdash;
-          mine was around -5. Playing sports is the usual
-          example people mention as an at least highly
+          mine was around -5 degrees. Playing sports is the
+          usual example people mention as an at least highly
           annoying aspect of not having perfect eyesight,
           but it is an actual everyday annoyance.
         </ArticleParagraph>
@@ -210,7 +222,7 @@ export function EyeSurgery({ article }: ArticleProps) {
           <ImageLegend>
             <ArticleLink href="https://senserobot.com/">
               SenseRobot
-            </ArticleLink>{" "}
+            </ArticleLink>
             , a physical robot which can play Go, among many
             other games.
           </ImageLegend>
@@ -228,9 +240,11 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleParagraph>
           At least now I am able to verbalize this problem
           to those who puzzled as to why I actually play and
-          practice way less than they expected. Getting one
-          hour of daily practice has been an actual physical
-          struggle, sadly.
+          practice way less than they expected &mdash;
+          I&apos;m not absolving myself for the other
+          reasons I do not play sometimes, there are plenty
+          others. Getting one hour of daily practice has
+          been an actual physical struggle, sadly.
         </ArticleParagraph>
         <ArticleParagraph>
           And I&apos;ll keep updating this article as I get

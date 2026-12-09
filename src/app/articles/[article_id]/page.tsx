@@ -21,6 +21,7 @@ import {
   GoHallOfFame,
   GoViewerTest,
   Haengma3,
+  Haengma4,
   HowManyGoPositions,
   IngCupSuicide,
   JapaneseYouTubersAutodub,
@@ -118,6 +119,8 @@ function whichArticle(
       return <GoViewerTest article={post} />
     case "haengma3":
       return <Haengma3 article={post} />
+    case "haengma4":
+      return <Haengma4 article={post} />
     case "how-many-go-positions":
       return <HowManyGoPositions article={post} />
     case "ing-cup-suicide":
