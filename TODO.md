@@ -6,6 +6,7 @@
   - Maybe both to the articles and home pages.
 - Timeline for my career.
   - I could even use what I developed for Wikipedia.
+- Referenced articles on each post, as an additional programmatic section at the end of each post.
 
 ## Bugs
 

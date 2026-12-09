@@ -26,9 +26,9 @@ export function Haengma4({ article }: ArticleProps) {
           it comes to the concept of haengma itself.
         </ArticleParagraph>
         <ArticleImageWithLegend
-          src="/articles/haengma4/haengma_4.png"
+          src="/articles/haengma4/haengma4.png"
           height={100}
-          width={225}
+          width={300}
           className="rounded-lg"
         >
           <ImageLegend>
@@ -39,6 +39,23 @@ export function Haengma4({ article }: ArticleProps) {
             .
           </ImageLegend>
         </ArticleImageWithLegend>
+        <ArticleParagraph>
+          Just one note about piracy and why I&apos;m
+          sharing the whole book... I do it because I&apos;m
+          huge fan of it first and foremost. And hopefully
+          through these posts people will be able to become
+          fans as well, and if they feel ethical, then they
+          will buy the product in the end. That&apos;s what
+          I actually do for what I&apos;m able to get for
+          free and end up liking.{" "}
+        </ArticleParagraph>
+        <ArticleParagraph>
+          And, if Joy School takes a note from many Western
+          companies which struggled with piracy, then it
+          would recognize this as helpful publicity,
+          otherwise pretty much nobody in the West would
+          have known about them.
+        </ArticleParagraph>
         <ArticleBlockQuote>
           You can find the answers to all the problems{" "}
           <ArticleLink href="https://drive.google.com/file/d/1dnAVBmcBz3dOtgxLYvJ6XPSf8XjQMRp7/view?usp=drive_link">
