@@ -216,15 +216,35 @@ export function EyeSurgery({ article }: ArticleProps) {
           again.
         </ArticleParagraph>
         <ArticleImageWithLegend
-          src="/articles/eye-surgery/sensebot.jpg"
+          src="/articles/eye-surgery/kittygo.webp"
           width={450}
         >
           <ImageLegend>
-            <ArticleLink href="https://senserobot.com/">
-              SenseRobot
+            <ArticleLink href="https://kittygo.kr/">
+              KittyGo
             </ArticleLink>
             , a physical robot which can play Go, among many
-            other games.
+            other games. KittyGo also has{" "}
+            <ArticleLink href="https://www.bibabaduk.online/">
+              BIBA
+            </ArticleLink>{" "}
+            &mdash; where I studied Go for 6 months in 2025,
+            during my{" "}
+            <ArticleLink
+              internal
+              href="/articles/one-year-in-asia"
+            >
+              one year in Asia
+            </ArticleLink>
+            , headed by{" "}
+            <ArticleLink href="https://senseis.xmp.net/?KimSeungChun">
+              Blackie 9p
+            </ArticleLink>{" "}
+            and{" "}
+            <ArticleLink href="https://en.wikipedia.org/wiki/Di%C3%A1na_K%C5%91szegi">
+              Diana Koszegi 2p
+            </ArticleLink>
+            , as its ambassador in South Korea.
           </ImageLegend>
         </ArticleImageWithLegend>
         <ArticleParagraph>
