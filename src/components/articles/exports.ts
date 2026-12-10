@@ -1,5 +1,3 @@
-export * from "./entries/exports"
-
 export * from "./goDiagram"
 export * from "./article"
 export * from "./articleCard"
