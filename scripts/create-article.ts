@@ -82,9 +82,9 @@ async function main() {
 
   mkdirSync(publicDir, { recursive: true })
 
-  const template = `"use client"
-
-import { ArticleProps } from "@types"
+  // Most entries are plain server components — only add "use client"
+  // once the article actually needs interactivity (state, handlers).
+  const template = `import { ArticleProps } from "@types"
 
 import { Article } from "@components/articles/article"
 import {

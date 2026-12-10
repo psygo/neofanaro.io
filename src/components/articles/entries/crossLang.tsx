@@ -12,7 +12,9 @@ export function CrossLang({ article }: ArticleProps) {
   return (
     <Article article={article}>
       <ArticleSection>
-        <ArticleParagraph>CrossLang - A crosswords app for all languages</ArticleParagraph>
+        <ArticleParagraph>
+          CrossLang - A crosswords app for all languages
+        </ArticleParagraph>
       </ArticleSection>
     </Article>
   )

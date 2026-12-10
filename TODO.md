@@ -2,14 +2,13 @@
 
 ## Priorities
 
-- Script for creating articles.
-- Add a new column for status.
-  - Move drafts and hidden posts to it.
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.
 - Timeline for my career.
   - I could even use what I developed for Wikipedia.
 - Referenced articles on each post, as an additional programmatic section at the end of each post.
+- Create RSS Feed for the website
+- Email newsletter
 
 ## Bugs
 
