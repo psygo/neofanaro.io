@@ -2,6 +2,9 @@
 
 ## Priorities
 
+- Script for creating articles.
+- Add a new column for status.
+  - Move drafts and hidden posts to it.
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.
 - Timeline for my career.
@@ -14,14 +17,10 @@
 
 ## Go
 
-- Haengma 4
-- How my Lasik surgery has limited my Go practice
+- Wikipedia Board Game Viewers Article
 - [Puyu Go App](https://puyogo.app/)
 - [When Pokemon Meets Go - igo9x9](https://igo9x9.github.io/sikatsu/?fbclid=IwZXh0bgNhZW0CMTEAAR25eianS882sdLzwENkpSJuYJxtONL7IR2elfehZkUJKNGV1HqLsQVM8hM_aem_ZmFrZWR1bW15MTZieXRlcw)
 - [Double Elephant's Jump](https://youtu.be/B90PL_TuWPo?t=418)
-- Best CJK YouTube Channels
-  - Chinese Go YouTubers (and Bilibili and Youkou).
-- Wikipedia Timeline Component
 - Tips for Crawling on the Second Line
   - 5 on the second line creates an eye.
   - [SJS vs Byun Sangil on the 2026 Samsung Cup Semifinal](https://youtu.be/NaiOxgP8BZE)
@@ -37,13 +36,6 @@
     - Since improving in Go is ultimately reaching for excellence, and we also need jumps, that means we will need experiences which push us through hard and abruptly.
     - That's why getting push-backs from teachers and friends on lackluster patterns we play is so essential.
 - [Tewari Delight #1](https://youtu.be/c3GU2td0To8)
-- [How many Go positions with 3-4, 3-3 and 4-4](https://chatgpt.com/share/6af31b46-5e38-83e8-a841-4eb0247108b1)
-  - Much more complicated than expected.
-- 2026 Games of the Year
-  - Mention my [Go - Reviews] and [Go - Pro Games] playlists.
-  1. [SJS vs Byun Sangil for the 2026 Samsung Cup](https://youtu.be/NaiOxgP8BZE)
-  2. [Fukuoka Kotaro vs Ichiriki](https://youtu.be/G_C3MC8B17w?list=PLMYMhzMuvitRTPetvlWIy4rUhQNkT1zmh)
-  3. [SJS vs Byun Sangil for the 2026 Korean National Team League](https://youtu.be/a45BnGx7UDM?list=PLeL-TssJiolY)
 
 ### Edits
 
@@ -57,7 +49,6 @@
 
 ## Software
 
-- OBS Plugin for Go Grid Coordinates
 - Aquarifolio
 - An article about my Go Viewer.
 - CrossLang

@@ -90,7 +90,7 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleBlockQuote>
           <ArticleParagraph>
             By the way, if you follow my videos and ever
-            wondered why the lighting on my is usually
+            wondered why the lighting on me is usually
             pretty bad, that&apos;s mostly due to this
             problem. Extra lights on my face have my eyes
             drying much faster, and it hurts a lot.
