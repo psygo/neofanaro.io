@@ -154,11 +154,11 @@ export async function get_analytics_overview(): Promise<AnalyticsOverview> {
             Number,
           ),
         published:
-          sql<number>`count(*) filter (where ${articlesTable.draft} = false)`.mapWith(
+          sql<number>`count(*) filter (where ${articlesTable.status} = 'published')`.mapWith(
             Number,
           ),
         drafts:
-          sql<number>`count(*) filter (where ${articlesTable.draft} = true)`.mapWith(
+          sql<number>`count(*) filter (where ${articlesTable.status} = 'draft')`.mapWith(
             Number,
           ),
       })

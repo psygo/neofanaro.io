@@ -3,6 +3,8 @@ import type { Player } from "@server/auth/session"
 import { CommentWithAuthor } from "./comment"
 import { VoteSummary } from "./vote"
 
+export type ArticleStatus = "published" | "draft" | "hidden"
+
 export type ArticleSeries = {
   slug: string
   titleEn: string
@@ -21,7 +23,7 @@ export type ArticleFromDb = {
   descriptionPt: string
   views: number
   tags: string[]
-  draft: boolean
+  status: ArticleStatus
   series: ArticleSeries[]
 }
 

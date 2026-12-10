@@ -1,6 +1,13 @@
 "use server"
 
-import { and, asc, desc, eq, sql } from "drizzle-orm"
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  sql,
+} from "drizzle-orm"
 
 import {
   ArticleFromDb,
@@ -44,22 +51,27 @@ export async function get_articles(
   direction: SortDirection = "desc",
 ): Promise<ArticleWithVotes[] | undefined> {
   try {
+    // "hidden" articles never show up in a listing, regardless of
+    // includeDrafts — they're only reachable by someone visiting their
+    // path directly.
     const draftCondition =
       includeDrafts === "only"
-        ? eq(articlesTable.draft, true)
+        ? eq(articlesTable.status, "draft")
         : includeDrafts
-          ? undefined
-          : eq(articlesTable.draft, false)
+          ? inArray(articlesTable.status, [
+              "published",
+              "draft",
+            ])
+          : eq(articlesTable.status, "published")
 
     const tagCondition =
       tags && tags.length > 0
         ? sql`${articlesTable.tags}::jsonb @> ${JSON.stringify(tags)}::jsonb`
         : undefined
 
-    const condition =
-      draftCondition && tagCondition
-        ? and(draftCondition, tagCondition)
-        : (draftCondition ?? tagCondition)
+    const condition = tagCondition
+      ? and(draftCondition, tagCondition)
+      : draftCondition
 
     const player = await getCurrentPlayer()
 
@@ -94,7 +106,7 @@ export async function get_articles(
         descriptionPt: articlesTable.descriptionPt,
         views: articlesTable.views,
         tags: articlesTable.tags,
-        draft: articlesTable.draft,
+        status: articlesTable.status,
         upvotes,
         downvotes,
         myVote,

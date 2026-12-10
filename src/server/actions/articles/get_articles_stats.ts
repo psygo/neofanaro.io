@@ -28,7 +28,7 @@ export async function get_articles_stats(): Promise<ArticlesStats> {
           ),
         })
         .from(articlesTable)
-        .where(eq(articlesTable.draft, false)),
+        .where(eq(articlesTable.status, "published")),
       db
         .select({
           totalNonArticleViews:

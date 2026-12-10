@@ -46,7 +46,7 @@ async function get_most_viewed(
       descriptionPt: articlesTable.descriptionPt,
       views: articlesTable.views,
       tags: articlesTable.tags,
-      draft: articlesTable.draft,
+      status: articlesTable.status,
       upvotes,
       downvotes,
       myVote,
@@ -58,7 +58,7 @@ async function get_most_viewed(
     )
     .where(
       and(
-        eq(articlesTable.draft, false),
+        eq(articlesTable.status, "published"),
         categoryCondition,
       ),
     )

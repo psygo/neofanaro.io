@@ -76,7 +76,7 @@ export async function get_series_with_articles(
         descriptionPt: articlesTable.descriptionPt,
         views: articlesTable.views,
         tags: articlesTable.tags,
-        draft: articlesTable.draft,
+        status: articlesTable.status,
         upvotes,
         downvotes,
         myVote,
@@ -89,7 +89,7 @@ export async function get_series_with_articles(
       .where(
         and(
           inArray(articlesTable.id, articleIds),
-          eq(articlesTable.draft, false),
+          eq(articlesTable.status, "published"),
         ),
       )
       .groupBy(articlesTable.id)

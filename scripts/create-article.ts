@@ -107,8 +107,8 @@ export function ${pascalCase}({ article }: ArticleProps) {
   console.log(`Created ${publicDir}`)
   console.log(`Created ${entryFile}`)
 
-  // All other columns (draft, tags, langs, date, etc.) keep the schema's
-  // own defaults — the article starts as an unpublished draft.
+  // All other columns (status, tags, langs, date, etc.) keep the schema's
+  // own defaults — the article starts out with "draft" status.
   await db
     .insert(articlesTable)
     .values({ path: slug, titleEn: title })

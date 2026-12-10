@@ -4,6 +4,7 @@ import {
   date,
   integer,
   json,
+  pgEnum,
   pgTable,
   real,
   serial,
@@ -15,6 +16,12 @@ import {
 function todayDate() {
   return new Date().toLocaleDateString("en-CA")
 }
+
+export const articleStatusEnum = pgEnum("article_status", [
+  "published",
+  "draft",
+  "hidden",
+])
 
 export const articlesTable = pgTable(
   "articles",
@@ -34,7 +41,7 @@ export const articlesTable = pgTable(
       .default(""),
     views: integer().notNull().default(0),
     tags: json().notNull().default([]),
-    draft: boolean().notNull().default(true),
+    status: articleStatusEnum().notNull().default("draft"),
   },
   (table) => [uniqueIndex("path_idx").on(table.path)],
 )
