@@ -49,7 +49,6 @@
 
 - Aquarifolio
 - An article about my Go Viewer.
-- CrossLang
 
 ## Others
 

@@ -191,7 +191,8 @@ export function EyeSurgery({ article }: ArticleProps) {
           usual example people mention as an at least highly
           annoying aspect of not having perfect eyesight,
           but it is an actual everyday annoyance. LASIK
-          opened up a new chapter in my life.
+          opened up a new chapter in my life, and for that I
+          will remain thankful.
         </ArticleParagraph>
         <ArticleParagraph>
           So, for a long time, I felt it was a no-brainer to
@@ -313,8 +314,8 @@ export function EyeSurgery({ article }: ArticleProps) {
           been an actual physical struggle, sadly.
         </ArticleParagraph>
         <ArticleParagraph>
-          And I&apos;ll keep updating this article as I get
-          progress in this saga, and as others shed some
+          Anyways, I&apos;ll keep updating this article as I
+          get progress in this saga, and as others shed some
           light on it.
         </ArticleParagraph>
       </ArticleSection>
