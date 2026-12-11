@@ -27,10 +27,23 @@ export function EyeSurgery({ article }: ArticleProps) {
           had no idea about.
         </ArticleParagraph>
         <ArticleParagraph>
-          The LASIK surgery I went through was a resounding
-          success, but my doctor never warned me about its
+          The{" "}
+          <ArticleLink href="https://en.wikipedia.org/wiki/LASIK">
+            LASIK
+          </ArticleLink>{" "}
+          surgery I went through was a resounding success,
+          but my doctor never warned me about its
           side-effects, the most common and important of
           which being <em>dry eyes</em>.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          For years, I just couldn&apos;t find a way of
+          articulating this problem publicly. Only a small
+          fraction of the population will ever go through
+          LASIK surgery after all, it is rather strange to
+          communicate this side-effect. And, in fact, I
+          would say I couldn&apos;t even communicate it
+          properly to myself.
         </ArticleParagraph>
         <ArticleParagraph>
           LASIK works by making a cut to your cornea and
@@ -62,20 +75,31 @@ export function EyeSurgery({ article }: ArticleProps) {
           What really triggers extreme dryness for me is
           playing Go on a screen. And, no, this isn&apos;t
           about glare or contrast &mdash; though they are
-          indeed a factor &mdash;, but about the combined
-          effects of us blinking 30-60% less when on a
-          screen, plus LASIK&apos;s side-effects. And I
-          would say I blink way less than that when playing
-          Go online.
+          indeed a big factor, one I also do keep track of
+          &mdash;, but about the combined effects of us
+          blinking 30-60% less when on a screen, plus
+          LASIK&apos;s side-effects.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          And the fact that I blink way less than that when
+          playing Go online.
         </ArticleParagraph>
         <ArticleParagraph>
           You might be thinking I&apos;m talking about
-          playing Go for hours, but even sessions of less
-          than an hour are enough to cause me struggles the
-          next day. Two hours of me reading variations in a
-          tough game are enough to have me bleeding-like
-          eyes for most of the next day, if not the next
-          two.
+          playing Go for hours, but at this point even
+          sessions of less than an hour are enough to cause
+          me struggles the next day. Two hours of me reading
+          variations in a tough game are enough to have me
+          with bleeding-like eyes for most of the next day,
+          if not the next two.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          Teaching online is even worse somehow. Since
+          it&apos;s essentially the same as playing plus the
+          added task of having to keep track of a student, I
+          blink even less, if that&apos;s even possible. As
+          a result, I&apos;ve started to ponder if I should
+          keep on teaching.
         </ArticleParagraph>
         <ArticleParagraph>
           For the past 3 months especially, I have been
@@ -108,6 +132,21 @@ export function EyeSurgery({ article }: ArticleProps) {
           Now, try reading through complicated variations
           while experiencing pain and struggling with even
           seeing the where the stones are. Sounds like fun.
+          It&apos;s at the very least distracting, and at
+          the worst an impediment. From monitoring my games
+          on Fox through{" "}
+          <ArticleLink href="https://zhangqi.com.cn/">
+            Zhangqi
+          </ArticleLink>{" "}
+          &mdash; check out this{" "}
+          <ArticleLink
+            internal
+            href="/articles/zhangqi-cheating"
+          >
+            Zhangqi article about cheating on Fox
+          </ArticleLink>{" "}
+          &mdash;, when in pain, my rank seems to drop at
+          least a stone, on average.
         </ArticleParagraph>
         <ArticleParagraph>
           Dry eyes were one of the reasons{" "}
@@ -117,34 +156,26 @@ export function EyeSurgery({ article }: ArticleProps) {
           >
             I went to Asia to study Go
           </ArticleLink>
-          . I had many other reasons trumping it for sure,
-          but by being there I was hoping to not need to
-          play Go online, since there are so many more
-          players in that part of the globe.
-        </ArticleParagraph>
-        <ArticleParagraph>
-          For years, I just couldn&apos;t articulate this
-          problem publicly. Only a small fraction of the
-          population will ever go through LASIK surgery, it
-          is rather strange to communicate this side-effect,
-          and, in fact, I would say I couldn&apos;t even
-          communicate it properly to myself.
+          . I had many others trumping it for sure, but by
+          being there I was hoping to not need to play Go
+          online, given that there are so many more players
+          in that part of the globe.
         </ArticleParagraph>
         <ArticleParagraph>
           In the past, I did go more than once back to the
-          doctor who operated me to find a solution to this
-          problem. But I suspect she didn&apos;t expect this
-          side-effect to be that relevant for my case, even
-          though it is the number one on the list for LASIK.
-          All I got for a long time was a feeling of
-          gas-lighting, that I was spending too much time on
-          screens. Which I was for sure, but I had never
-          experienced anything 10% as close as this from
-          overnight binges playing videogames before the
-          surgery, which I suspect are much worse than
-          playing Go for dry eyes, as I suspect my eyes
-          would be roaming around at high speeds while not
-          blinking.
+          doctor who operated me, in order to find a
+          solution or remedy to this problem. But I suspect
+          she didn&apos;t expect this side-effect to be that
+          relevant for my case, even though it is the number
+          one on the list for LASIK. All I got from her for
+          a long time was a feeling of gaslighting, that I
+          was spending too much time on screens. Which I was
+          for sure, but I had never experienced anything 5%
+          as close as this from overnight binges playing
+          videogames before the surgery, which I suspect are
+          much worse than playing Go with predisposed dry
+          eyes, as I suppose my eyes would be roaming around
+          at high speeds while not blinking.
         </ArticleParagraph>
         <ArticleImageWithLegend
           src="/articles/eye-surgery/eye_anatomy.jpeg"
@@ -155,49 +186,54 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleParagraph>
           Correcting my eyesight made me realize how much of
           a handicap being nearsighted really is, especially
-          if you had a high prescription as I did &mdash;
+          if you had as high a prescription as I did &mdash;
           mine was around -5 degrees. Playing sports is the
           usual example people mention as an at least highly
           annoying aspect of not having perfect eyesight,
-          but it is an actual everyday annoyance.
+          but it is an actual everyday annoyance. LASIK
+          opened up a new chapter in my life.
         </ArticleParagraph>
         <ArticleParagraph>
-          For a long time, I felt it was a no-brainer to get
-          it, but nowadays, the feeling of regret grows by
-          the day. The benefits and downsides are in
+          So, for a long time, I felt it was a no-brainer to
+          get it, but recently, the feeling of regret grows
+          by the day. The benefits and downsides are in
           different categories, so I cannot compute any sort
           of direct comparison, all I can do is expose this
           sad reality.
         </ArticleParagraph>
         <ArticleParagraph>
-          I didn&apos;t know at the time of my surgery, but
-          there are other types of procedures for correcting
-          eyesight. The other major alternative is PRK,
-          which has a much tougher recovery process, lasting
-          up to 3 months, but with way less side-effects
-          regarding dry eyes. Apparently, doctors recommend
-          LASIK if the patient&apos;s cornea allows for it
-          usually.
+          I didn&apos;t know at the time of my surgery
+          (around 2021), but there are other types of
+          procedures for correcting eyesight. The major
+          alternative is{" "}
+          <ArticleLink href="https://en.wikipedia.org/wiki/Photorefractive_keratectomy">
+            PRK
+          </ArticleLink>
+          , which has a much tougher recovery process,
+          lasting up to 3 months, but with way less
+          side-effects regarding dry eyes. Apparently,
+          doctors recommend LASIK if the patient&apos;s
+          cornea allows for it, usually.
         </ArticleParagraph>
         <ArticleParagraph>
           In the past few days, I visited another doctor in
           order to get a second opinion. And not much
           changed with respect to the long-term aspects of
-          this issue. But he did give me a few new
+          this chronic issue. But he did give me a few new
           recommendations.
         </ArticleParagraph>
         <ArticleParagraph>
-          The first are some more gel-like eye drops I could
-          try during the day, and during sleep. It turns out
-          sleep isn&apos;t at all helpful, because
-          lubrication mostly only happens when blinking, so
-          it is to my deep constant disappointment and
-          frustration that I wake up feeling worse dryness
-          typically.
+          The first ones were some more gel-like eye drops I
+          could try during the day, and during sleep. It
+          turns out sleep isn&apos;t at all helpful for
+          recovery, because lubrication mostly only happens
+          when blinking, so it is to my deep constant
+          disappointment and frustration that I wake up
+          feeling worsened dryness, typically.
         </ArticleParagraph>
         <ArticleParagraph>
           His second tip was to consider a procedure in
-          which you cover one of the lacrimal ducts, having
+          which you cover one of the lacrimal ducts, forcing
           tears stay for longer in your eyes. That&apos;s
           apparently a 5-minute thing which could help a
           lot, but, of course, maintenance is annoying, and
@@ -209,7 +245,7 @@ export function EyeSurgery({ article }: ArticleProps) {
           robots, in order to play online but through a
           physical medium. However, at the moment, I
           don&apos;t have any convenient place at home for
-          it, and it would for sure be a downgrade from the
+          it, and it would surely be a downgrade from the
           speed and practicality of playing on a screen. Not
           to mention that&apos;s all after I&apos;ve finally
           gotten the love for playing Go online back once
@@ -235,8 +271,8 @@ export function EyeSurgery({ article }: ArticleProps) {
               href="/articles/one-year-in-asia"
             >
               one year in Asia
-            </ArticleLink>
-            , headed by{" "}
+            </ArticleLink>{" "}
+            &mdash;, which is headed by{" "}
             <ArticleLink href="https://senseis.xmp.net/?KimSeungChun">
               Blackie 9p
             </ArticleLink>{" "}
@@ -251,11 +287,12 @@ export function EyeSurgery({ article }: ArticleProps) {
           I&apos;m at the point of having to change my point
           of view on many aspects of my future Go life. It
           isn&apos;t feasible nor healthy &mdash; my cornea
-          and other parts of my eyes are 100% healthy
-          actually &mdash; to go on like this. I&apos;ll
-          have to redirect my Go towards more physical,
-          real-life interactions, with and without human
-          beings, if I would like to keep on practicing.
+          and other parts of my eyes are unexpectedly 100%
+          healthy actually &mdash; to go on like this.
+          I&apos;ll have to redirect my Go towards more
+          physical, real-life interactions, with and without
+          human beings, if I would like to keep on
+          practicing.
         </ArticleParagraph>
         <ArticleParagraph>
           At least now I am able to verbalize this problem
@@ -268,7 +305,7 @@ export function EyeSurgery({ article }: ArticleProps) {
         </ArticleParagraph>
         <ArticleParagraph>
           And I&apos;ll keep updating this article as I get
-          progress with this issue, and as others shed some
+          progress in this saga, and as others shed some
           light on it.
         </ArticleParagraph>
       </ArticleSection>
