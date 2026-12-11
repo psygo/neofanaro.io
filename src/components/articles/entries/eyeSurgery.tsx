@@ -18,7 +18,7 @@ export function EyeSurgery({ article }: ArticleProps) {
       <ArticleSection>
         <ArticleParagraph>
           As my eyes feel like bleeding, I write here in the
-          hopes I can prevent someone else from going
+          hopes I could prevent someone else from going
           through the same experience.
         </ArticleParagraph>
         <ArticleParagraph>
@@ -131,7 +131,7 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleParagraph>
           Now, try reading through complicated variations
           while experiencing pain and struggling with even
-          seeing the where the stones are. Sounds like fun.
+          seeing where the stones are. Sounds like fun.
           It&apos;s at the very least distracting, and at
           the worst an impediment. From monitoring my games
           on Fox through{" "}
@@ -163,7 +163,7 @@ export function EyeSurgery({ article }: ArticleProps) {
         </ArticleParagraph>
         <ArticleParagraph>
           In the past, I did go more than once back to the
-          doctor who operated me, in order to find a
+          doctor who operated on me, in order to find a
           solution or remedy to this problem. But I suspect
           she didn&apos;t expect this side-effect to be that
           relevant for my case, even though it is the number
@@ -220,8 +220,17 @@ export function EyeSurgery({ article }: ArticleProps) {
           order to get a second opinion. And not much
           changed with respect to the long-term aspects of
           this chronic issue. But he did give me a few new
-          recommendations.
+          recommendations, while confirming everything I had
+          been able to investigate.
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          <ArticleParagraph>
+            Did I mention that my recent investigations for
+            this topic were only possible thanks to ChatGPT?
+            AI is really revolutionizing our access to
+            information.
+          </ArticleParagraph>
+        </ArticleBlockQuote>
         <ArticleParagraph>
           The first ones were some more gel-like eye drops I
           could try during the day, and during sleep. It
@@ -234,7 +243,7 @@ export function EyeSurgery({ article }: ArticleProps) {
         <ArticleParagraph>
           His second tip was to consider a procedure in
           which you cover one of the lacrimal ducts, forcing
-          tears stay for longer in your eyes. That&apos;s
+          tears to stay for longer in your eyes. That&apos;s
           apparently a 5-minute thing which could help a
           lot, but, of course, maintenance is annoying, and
           the cover often falls off.
