@@ -219,12 +219,12 @@ export function ImageLegend({
   textAlign = "left",
 }: ImageLegendProps) {
   return (
-    <p
+    <div
       className="mx-auto max-w-100 hyphens-auto"
       style={{ textAlign }}
     >
       {children}
-    </p>
+    </div>
   )
 }
 
