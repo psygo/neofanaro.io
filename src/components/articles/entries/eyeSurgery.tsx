@@ -10,6 +10,7 @@ import {
   ArticleParagraph,
   ArticleSection,
   ImageLegend,
+  NoWrap,
 } from "../articleContent"
 
 export function EyeSurgery({ article }: ArticleProps) {
@@ -56,21 +57,18 @@ export function EyeSurgery({ article }: ArticleProps) {
           lot of modern life revolves around computers, this
           problem could devolve into chronic dryness.
         </ArticleParagraph>
+        <ArticleImageWithLegend
+          src="/articles/eye-surgery/LASIK-eye-surgery.jpg"
+          width={600}
+        >
+          <ImageLegend>How LASIK works.</ImageLegend>
+        </ArticleImageWithLegend>
         <ArticleParagraph>
           Being a programmer only makes the situation even
           harder to bear, although I typically don&apos;t
           experience it if all I do throughout the day is
           software development.
         </ArticleParagraph>
-        <ArticleImageWithLegend
-          src="/articles/eye-surgery/post_lasik_dry_eyes.jpg"
-          width={500}
-        >
-          <ImageLegend>
-            In my case, dry eyes were worse during the first
-            1-2 years, but they never went away.
-          </ImageLegend>
-        </ArticleImageWithLegend>
         <ArticleParagraph>
           What really triggers extreme dryness for me is
           playing Go on a screen. And, no, this isn&apos;t
@@ -84,6 +82,42 @@ export function EyeSurgery({ article }: ArticleProps) {
           And the fact that I blink way less than that when
           playing Go online.
         </ArticleParagraph>
+        <ArticleImageWithLegend
+          src="/articles/eye-surgery/han_seungju_eyedrops.png"
+          width={600}
+        >
+          <ImageLegend>
+            <ArticleParagraph>
+              Here&apos;s{" "}
+              <ArticleLink href="https://senseis.xmp.net/?HanSeungju">
+                Han Seungju <NoWrap>한승주</NoWrap> 9p
+              </ArticleLink>
+              , one of the best players in Korea, also
+              preparing himself with eye drops before an
+              important match using a screen &mdash;
+              that&apos;s the{" "}
+              <ArticleLink href="https://youtu.be/wO_sX5BjEXk?t=529">
+                49th SG Cup Hankook Ilbo Meijin Tournament |
+                Losers&apos; Bracket Round 4 Match 2,
+                against Lee Jihyun 이지현 9p
+              </ArticleLink>
+              .
+            </ArticleParagraph>
+            <ArticleParagraph>
+              According to a friend, in Korea, for LASIK,
+              you&apos;re obliged to sign a hefty contract
+              beforehand, just so you don&apos;t sue the
+              clinic based on the side-effects.
+            </ArticleParagraph>
+            <ArticleParagraph>
+              At the time of my surgery, I didn&apos;t
+              bother too much because I had never heard of
+              anyone complaining about LASIK, and my father
+              had gone through it as well, with him never
+              complaining either.
+            </ArticleParagraph>
+          </ImageLegend>
+        </ArticleImageWithLegend>
         <ArticleParagraph>
           You might be thinking I&apos;m talking about
           playing Go for hours, but at this point even
@@ -178,10 +212,13 @@ export function EyeSurgery({ article }: ArticleProps) {
           at high speeds while not blinking.
         </ArticleParagraph>
         <ArticleImageWithLegend
-          src="/articles/eye-surgery/eye_anatomy.jpeg"
-          width={600}
+          src="/articles/eye-surgery/post_lasik_dry_eyes.jpg"
+          width={500}
         >
-          <ImageLegend>An eye anatomy diagram.</ImageLegend>
+          <ImageLegend>
+            In my case, dry eyes were worse during the first
+            1-2 years, but they never went away.
+          </ImageLegend>
         </ArticleImageWithLegend>
         <ArticleParagraph>
           Correcting my eyesight made me realize how much of
@@ -266,31 +303,33 @@ export function EyeSurgery({ article }: ArticleProps) {
           width={450}
         >
           <ImageLegend>
-            <ArticleLink href="https://kittygo.kr/">
-              KittyGo
-            </ArticleLink>
-            , a physical robot which can play Go, among many
-            other games. KittyGo also has{" "}
-            <ArticleLink href="https://www.bibabaduk.online/">
-              BIBA
-            </ArticleLink>{" "}
-            &mdash; where I studied Go for 6 months in 2025,
-            during my{" "}
-            <ArticleLink
-              internal
-              href="/articles/one-year-in-asia"
-            >
-              one year in Asia
-            </ArticleLink>{" "}
-            &mdash;, which is headed by{" "}
-            <ArticleLink href="https://senseis.xmp.net/?KimSeungChun">
-              Blackie 9p
-            </ArticleLink>{" "}
-            and{" "}
-            <ArticleLink href="https://en.wikipedia.org/wiki/Di%C3%A1na_K%C5%91szegi">
-              Diana Koszegi 2p
-            </ArticleLink>
-            , as its ambassador in South Korea.
+            <ArticleParagraph>
+              <ArticleLink href="https://kittygo.kr/">
+                KittyGo
+              </ArticleLink>
+              , a physical robot which can play Go, among
+              many other games. KittyGo also has{" "}
+              <ArticleLink href="https://www.bibabaduk.online/">
+                BIBA
+              </ArticleLink>{" "}
+              &mdash; where I studied Go for 6 months in
+              2025, during my{" "}
+              <ArticleLink
+                internal
+                href="/articles/one-year-in-asia"
+              >
+                one year in Asia
+              </ArticleLink>{" "}
+              &mdash;, which is headed by{" "}
+              <ArticleLink href="https://senseis.xmp.net/?KimSeungChun">
+                Blackie 9p
+              </ArticleLink>{" "}
+              and{" "}
+              <ArticleLink href="https://en.wikipedia.org/wiki/Di%C3%A1na_K%C5%91szegi">
+                Diana Koszegi 2p
+              </ArticleLink>
+              , as its ambassador in South Korea.
+            </ArticleParagraph>
           </ImageLegend>
         </ArticleImageWithLegend>
         <ArticleParagraph>
@@ -315,8 +354,8 @@ export function EyeSurgery({ article }: ArticleProps) {
         </ArticleParagraph>
         <ArticleParagraph>
           Anyways, I&apos;ll keep updating this article as I
-          get progress in this saga, and as others shed some
-          light on it.
+          get progress along this saga, and as others shed
+          some light on it.
         </ArticleParagraph>
       </ArticleSection>
     </Article>
