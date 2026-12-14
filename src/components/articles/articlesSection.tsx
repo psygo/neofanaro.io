@@ -183,7 +183,6 @@ export function ArticlesSection() {
           </svg>
         </button>
       </div>
-      <NewsletterSignup />
       <Modal
         open={filtersOpen}
         onClose={() => setFiltersOpen(false)}
@@ -245,6 +244,8 @@ export function ArticlesSection() {
         pageCount={pageCount}
         onPageChange={setPage}
       />
+      <hr className="w-full max-w-sm border-gray-200 dark:border-slate-800" />
+      <NewsletterSignup />
     </section>
   )
 }
