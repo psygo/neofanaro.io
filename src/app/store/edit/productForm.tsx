@@ -22,7 +22,7 @@ function errorMessage(
     case "not_authorized":
       return "Not authorized."
     case "invalid_fields":
-      return "All fields are required, and price must be a positive number."
+      return "All fields are required, and price can't be negative."
     case "slug_taken":
       return "That slug is already in use by another product."
     default:
@@ -116,7 +116,7 @@ export function ProductForm({
           name="priceDollars"
           type="number"
           step="0.01"
-          min="0.01"
+          min="0"
           required
           defaultValue={
             product

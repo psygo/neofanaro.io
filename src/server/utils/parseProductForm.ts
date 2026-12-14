@@ -46,7 +46,7 @@ export function parseProductForm(
     !descriptionEn ||
     !descriptionPt ||
     !Number.isFinite(priceDollars) ||
-    priceDollars <= 0
+    priceDollars < 0
   ) {
     return undefined
   }

@@ -13,6 +13,7 @@ import {
 } from "@db"
 import { getCurrentPlayer } from "@server/auth/session"
 import { stripe } from "@server/payments/stripe"
+import { deliverDigitalItems } from "@server/store/deliverOrder"
 
 export type CheckoutResult = {
   errorCode?: "not_signed_in" | "empty_cart"
@@ -69,6 +70,31 @@ export async function checkout(): Promise<CheckoutResult> {
   const origin =
     (await headers()).get("origin") ??
     "http://localhost:3000"
+
+  // Stripe Checkout rejects a $0 session outright, so an all-free
+  // cart (e.g. a promo PDF) skips Stripe entirely: mark the order
+  // paid, deliver it, and go straight to the confirmation page.
+  if (totalCents === 0) {
+    await db
+      .update(ordersTable)
+      .set({ status: "paid" })
+      .where(eq(ordersTable.id, order.id))
+
+    await deliverDigitalItems(order.id).catch((e) =>
+      console.error(
+        `Failed to deliver digital items for order ${order.id}:`,
+        e,
+      ),
+    )
+
+    await db
+      .delete(cartItemsTable)
+      .where(eq(cartItemsTable.playerId, player.id))
+
+    return {
+      checkoutUrl: `${origin}/store/success?order=${orderNumber}`,
+    }
+  }
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
