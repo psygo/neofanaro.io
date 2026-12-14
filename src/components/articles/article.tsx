@@ -8,6 +8,8 @@ import { useLang } from "@hooks"
 
 import { localizedText } from "@utils"
 
+import { NewsletterSignup } from "@components/common/newsletterSignup"
+
 import { ArticleComments } from "./articleComments"
 // import { ArticleProgressBar } from "./articleProgressBar"
 import { ArticleViewTracker } from "./articleViewTracker"
@@ -116,6 +118,9 @@ export function Article({
         </div>
       </ArticleTitleSection>
       {children}
+      <div className="not-prose mt-10 flex flex-col items-center border-t border-slate-200 pt-6 dark:border-slate-800">
+        <NewsletterSignup />
+      </div>
       <ArticleComments
         articleId={article.id}
         articlePath={article.path}

@@ -17,6 +17,7 @@ import { useArticles } from "@providers/articlesProvider"
 
 import { Modal } from "@components/common/modal"
 import { MultiSelect } from "@components/common/multiSelect"
+import { NewsletterSignup } from "@components/common/newsletterSignup"
 import { Pagination } from "@components/common/pagination"
 import { Select } from "@components/common/select"
 
@@ -182,6 +183,7 @@ export function ArticlesSection() {
           </svg>
         </button>
       </div>
+      <NewsletterSignup />
       <Modal
         open={filtersOpen}
         onClose={() => setFiltersOpen(false)}
