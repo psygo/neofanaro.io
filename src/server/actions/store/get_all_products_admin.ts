@@ -3,16 +3,16 @@
 import { ProductFromDb } from "@types"
 
 import { db, productsTable } from "@db"
-import { getCurrentPlayer } from "@server/auth/session"
 import { getImagesByProductIds } from "@server/utils/productImages"
+import { requireModerator } from "@server/utils/requireModerator"
 
 // Unlike get_products (storefront, active only), this lists every
 // product regardless of active/inactive for the admin product list.
 export async function get_all_products_admin(): Promise<
   ProductFromDb[] | null
 > {
-  const player = await getCurrentPlayer()
-  if (!player?.moderator) return null
+  const moderator = await requireModerator()
+  if (!moderator) return null
 
   const products = await db.select().from(productsTable)
   const imagesMap = await getImagesByProductIds(

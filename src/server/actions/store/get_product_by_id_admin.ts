@@ -5,14 +5,14 @@ import { eq } from "drizzle-orm"
 import { ProductFromDb } from "@types"
 
 import { db, productsTable } from "@db"
-import { getCurrentPlayer } from "@server/auth/session"
 import { getImagesByProductIds } from "@server/utils/productImages"
+import { requireModerator } from "@server/utils/requireModerator"
 
 export async function get_product_by_id_admin(
   productId: number,
 ): Promise<ProductFromDb | null> {
-  const player = await getCurrentPlayer()
-  if (!player?.moderator) return null
+  const moderator = await requireModerator()
+  if (!moderator) return null
 
   const [product] = await db
     .select()

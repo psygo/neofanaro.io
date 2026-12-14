@@ -1,19 +1,18 @@
 "use server"
 
 import { eq } from "drizzle-orm"
-import { revalidatePath } from "next/cache"
 import { del } from "@vercel/blob"
 
 import { db, productImagesTable } from "@db"
-import { getCurrentPlayer } from "@server/auth/session"
+import { requireModerator } from "@server/utils/requireModerator"
+import { revalidateProductPaths } from "@server/utils/revalidateProductPaths"
 
 export async function delete_product_image(
   productId: number,
   imageId: number,
 ): Promise<{ errorCode?: "not_authorized" }> {
-  const player = await getCurrentPlayer()
-  if (!player?.moderator)
-    return { errorCode: "not_authorized" }
+  const moderator = await requireModerator()
+  if (!moderator) return { errorCode: "not_authorized" }
 
   const [image] = await db
     .select({ src: productImagesTable.src })
@@ -32,8 +31,6 @@ export async function delete_product_image(
     await del(image.src).catch(() => {})
   }
 
-  revalidatePath("/teacher/products")
-  revalidatePath(`/teacher/products/${productId}`)
-  revalidatePath("/store")
+  revalidateProductPaths(productId)
   return {}
 }
