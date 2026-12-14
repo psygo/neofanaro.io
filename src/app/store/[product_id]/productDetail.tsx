@@ -1,15 +1,19 @@
 "use client"
 
+import { useState } from "react"
+
 import Image from "next/image"
 import Link from "next/link"
 
-import { ProductFromDb } from "@types"
+import { ProductFromDb, ProductImage } from "@types"
 
 import { containerOutline } from "@styles"
 
 import { useLang } from "@hooks"
 
 import { getMainImage, localizedText } from "@utils"
+
+import { ArticleImageLightbox } from "@components/articles/articleImageLightbox"
 
 import { formatPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
@@ -25,6 +29,8 @@ export function ProductDetail({
   const lang = useLang()
   const { cart, addToCart } = useStore()
   const quantityInCart = cart[product.id] ?? 0
+  const [lightboxImage, setLightboxImage] =
+    useState<ProductImage | null>(null)
 
   const mainImage = getMainImage(product.images)
   const otherImages = product.images.filter(
@@ -41,86 +47,103 @@ export function ProductDetail({
           ? "← Voltar à loja"
           : "← Back to store"}
       </Link>
-      {mainImage && (
-        <div className="flex flex-col gap-2">
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
-            <Image
-              src={mainImage.src}
-              alt={mainImage.alt}
-              fill
-              sizes="(min-width: 768px) 42rem, 100vw"
-              className="object-cover"
-            />
-          </div>
-          {otherImages.length > 0 && (
-            <div className="flex gap-2 overflow-x-auto">
-              {otherImages.map((image) => (
-                <div
-                  key={image.id}
-                  className="relative size-20 shrink-0 overflow-hidden rounded-md bg-gray-100 dark:bg-slate-800"
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-      <div
-        className={`${containerOutline} flex flex-col gap-4`}
-      >
-        <h1 className="text-xl font-black sm:text-2xl">
-          {localizedText(
-            product.titleEn,
-            product.titlePt,
-            lang,
-          )}
-        </h1>
-        <p className="text-gray-700 dark:text-slate-300">
-          {localizedText(
-            product.descriptionEn,
-            product.descriptionPt,
-            lang,
-          )}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {product.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="flex items-center justify-between gap-4 border-t border-gray-200 pt-4 dark:border-slate-700">
-          <p className="text-xl font-bold">
-            {formatPrice(product.priceCents, lang)}
-          </p>
-          <div className="flex items-center gap-3">
-            {quantityInCart > 0 && (
-              <p className="text-sm text-gray-600 dark:text-slate-400">
-                {lang === "pt"
-                  ? `${quantityInCart} no carrinho`
-                  : `${quantityInCart} in cart`}
-              </p>
-            )}
+      <div className="flex flex-col gap-6 md:flex-row md:items-start">
+        {mainImage && (
+          <div className="flex flex-col gap-2 md:w-1/2">
             <button
               type="button"
-              onClick={() => addToCart(product.id)}
-              className={primaryButtonClasses}
+              onClick={() => setLightboxImage(mainImage)}
+              className="relative aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800"
             >
-              {lang === "pt" ? "Adicionar" : "Add to cart"}
+              <Image
+                src={mainImage.src}
+                alt={mainImage.alt}
+                fill
+                sizes="(min-width: 768px) 42rem, 100vw"
+                className="object-cover"
+              />
             </button>
+            {otherImages.length > 0 && (
+              <div className="flex gap-2 overflow-x-auto">
+                {otherImages.map((image) => (
+                  <button
+                    key={image.id}
+                    type="button"
+                    onClick={() => setLightboxImage(image)}
+                    className="relative size-20 shrink-0 cursor-zoom-in overflow-hidden rounded-md bg-gray-100 dark:bg-slate-800"
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <div
+          className={`${containerOutline} flex flex-col gap-4 md:w-1/2`}
+        >
+          <h1 className="text-xl font-black sm:text-2xl">
+            {localizedText(
+              product.titleEn,
+              product.titlePt,
+              lang,
+            )}
+          </h1>
+          <p className="text-gray-700 dark:text-slate-300">
+            {localizedText(
+              product.descriptionEn,
+              product.descriptionPt,
+              lang,
+            )}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {product.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center justify-between gap-4 border-t border-gray-200 pt-4 dark:border-slate-700">
+            <p className="text-xl font-bold">
+              {formatPrice(product.priceCents, lang)}
+            </p>
+            <div className="flex items-center gap-3">
+              {quantityInCart > 0 && (
+                <p className="text-sm text-gray-600 dark:text-slate-400">
+                  {lang === "pt"
+                    ? `${quantityInCart} no carrinho`
+                    : `${quantityInCart} in cart`}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => addToCart(product.id)}
+                className={primaryButtonClasses}
+              >
+                {lang === "pt"
+                  ? "Adicionar"
+                  : "Add to cart"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
+      {lightboxImage && (
+        <ArticleImageLightbox
+          src={lightboxImage.src}
+          alt={lightboxImage.alt}
+          onClose={() => setLightboxImage(null)}
+        />
+      )}
     </section>
   )
 }
