@@ -2,8 +2,6 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { Metadata } from "next"
 
-import { Main } from "@components/common/main"
-
 import {
   get_all_products_admin,
   getCurrentPlayer,
@@ -22,9 +20,12 @@ export default async function AdminProductsPage() {
   const products = await get_all_products_admin()
 
   return (
-    <Main>
-      <section className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
+    // This admin table benefits from more room than the site's
+    // standard content width, so it breaks out of <Main> up to a
+    // wider cap instead of inheriting its max-width.
+    <div className="sm:mx-[calc(50%-50vw)] sm:px-4">
+      <section className="flex flex-col gap-4 sm:mx-auto sm:max-w-300">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">
             Manage Products
           </h1>
@@ -62,6 +63,6 @@ export default async function AdminProductsPage() {
           ))}
         </div>
       </section>
-    </Main>
+    </div>
   )
 }
