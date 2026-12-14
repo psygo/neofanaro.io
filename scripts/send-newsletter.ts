@@ -1,16 +1,14 @@
 // Sends a published article as a newsletter issue to every confirmed
 // subscriber. Usage:
 //   npx tsx scripts/send-newsletter.ts <slug>
+//
+// Calls the app's own /api/newsletter/send route over HTTP rather than
+// sending directly, since rendering an article's embedded content
+// (articleContentHtml.tsx) needs the real Next.js module graph — that
+// only works from inside the running app, not a bare tsx script.
 
-import { eq } from "drizzle-orm"
-
-import {
-  db,
-  articlesTable,
-  newsletterSendsTable,
-  newsletterSubscribersTable,
-} from "@db"
-import { sendIssueEmail } from "@server/newsletter/emails"
+import { config } from "dotenv"
+config({ path: ".env.local" })
 
 const [slug] = process.argv.slice(2)
 
@@ -22,73 +20,30 @@ if (!slug) {
 }
 
 async function main() {
-  const [article] = await db
-    .select()
-    .from(articlesTable)
-    .where(eq(articlesTable.path, slug))
-    .limit(1)
+  const baseUrl =
+    process.env.NEWSLETTER_API_BASE_URL ??
+    "https://www.neofanaro.io"
 
-  if (!article) {
-    console.error(`No article found for path "${slug}".`)
-    process.exit(1)
-  }
-  if (article.status !== "published") {
-    console.error(
-      `"${slug}" isn't published yet (status: ${article.status}).`,
-    )
-    process.exit(1)
-  }
-
-  const [alreadySent] = await db
-    .select({ id: newsletterSendsTable.id })
-    .from(newsletterSendsTable)
-    .where(eq(newsletterSendsTable.articleId, article.id))
-    .limit(1)
-
-  if (alreadySent) {
-    console.error(
-      `"${slug}" was already sent as a newsletter issue.`,
-    )
-    process.exit(1)
-  }
-
-  const subscribers = await db
-    .select()
-    .from(newsletterSubscribersTable)
-    .where(
-      eq(newsletterSubscribersTable.status, "confirmed"),
-    )
-
-  console.log(
-    `Sending "${article.titleEn}" to ${subscribers.length} subscriber(s)...`,
+  const res = await fetch(
+    `${baseUrl}/api/newsletter/send`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${process.env.NEWSLETTER_SEND_SECRET}`,
+      },
+      body: JSON.stringify({ slug }),
+    },
   )
 
-  let sent = 0
-  for (const subscriber of subscribers) {
-    try {
-      await sendIssueEmail(
-        subscriber.email,
-        subscriber.unsubscribeToken,
-        subscriber.lang,
-        article,
-      )
-      sent++
-    } catch (e) {
-      console.error(
-        `Failed to email ${subscriber.email}:`,
-        e,
-      )
-    }
+  const result = await res.json()
+
+  if (!res.ok) {
+    console.error(`Request failed (${res.status}):`, result)
+    process.exit(1)
   }
 
-  await db.insert(newsletterSendsTable).values({
-    articleId: article.id,
-    recipientCount: sent,
-  })
-
-  console.log(
-    `Done. Sent to ${sent}/${subscribers.length} subscriber(s).`,
-  )
+  console.log(result)
 }
 
 main()

@@ -1,4 +1,4 @@
-import { ArticleFromDb } from "@types"
+import { ArticleWithComments } from "@types"
 
 // Importing specific files rather than the "@utils" barrel, since that
 // barrel also re-exports the country picker, which pulls in
@@ -7,6 +7,7 @@ import { ArticleFromDb } from "@types"
 import { localizedText } from "@utils/localizedText"
 import { SITE_URL } from "@utils/siteUrl"
 
+import { renderArticleContentHtml } from "./articleContentHtml"
 import {
   resend,
   NEWSLETTER_FROM,
@@ -58,20 +59,11 @@ export async function sendConfirmationEmail(
   })
 }
 
-type IssueArticle = Pick<
-  ArticleFromDb,
-  | "path"
-  | "titleEn"
-  | "titlePt"
-  | "descriptionEn"
-  | "descriptionPt"
->
-
 export async function sendIssueEmail(
   email: string,
   unsubscribeToken: string,
   lang: string,
-  article: IssueArticle,
+  article: ArticleWithComments,
 ) {
   const articleUrl = `${SITE_URL}/articles/${article.path}${
     lang === "pt" ? `?lang=${lang}` : ""
@@ -83,15 +75,10 @@ export async function sendIssueEmail(
     article.titlePt,
     lang,
   )
-  const description = localizedText(
-    article.descriptionEn,
-    article.descriptionPt,
-    lang,
-  )
 
   const readMore = localizedText(
-    "Read the full article",
-    "Ler o artigo completo",
+    "Read the full article on neofanaro.io",
+    "Ler o artigo completo no neofanaro.io",
     lang,
   )
   const footer = localizedText(
@@ -100,8 +87,30 @@ export async function sendIssueEmail(
     lang,
   )
 
+  // Falls back to a short teaser linking out if the article's own
+  // content couldn't be extracted/rendered for some reason (e.g. an
+  // entry still marked "use client" can't be invoked as a function
+  // from server code — Next treats it as an opaque client reference).
+  let contentHtml: string | undefined
+  try {
+    contentHtml = await renderArticleContentHtml(
+      article.path,
+      article,
+    )
+  } catch (e) {
+    console.error(
+      `Failed to render "${article.path}"'s content for its newsletter email:`,
+      e,
+    )
+  }
+  contentHtml ??= `<p>${localizedText(
+    article.descriptionEn,
+    article.descriptionPt,
+    lang,
+  )}</p>`
+
   const body = `<h2 style="margin-top:0;">${title}</h2>
-     <p>${description}</p>
+     ${contentHtml}
      <p><a href="${articleUrl}" style="color:#2563eb;">${readMore}</a></p>
      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
      <p style="font-size:12px;color:#64748b;">${footer}</p>`
