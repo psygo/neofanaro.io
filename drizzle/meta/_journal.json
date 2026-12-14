@@ -204,6 +204,13 @@
       "when": 1797085979899,
       "tag": "0028_newsletter",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797261673515,
+      "tag": "0029_newsletter_email_events",
+      "breakpoints": true
     }
   ]
 }

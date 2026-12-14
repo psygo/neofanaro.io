@@ -565,3 +565,20 @@ export const newsletterSendsRelations = relations(
     }),
   }),
 )
+
+// Append-only log of Resend delivery events (sent/delivered/bounced/
+// opened/clicked/...) reported via webhook. Delivery is at-least-once
+// per Resend, so a duplicate row for the same event is expected and
+// harmless here rather than something to constrain against.
+export const newsletterEmailEventsTable = pgTable(
+  "newsletter_email_events",
+  {
+    id: serial().primaryKey(),
+    resendEmailId: text("resend_email_id").notNull(),
+    type: text().notNull(),
+    recipient: text(),
+    createdAt: timestamp("created_at")
+      .notNull()
+      .defaultNow(),
+  },
+)
