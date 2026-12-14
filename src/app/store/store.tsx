@@ -9,7 +9,7 @@ import { containerOutline } from "@styles"
 
 import { useLang } from "@hooks"
 
-import { localizedText } from "@utils"
+import { getMainImage, localizedText } from "@utils"
 
 import { formatPrice } from "./formatPrice"
 import { useStore } from "./storeProvider"
@@ -50,9 +50,7 @@ function ProductCard({
   lang,
   inCart,
 }: ProductCardProps) {
-  const thumbnail = product.images.find(
-    (image) => image.isMain,
-  )
+  const thumbnail = getMainImage(product.images)
 
   return (
     <Link

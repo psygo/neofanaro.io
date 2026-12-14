@@ -1,6 +1,8 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { getMainImage } from "@utils"
+
 import { get_product_by_slug } from "@actions"
 
 import { ProductDetail } from "./productDetail"
@@ -15,9 +17,7 @@ export async function generateMetadata({
   const { product_id } = await params
   const product = await get_product_by_slug(product_id)
   if (!product) return {}
-  const thumbnail = product.images.find(
-    (image) => image.isMain,
-  )
+  const thumbnail = getMainImage(product.images)
   return {
     title: product.titleEn,
     description: product.descriptionEn,

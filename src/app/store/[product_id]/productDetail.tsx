@@ -9,7 +9,7 @@ import { containerOutline } from "@styles"
 
 import { useLang } from "@hooks"
 
-import { localizedText } from "@utils"
+import { getMainImage, localizedText } from "@utils"
 
 import { formatPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
@@ -26,9 +26,7 @@ export function ProductDetail({
   const { cart, addToCart } = useStore()
   const quantityInCart = cart[product.id] ?? 0
 
-  const mainImage =
-    product.images.find((image) => image.isMain) ??
-    product.images[0]
+  const mainImage = getMainImage(product.images)
   const otherImages = product.images.filter(
     (image) => image.id !== mainImage?.id,
   )
