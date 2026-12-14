@@ -2,6 +2,11 @@
 
 ## Priorities
 
+- Edits for the Eye Surgery article:
+  - Compressa de água quente pode melhorar olho seco.
+  - Balm para olheiras parece umedecer os olhos (efeito similar a jogar água em olho seco). ([Simple - Balm para Olheiras](https://simpleorganic.com.br/products/balm-antiolheiras?utm_source=google&utm_content=829820039749&utm_campaign=24407107172&utm_medium=cpc&gad_source=1&gad_campaignid=24407107172&gbraid=0AAAAACNtaOPF7xhG78D_M2d7AL6hD72qS&gclid=CjwKCAiA_vPYBhA4EiwAiexW8twBl4Z0ClpqBfOvN_3eZJUjQjiGvhWruu3qRJEOIYlHRWLSclxRlhoCjGUQAvD_BwE))
+  - Cirurgia de cataratas tem um problema parecido, segundo Haruo Kitano. A diferença é que troca-se a lente, ao invés de redesenhá-la.
+
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.
 - Timeline for my career.
@@ -16,6 +21,7 @@
 
 ## Go
 
+- The Next Level: Hidden Sente
 - [Puyu Go App](https://puyogo.app/)
 - [When Pokemon Meets Go - igo9x9](https://igo9x9.github.io/sikatsu/?fbclid=IwZXh0bgNhZW0CMTEAAR25eianS882sdLzwENkpSJuYJxtONL7IR2elfehZkUJKNGV1HqLsQVM8hM_aem_ZmFrZWR1bW15MTZieXRlcw)
 - [Double Elephant's Jump](https://youtu.be/B90PL_TuWPo?t=418)
