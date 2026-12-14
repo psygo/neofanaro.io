@@ -18,11 +18,7 @@ export type SendArticleIssueResult =
   | { status: "already_sent" }
 
 // Sends a published article as a newsletter issue to every confirmed
-// subscriber, exactly once. Rendering the article's own content (see
-// emails.ts/articleContentHtml.tsx) requires the real Next.js module
-// graph, so this only runs from actual app code (a route handler) —
-// never from a bare script, which is why scripts/send-newsletter.ts
-// calls this over HTTP instead of importing it directly.
+// subscriber, exactly once.
 export async function sendArticleIssue(
   slug: string,
 ): Promise<SendArticleIssueResult> {

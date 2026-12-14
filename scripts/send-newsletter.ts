@@ -3,9 +3,8 @@
 //   npx tsx scripts/send-newsletter.ts <slug>
 //
 // Calls the app's own /api/newsletter/send route over HTTP rather than
-// sending directly, since rendering an article's embedded content
-// (articleContentHtml.tsx) needs the real Next.js module graph — that
-// only works from inside the running app, not a bare tsx script.
+// sending directly, so this always runs against the real deployed app
+// (its DB connection, its env vars) instead of a local script's copy.
 
 import { config } from "dotenv"
 config({ path: ".env.local" })

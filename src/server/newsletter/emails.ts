@@ -7,18 +7,27 @@ import { ArticleWithComments } from "@types"
 import { localizedText } from "@utils/localizedText"
 import { SITE_URL } from "@utils/siteUrl"
 
-import { renderArticleContentHtml } from "./articleContentHtml"
 import {
   resend,
   NEWSLETTER_FROM,
   NEWSLETTER_REPLY_TO,
 } from "./resend"
 
+// Every email leads with this masthead, logo on the left, so it reads
+// as coming from the site even inside an inbox with no other branding.
+function emailHeader(): string {
+  return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;">
+     <img src="${SITE_URL}/logos/fanaro.io_64.png" width="28" height="28" alt="" style="display:block;" />
+     <a href="${SITE_URL}" style="font-size:16px;font-weight:700;color:#0f172a;text-decoration:none;">neofanaro.io</a>
+   </div>`
+}
+
 function emailShell(bodyHtml: string): string {
   return `<!doctype html>
 <html>
   <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; padding: 24px; color: #0f172a;">
     <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 12px; padding: 32px; border: 1px solid #e2e8f0;">
+      ${emailHeader()}
       ${bodyHtml}
     </div>
   </body>
@@ -87,30 +96,18 @@ export async function sendIssueEmail(
     lang,
   )
 
-  // Falls back to a short teaser linking out if the article's own
-  // content couldn't be extracted/rendered for some reason (e.g. an
-  // entry still marked "use client" can't be invoked as a function
-  // from server code — Next treats it as an opaque client reference).
-  let contentHtml: string | undefined
-  try {
-    contentHtml = await renderArticleContentHtml(
-      article.path,
-      article,
-    )
-  } catch (e) {
-    console.error(
-      `Failed to render "${article.path}"'s content for its newsletter email:`,
-      e,
-    )
-  }
-  contentHtml ??= `<p>${localizedText(
-    article.descriptionEn,
-    article.descriptionPt,
-    lang,
-  )}</p>`
+  // Full article content is made of interactive, "use client" pieces
+  // (go diagrams, lightboxes, the page's own comment/signup widgets)
+  // that can't be rendered outside the real page, so the email links
+  // out to the article itself instead — just its thumbnail and
+  // description as a teaser.
+  const thumbnailHtml = article.thumbnailSrc
+    ? `<a href="${articleUrl}"><img src="${article.thumbnailSrc.startsWith("http") ? article.thumbnailSrc : `${SITE_URL}${article.thumbnailSrc}`}" alt="" style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:16px;" /></a>`
+    : ""
 
   const body = `<h2 style="margin-top:0;">${title}</h2>
-     ${contentHtml}
+     ${thumbnailHtml}
+     <p>${localizedText(article.descriptionEn, article.descriptionPt, lang)}</p>
      <p><a href="${articleUrl}" style="color:#2563eb;">${readMore}</a></p>
      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
      <p style="font-size:12px;color:#64748b;">${footer}</p>`
