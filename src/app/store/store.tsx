@@ -59,14 +59,14 @@ function ProductCard({
       href={`/store/${product.slug}`}
       className={`${containerOutline} flex cursor-pointer flex-col gap-3`}
     >
-      <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
+      <div className="relative aspect-3/4 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
         {thumbnail && (
           <Image
             src={thumbnail.src}
             alt={thumbnail.alt}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
+            className="object-contain"
           />
         )}
       </div>
