@@ -9,9 +9,14 @@ import { containerOutline } from "@styles"
 
 import { useLang } from "@hooks"
 
-import { getMainImage, localizedText } from "@utils"
+import {
+  getMainImage,
+  localizedText,
+  splitProductTags,
+} from "@utils"
 
 import { MarkdownText } from "@components/common/markdownText"
+import { ProductFormatTags } from "@components/common/productFormatTags"
 
 import { formatPrice } from "./formatPrice"
 import { useStore } from "./storeProvider"
@@ -53,6 +58,9 @@ function ProductCard({
   inCart,
 }: ProductCardProps) {
   const thumbnail = getMainImage(product.images)
+  const { formatTags, topicTags } = splitProductTags(
+    product.tags,
+  )
 
   return (
     <Link
@@ -77,6 +85,7 @@ function ProductCard({
           lang,
         )}
       </h3>
+      <ProductFormatTags tags={formatTags} />
       <MarkdownText
         content={localizedText(
           product.descriptionEn,
@@ -87,7 +96,7 @@ function ProductCard({
         allowLinks={false}
       />
       <div className="flex flex-wrap gap-2">
-        {product.tags.map((tag) => (
+        {topicTags.map((tag) => (
           <span
             key={tag}
             className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"

@@ -11,10 +11,15 @@ import { containerOutline } from "@styles"
 
 import { useLang } from "@hooks"
 
-import { getMainImage, localizedText } from "@utils"
+import {
+  getMainImage,
+  localizedText,
+  splitProductTags,
+} from "@utils"
 
 import { ArticleImageLightbox } from "@components/articles/articleImageLightbox"
 import { MarkdownText } from "@components/common/markdownText"
+import { ProductFormatTags } from "@components/common/productFormatTags"
 
 import { formatPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
@@ -42,6 +47,9 @@ export function ProductDetail({
     return index === -1 ? 0 : index
   })
   const currentImage = images[currentIndex] ?? mainImage
+  const { formatTags, topicTags } = splitProductTags(
+    product.tags,
+  )
   const otherImages = images.filter(
     (image) => image.id !== currentImage?.id,
   )
@@ -131,6 +139,7 @@ export function ProductDetail({
               lang,
             )}
           </h1>
+          <ProductFormatTags tags={formatTags} />
           <MarkdownText
             content={localizedText(
               product.descriptionEn,
@@ -140,7 +149,7 @@ export function ProductDetail({
             className="text-gray-700 dark:text-slate-300"
           />
           <div className="flex flex-wrap gap-2">
-            {product.tags.map((tag) => (
+            {topicTags.map((tag) => (
               <span
                 key={tag}
                 className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
