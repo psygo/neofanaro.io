@@ -17,3 +17,7 @@ git rev-list $(cat .claude/last-audit-commit)..HEAD --count
 ```
 
 If it's 10 or more, run a full codebase audit first (architecture consistency, dead code, duplicated logic, schema drift) using the `code-review` or `adversarial-reviewer` skill against the full `main` branch rather than a diff, then update `.claude/last-audit-commit` to the current `HEAD` SHA before continuing with the requested task.
+
+## Don't touch article content text
+
+Never edit the prose/text content of an article entry (`src/components/articles/entries/*.tsx`) unless explicitly asked to in that same request. Structural or styling work on those files (props, layout, imports) is fine — the wording itself is off-limits without explicit instruction.
