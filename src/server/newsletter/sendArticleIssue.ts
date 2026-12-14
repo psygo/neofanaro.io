@@ -1,7 +1,5 @@
 import { eq } from "drizzle-orm"
 
-import { ArticleWithComments } from "@types"
-
 import {
   db,
   articlesTable,
@@ -47,13 +45,6 @@ export async function sendArticleIssue(
       eq(newsletterSubscribersTable.status, "confirmed"),
     )
 
-  const articleForEmail = {
-    ...article,
-    series: [],
-    comments: [],
-    currentPlayer: null,
-  } as ArticleWithComments
-
   let sent = 0
   for (const subscriber of subscribers) {
     try {
@@ -61,7 +52,7 @@ export async function sendArticleIssue(
         subscriber.email,
         subscriber.unsubscribeToken,
         subscriber.lang,
-        articleForEmail,
+        article,
       )
       sent++
     } catch (e) {

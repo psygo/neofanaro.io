@@ -1,4 +1,4 @@
-import { ArticleWithComments } from "@types"
+import { ArticleFromDb } from "@types"
 
 // Importing specific files rather than the "@utils" barrel, since that
 // barrel also re-exports the country picker, which pulls in
@@ -78,11 +78,24 @@ export async function sendConfirmationEmail(
   })
 }
 
+// Only what the email template actually reads — callers that have a
+// full article at hand can pass it directly, but don't need to
+// fabricate comments/series/currentPlayer just to satisfy this.
+export type IssueArticle = Pick<
+  ArticleFromDb,
+  | "path"
+  | "titleEn"
+  | "titlePt"
+  | "thumbnailSrc"
+  | "descriptionEn"
+  | "descriptionPt"
+>
+
 export async function sendIssueEmail(
   email: string,
   unsubscribeToken: string,
   lang: string,
-  article: ArticleWithComments,
+  article: IssueArticle,
 ) {
   const articleUrl = `${SITE_URL}/articles/${article.path}${
     lang === "pt" ? `?lang=${lang}` : ""
