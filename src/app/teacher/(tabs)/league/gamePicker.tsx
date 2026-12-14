@@ -10,6 +10,8 @@ import type { UpdateGameLinksState } from "@server"
 
 import { useLang } from "@hooks"
 
+import { CollapseButton } from "./collapsibleFormCard"
+
 type GameRow = Awaited<
   ReturnType<typeof get_games_between>
 >[number]
@@ -27,6 +29,7 @@ type GamePickerProps = {
   games: GameRow[]
   loading: boolean
   onAddNewGame: () => void
+  onClose: () => void
 }
 
 function playerLabel(players: PlayerOption[], id: number) {
@@ -41,6 +44,7 @@ export function GamePicker({
   games,
   loading,
   onAddNewGame,
+  onClose,
 }: GamePickerProps) {
   const lang = useLang()
   const [expandedGameId, setExpandedGameId] = useState<
@@ -49,10 +53,13 @@ export function GamePicker({
 
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-      <h2 className="text-lg font-bold">
-        {playerLabel(players, playerAId)} vs{" "}
-        {playerLabel(players, playerBId)}
-      </h2>
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-bold">
+          {playerLabel(players, playerAId)} vs{" "}
+          {playerLabel(players, playerBId)}
+        </h2>
+        <CollapseButton onClick={onClose} />
+      </div>
 
       {loading && (
         <p className="text-sm text-slate-500 dark:text-slate-400">

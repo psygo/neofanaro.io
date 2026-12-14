@@ -16,6 +16,7 @@ import {
 } from "./leagueTable"
 import { AddGameForm } from "./addGameForm"
 import { AddPlayerForm } from "./addPlayerForm"
+import { CollapsibleFormCard } from "./collapsibleFormCard"
 import { CreateDivisionForm } from "./createDivisionForm"
 import { CreateLeagueForm } from "./createLeagueForm"
 import { DivisionTabs } from "./divisionTabs"
@@ -104,19 +105,17 @@ export function LeagueSection({
           {lang === "pt" ? "Liga" : "League"}
         </h1>
         {isModerator ? (
-          showCreateLeagueForm ? (
-            <CreateLeagueForm />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowCreateLeagueForm(true)}
-              className="cursor-pointer rounded-full bg-slate-100 px-4 py-2 ring-1 ring-slate-200 transition duration-300 hover:bg-slate-200 dark:bg-slate-800 dark:ring-slate-700 dark:hover:bg-slate-700"
-            >
-              {lang === "pt"
+          <CollapsibleFormCard
+            label={
+              lang === "pt"
                 ? "+ Criar liga"
-                : "+ Create league"}
-            </button>
-          )
+                : "+ Create league"
+            }
+            open={showCreateLeagueForm}
+            onOpenChange={setShowCreateLeagueForm}
+          >
+            <CreateLeagueForm />
+          </CollapsibleFormCard>
         ) : (
           <p className="text-center text-slate-500 dark:text-slate-400">
             {lang === "pt"
@@ -292,39 +291,33 @@ function LeagueContent({
 
       {isModerator && (
         <div className="flex flex-wrap gap-3">
-          {showAddPlayerForm ? (
+          <CollapsibleFormCard
+            label={
+              lang === "pt"
+                ? "+ Adicionar jogador"
+                : "+ Add player"
+            }
+            open={showAddPlayerForm}
+            onOpenChange={setShowAddPlayerForm}
+          >
             <AddPlayerForm
               divisions={divisions.map(
                 (entry) => entry.division,
               )}
               allPlayers={allPlayers}
             />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowAddPlayerForm(true)}
-              className="cursor-pointer self-start rounded-full bg-slate-100 px-4 py-2 ring-1 ring-slate-200 transition duration-300 hover:bg-slate-200 dark:bg-slate-800 dark:ring-slate-700 dark:hover:bg-slate-700"
-            >
-              {lang === "pt"
-                ? "+ Adicionar jogador"
-                : "+ Add player"}
-            </button>
-          )}
-          {showCreateDivisionForm ? (
-            <CreateDivisionForm leagueId={league.id} />
-          ) : (
-            <button
-              type="button"
-              onClick={() =>
-                setShowCreateDivisionForm(true)
-              }
-              className="cursor-pointer self-start rounded-full bg-slate-100 px-4 py-2 ring-1 ring-slate-200 transition duration-300 hover:bg-slate-200 dark:bg-slate-800 dark:ring-slate-700 dark:hover:bg-slate-700"
-            >
-              {lang === "pt"
+          </CollapsibleFormCard>
+          <CollapsibleFormCard
+            label={
+              lang === "pt"
                 ? "+ Criar divisão"
-                : "+ Create division"}
-            </button>
-          )}
+                : "+ Create division"
+            }
+            open={showCreateDivisionForm}
+            onOpenChange={setShowCreateDivisionForm}
+          >
+            <CreateDivisionForm leagueId={league.id} />
+          </CollapsibleFormCard>
         </div>
       )}
 
@@ -337,6 +330,7 @@ function LeagueContent({
             games={picker.games}
             loading={picker.loading}
             onAddNewGame={handleAddNewGame}
+            onClose={() => setPicker(null)}
           />
         </div>
       )}
@@ -352,20 +346,19 @@ function LeagueContent({
         </div>
       )}
 
-      {isModerator &&
-        (showCreateLeagueForm ? (
-          <CreateLeagueForm />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setShowCreateLeagueForm(true)}
-            className="cursor-pointer self-start rounded-full bg-slate-100 px-4 py-2 ring-1 ring-slate-200 transition duration-300 hover:bg-slate-200 dark:bg-slate-800 dark:ring-slate-700 dark:hover:bg-slate-700"
-          >
-            {lang === "pt"
+      {isModerator && (
+        <CollapsibleFormCard
+          label={
+            lang === "pt"
               ? "+ Criar liga"
-              : "+ Create league"}
-          </button>
-        ))}
+              : "+ Create league"
+          }
+          open={showCreateLeagueForm}
+          onOpenChange={setShowCreateLeagueForm}
+        >
+          <CreateLeagueForm />
+        </CollapsibleFormCard>
+      )}
     </div>
   )
 }
