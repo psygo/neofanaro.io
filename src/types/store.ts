@@ -18,6 +18,8 @@ export type ProductFromDb = {
   tags: string[]
   active: boolean
   images: ProductImage[]
+  fileBlobUrl: string | null
+  fileName: string | null
 }
 
 export type CartItemWithProduct = {

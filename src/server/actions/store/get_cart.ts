@@ -6,6 +6,7 @@ import { CartItemWithProduct } from "@types"
 
 import { db, cartItemsTable, productsTable } from "@db"
 import { getCurrentPlayer } from "@server/auth/session"
+import { getImagesByProductIds } from "@server/utils/productImages"
 
 export async function get_cart(): Promise<
   CartItemWithProduct[]
@@ -26,5 +27,15 @@ export async function get_cart(): Promise<
     )
     .where(eq(cartItemsTable.playerId, player.id))
 
-  return rows as CartItemWithProduct[]
+  const imagesMap = await getImagesByProductIds(
+    rows.map((row) => row.product.id),
+  )
+
+  return rows.map((row) => ({
+    ...row,
+    product: {
+      ...row.product,
+      images: imagesMap.get(row.product.id) ?? [],
+    },
+  })) as CartItemWithProduct[]
 }
