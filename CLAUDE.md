@@ -21,3 +21,7 @@ If it's 10 or more, run a full codebase audit first (architecture consistency, d
 ## Don't touch article content text
 
 Never edit the prose/text content of an article entry (`src/components/articles/entries/*.tsx`) unless explicitly asked to in that same request. Structural or styling work on those files (props, layout, imports) is fine — the wording itself is off-limits without explicit instruction.
+
+## Format with Prettier
+
+Run `npx prettier --write` on every file you create or edit before committing. Don't hand-format or second-guess its output.
