@@ -7,7 +7,7 @@ import {
   getCurrentPlayer,
 } from "@server"
 
-import { formatPrice } from "../../store/formatPrice"
+import { formatPrice } from "../formatPrice"
 
 export const metadata: Metadata = {
   title: "Manage Products",
@@ -30,7 +30,7 @@ export default async function AdminProductsPage() {
             Manage Products
           </h1>
           <Link
-            href="/teacher/products/new"
+            href="/store/edit/new"
             className="cursor-pointer rounded-lg bg-slate-100 px-4 py-2 ring-1 ring-slate-200 transition duration-300 hover:bg-slate-200 dark:bg-slate-800 dark:ring-slate-700 dark:hover:bg-slate-700"
           >
             + New product
@@ -40,7 +40,7 @@ export default async function AdminProductsPage() {
           {(products ?? []).map((product) => (
             <Link
               key={product.id}
-              href={`/teacher/products/${product.id}`}
+              href={`/store/edit/${product.id}`}
               className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
             >
               <div className="flex flex-col">

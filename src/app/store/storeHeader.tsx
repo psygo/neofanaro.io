@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 import { useLang } from "@hooks"
 
@@ -18,7 +19,10 @@ const cartButtonClasses =
 
 export function StoreHeader() {
   const lang = useLang()
+  const pathname = usePathname() || "/"
   const { cartCount, cartError, isModerator } = useStore()
+  const isEditingProducts =
+    pathname.startsWith("/store/edit")
 
   return (
     <div className="flex flex-col gap-2">
@@ -27,9 +31,9 @@ export function StoreHeader() {
           {lang === "pt" ? "Loja" : "Store"}
         </h1>
         <div className="flex items-center gap-2">
-          {isModerator && (
+          {isModerator && !isEditingProducts && (
             <Link
-              href="/teacher/products"
+              href="/store/edit"
               className={secondaryButtonClasses}
             >
               Manage products

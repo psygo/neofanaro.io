@@ -8,8 +8,8 @@ export function revalidateProductPaths(
   productId: number,
   slug?: string,
 ) {
-  revalidatePath("/teacher/products")
-  revalidatePath(`/teacher/products/${productId}`)
+  revalidatePath("/store/edit")
+  revalidatePath(`/store/edit/${productId}`)
   revalidatePath("/store")
   if (slug) revalidatePath(`/store/${slug}`)
 }

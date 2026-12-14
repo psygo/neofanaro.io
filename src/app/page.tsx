@@ -9,7 +9,7 @@ import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
 import { CpiSuspense } from "@components/common/cpiSuspense"
 
-import { GoProfPresentationSection } from "./teacher/(tabs)/presentation/presentation"
+import { GoProfPresentationSection } from "./teacher/presentation/presentation"
 import { SoftwareWorkSection } from "./software/software"
 
 export default async function Home() {

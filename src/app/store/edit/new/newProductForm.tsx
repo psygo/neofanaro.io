@@ -10,7 +10,7 @@ export function NewProductForm() {
   return (
     <ProductForm
       onCreated={(productId) => {
-        router.push(`/teacher/products/${productId}`)
+        router.push(`/store/edit/${productId}`)
         router.refresh()
       }}
     />

@@ -7,7 +7,7 @@ import {
 import { getCurrentPlayer } from "@server/auth/session"
 
 // Issues short-lived client tokens for direct browser-to-Blob uploads
-// (product images and digital product files from /teacher/products),
+// (product images and digital product files from /store/edit),
 // bypassing the server action body-size limit entirely. Only
 // moderators may upload — checked here, not just hidden in the UI.
 export async function POST(
