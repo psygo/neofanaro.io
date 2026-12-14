@@ -33,10 +33,29 @@ export function ProductDetail({
   const [lightboxImage, setLightboxImage] =
     useState<ProductImage | null>(null)
 
-  const mainImage = getMainImage(product.images)
-  const otherImages = product.images.filter(
-    (image) => image.id !== mainImage?.id,
+  const images = product.images
+  const mainImage = getMainImage(images)
+  const [currentIndex, setCurrentIndex] = useState(() => {
+    const index = images.findIndex(
+      (image) => image.id === mainImage?.id,
+    )
+    return index === -1 ? 0 : index
+  })
+  const currentImage = images[currentIndex] ?? mainImage
+  const otherImages = images.filter(
+    (image) => image.id !== currentImage?.id,
   )
+
+  function showPreviousImage() {
+    setCurrentIndex(
+      (index) =>
+        (index - 1 + images.length) % images.length,
+    )
+  }
+
+  function showNextImage() {
+    setCurrentIndex((index) => (index + 1) % images.length)
+  }
 
   return (
     <section className="flex flex-col gap-4">
@@ -49,21 +68,37 @@ export function ProductDetail({
           : "← Back to store"}
       </Link>
       <div className="flex flex-col gap-6 md:flex-row md:items-start">
-        {mainImage && (
+        {currentImage && (
           <div className="flex flex-col gap-2 md:w-1/2">
-            <button
-              type="button"
-              onClick={() => setLightboxImage(mainImage)}
-              className="relative aspect-3/4 w-full cursor-zoom-in overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800"
-            >
-              <Image
-                src={mainImage.src}
-                alt={mainImage.alt}
-                fill
-                sizes="(min-width: 768px) 42rem, 100vw"
-                className="object-contain"
-              />
-            </button>
+            <div className="relative aspect-3/4 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage(currentImage)
+                }
+                className="absolute inset-0 cursor-zoom-in"
+              >
+                <Image
+                  src={currentImage.src}
+                  alt={currentImage.alt}
+                  fill
+                  sizes="(min-width: 768px) 42rem, 100vw"
+                  className="object-contain"
+                />
+              </button>
+              {images.length > 1 && (
+                <>
+                  <ImageCarouselArrow
+                    direction="left"
+                    onClick={showPreviousImage}
+                  />
+                  <ImageCarouselArrow
+                    direction="right"
+                    onClick={showNextImage}
+                  />
+                </>
+              )}
+            </div>
             {otherImages.length > 0 && (
               <div className="flex gap-2 overflow-x-auto">
                 {otherImages.map((image) => (
@@ -147,5 +182,40 @@ export function ProductDetail({
         />
       )}
     </section>
+  )
+}
+
+function ImageCarouselArrow({
+  direction,
+  onClick,
+}: {
+  direction: "left" | "right"
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={
+        direction === "left"
+          ? "Previous image"
+          : "Next image"
+      }
+      className={`absolute top-1/2 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition hover:bg-black/70 ${
+        direction === "left" ? "left-2" : "right-2"
+      }`}
+    >
+      <svg
+        className={`size-4 ${direction === "left" ? "rotate-180" : ""}`}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </button>
   )
 }
