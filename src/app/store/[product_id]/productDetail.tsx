@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 
 import { ProductFromDb } from "@types"
@@ -25,6 +26,13 @@ export function ProductDetail({
   const { cart, addToCart } = useStore()
   const quantityInCart = cart[product.id] ?? 0
 
+  const mainImage =
+    product.images.find((image) => image.isMain) ??
+    product.images[0]
+  const otherImages = product.images.filter(
+    (image) => image.id !== mainImage?.id,
+  )
+
   return (
     <section className="flex flex-col gap-4">
       <Link
@@ -35,6 +43,37 @@ export function ProductDetail({
           ? "← Voltar à loja"
           : "← Back to store"}
       </Link>
+      {mainImage && (
+        <div className="flex flex-col gap-2">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
+            <Image
+              src={mainImage.src}
+              alt={mainImage.alt}
+              fill
+              sizes="(min-width: 768px) 42rem, 100vw"
+              className="object-cover"
+            />
+          </div>
+          {otherImages.length > 0 && (
+            <div className="flex gap-2 overflow-x-auto">
+              {otherImages.map((image) => (
+                <div
+                  key={image.id}
+                  className="relative size-20 shrink-0 overflow-hidden rounded-md bg-gray-100 dark:bg-slate-800"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       <div
         className={`${containerOutline} flex flex-col gap-4`}
       >

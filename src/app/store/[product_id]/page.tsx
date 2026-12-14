@@ -15,7 +15,16 @@ export async function generateMetadata({
   const { product_id } = await params
   const product = await get_product_by_slug(product_id)
   if (!product) return {}
-  return { title: product.titleEn }
+  const thumbnail = product.images.find(
+    (image) => image.isMain,
+  )
+  return {
+    title: product.titleEn,
+    description: product.descriptionEn,
+    openGraph: thumbnail
+      ? { images: [{ url: thumbnail.src }] }
+      : undefined,
+  }
 }
 
 export default async function ProductPage({

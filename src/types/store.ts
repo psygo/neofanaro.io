@@ -1,3 +1,12 @@
+export type ProductImage = {
+  id: number
+  productId: number
+  src: string
+  alt: string
+  isMain: boolean
+  sortOrder: number
+}
+
 export type ProductFromDb = {
   id: number
   slug: string
@@ -8,6 +17,7 @@ export type ProductFromDb = {
   priceCents: number
   tags: string[]
   active: boolean
+  images: ProductImage[]
 }
 
 export type CartItemWithProduct = {

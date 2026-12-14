@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 
 import { ProductFromDb } from "@types"
@@ -49,11 +50,26 @@ function ProductCard({
   lang,
   inCart,
 }: ProductCardProps) {
+  const thumbnail = product.images.find(
+    (image) => image.isMain,
+  )
+
   return (
     <Link
       href={`/store/${product.slug}`}
       className={`${containerOutline} flex cursor-pointer flex-col gap-3`}
     >
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
+        {thumbnail && (
+          <Image
+            src={thumbnail.src}
+            alt={thumbnail.alt}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        )}
+      </div>
       <h3 className="text-md font-bold sm:text-lg">
         {localizedText(
           product.titleEn,
