@@ -53,14 +53,14 @@ export function ProductDetail({
             <button
               type="button"
               onClick={() => setLightboxImage(mainImage)}
-              className="relative aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800"
+              className="relative aspect-3/4 w-full cursor-zoom-in overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800"
             >
               <Image
                 src={mainImage.src}
                 alt={mainImage.alt}
                 fill
                 sizes="(min-width: 768px) 42rem, 100vw"
-                className="object-cover"
+                className="object-contain"
               />
             </button>
             {otherImages.length > 0 && (
@@ -70,14 +70,14 @@ export function ProductDetail({
                     key={image.id}
                     type="button"
                     onClick={() => setLightboxImage(image)}
-                    className="relative size-20 shrink-0 cursor-zoom-in overflow-hidden rounded-md bg-gray-100 dark:bg-slate-800"
+                    className="relative aspect-3/4 h-24 shrink-0 cursor-zoom-in overflow-hidden rounded-md bg-gray-100 dark:bg-slate-800"
                   >
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
-                      sizes="80px"
-                      className="object-cover"
+                      sizes="72px"
+                      className="object-contain"
                     />
                   </button>
                 ))}
