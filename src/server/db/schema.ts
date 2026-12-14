@@ -421,6 +421,12 @@ export const productsTable = pgTable("products", {
   priceCents: integer("price_cents").notNull(),
   tags: json().notNull().default([]),
   active: boolean().notNull().default(true),
+  // Set together: a digital product's deliverable, uploaded to Vercel
+  // Blob from the admin UI. Null for products with no file (lessons,
+  // anything fulfilled another way) — presence of a file is what
+  // triggers the post-purchase download email, not a separate flag.
+  fileBlobUrl: text("file_blob_url"),
+  fileName: text("file_name"),
 })
 
 export const productsRelations = relations(
