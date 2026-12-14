@@ -17,7 +17,6 @@ import { useArticles } from "@providers/articlesProvider"
 
 import { Modal } from "@components/common/modal"
 import { MultiSelect } from "@components/common/multiSelect"
-import { NewsletterSignup } from "@components/common/newsletterSignup"
 import { Pagination } from "@components/common/pagination"
 import { Select } from "@components/common/select"
 
@@ -244,8 +243,6 @@ export function ArticlesSection() {
         pageCount={pageCount}
         onPageChange={setPage}
       />
-      <hr className="w-full max-w-sm border-gray-200 dark:border-slate-800" />
-      <NewsletterSignup />
     </section>
   )
 }
