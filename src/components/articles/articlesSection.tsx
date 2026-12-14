@@ -234,7 +234,7 @@ export function ArticlesSection() {
           }
         />
       </Modal>
-      <div className="flex flex-col gap-3">
+      <div className="flex w-full flex-col gap-3">
         {visibleArticles.map((post) => (
           <ArticleCard key={post.id} post={post} />
         ))}
