@@ -18,7 +18,7 @@ const cartButtonClasses =
 
 export function StoreHeader() {
   const lang = useLang()
-  const { cartCount, cartError } = useStore()
+  const { cartCount, cartError, isModerator } = useStore()
 
   return (
     <div className="flex flex-col gap-2">
@@ -26,29 +26,39 @@ export function StoreHeader() {
         <h1 className="text-2xl font-black">
           {lang === "pt" ? "Loja" : "Store"}
         </h1>
-        <Link
-          href="/store/cart"
-          className={cartButtonClasses}
-        >
-          <svg
-            aria-hidden
-            className="size-4 shrink-0"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="flex items-center gap-2">
+          {isModerator && (
+            <Link
+              href="/teacher/products"
+              className={secondaryButtonClasses}
+            >
+              Manage products
+            </Link>
+          )}
+          <Link
+            href="/store/cart"
+            className={cartButtonClasses}
           >
-            <circle cx="9" cy="20" r="1.5" />
-            <circle cx="18" cy="20" r="1.5" />
-            <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6" />
-          </svg>
-          <span>
-            {lang === "pt" ? "Carrinho" : "Cart"}
-            {cartCount > 0 ? ` (${cartCount})` : ""}
-          </span>
-        </Link>
+            <svg
+              aria-hidden
+              className="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 7H6" />
+            </svg>
+            <span>
+              {lang === "pt" ? "Carrinho" : "Cart"}
+              {cartCount > 0 ? ` (${cartCount})` : ""}
+            </span>
+          </Link>
+        </div>
       </div>
       {cartError === "not_signed_in" && (
         <p className="text-sm text-red-600 dark:text-red-400">

@@ -26,6 +26,7 @@ export default async function StoreLayout({
         products={products}
         initialCart={cart}
         signedIn={!!player}
+        isModerator={!!player?.moderator}
       >
         <StoreHeader />
         {children}

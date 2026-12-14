@@ -22,6 +22,7 @@ type StoreContextValue = {
   cartCount: number
   cartTotalCents: number
   signedIn: boolean
+  isModerator: boolean
   cartError: "not_signed_in" | null
   addToCart: (productId: number) => void
   setQuantity: (productId: number, quantity: number) => void
@@ -37,6 +38,7 @@ type StoreProviderProps = {
   products: ProductFromDb[]
   initialCart: CartItemWithProduct[]
   signedIn: boolean
+  isModerator: boolean
 } & WithReactChildren
 
 // Shared across every /store/* page (via layout.tsx) so adding an
@@ -49,6 +51,7 @@ export function StoreProvider({
   products,
   initialCart,
   signedIn,
+  isModerator,
   children,
 }: StoreProviderProps) {
   const [cart, setCart] = useState<Cart>(() =>
@@ -123,6 +126,7 @@ export function StoreProvider({
         cartCount,
         cartTotalCents,
         signedIn,
+        isModerator,
         cartError,
         addToCart,
         setQuantity,
