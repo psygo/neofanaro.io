@@ -42,7 +42,7 @@ export function MarkdownText({
   className = "",
 }: MarkdownTextProps) {
   return (
-    <div className={className}>
+    <div className={`break-words ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkBreaks]}
         components={components}

@@ -70,7 +70,7 @@ function ProductCard({
           />
         )}
       </div>
-      <h3 className="text-md font-bold sm:text-lg">
+      <h3 className="text-md line-clamp-2 font-bold sm:text-lg">
         {localizedText(
           product.titleEn,
           product.titlePt,
@@ -83,7 +83,7 @@ function ProductCard({
           product.descriptionPt,
           lang,
         )}
-        className="grow text-sm text-gray-600 dark:text-slate-300"
+        className="line-clamp-3 grow text-sm text-gray-600 dark:text-slate-300"
       />
       <div className="flex flex-wrap gap-2">
         {product.tags.map((tag) => (
