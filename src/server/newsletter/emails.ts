@@ -16,10 +16,20 @@ import {
 // Every email leads with this masthead, logo on the left, so it reads
 // as coming from the site even inside an inbox with no other branding.
 function emailHeader(): string {
-  return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;">
-     <img src="${SITE_URL}/logos/fanaro.io_64.png" width="28" height="28" alt="" style="display:block;" />
-     <a href="${SITE_URL}" style="font-size:16px;font-weight:700;color:#0f172a;text-decoration:none;">neofanaro.io</a>
-   </div>`
+  // A table rather than flexbox's `gap`, which several email clients
+  // (Outlook desktop among them) silently drop — the cell's width
+  // below is what actually guarantees the spacing everywhere.
+  return `<table role="presentation" style="margin-bottom:24px;border-collapse:collapse;">
+     <tr>
+       <td style="padding:0;">
+         <img src="${SITE_URL}/logos/fanaro.io_64.png" width="28" height="28" alt="" style="display:block;" />
+       </td>
+       <td style="width:14px;padding:0;">&nbsp;</td>
+       <td style="padding:0;">
+         <a href="${SITE_URL}" style="font-size:16px;font-weight:700;color:#0f172a;text-decoration:none;">neofanaro.io</a>
+       </td>
+     </tr>
+   </table>`
 }
 
 function emailShell(bodyHtml: string): string {
@@ -101,8 +111,15 @@ export async function sendIssueEmail(
   // that can't be rendered outside the real page, so the email links
   // out to the article itself instead — just its thumbnail and
   // description as a teaser.
+  //
+  // Not a link: Gmail's "Show trimmed content" heuristic collapses the
+  // title/thumbnail/description under a "..." toggle when the masthead
+  // above them and this image both link out this close to the top —
+  // it reads as a "view in browser" style quoted header. Only the
+  // "read more" link below stays clickable, keeping link density near
+  // the top low enough that Gmail stops treating it that way.
   const thumbnailHtml = article.thumbnailSrc
-    ? `<a href="${articleUrl}"><img src="${article.thumbnailSrc.startsWith("http") ? article.thumbnailSrc : `${SITE_URL}${article.thumbnailSrc}`}" alt="" style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:16px;" /></a>`
+    ? `<img src="${article.thumbnailSrc.startsWith("http") ? article.thumbnailSrc : `${SITE_URL}${article.thumbnailSrc}`}" alt="" style="display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:16px;" />`
     : ""
 
   const body = `<h2 style="margin-top:0;">${title}</h2>
