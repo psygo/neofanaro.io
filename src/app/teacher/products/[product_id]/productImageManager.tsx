@@ -26,19 +26,32 @@ export function ProductImageManager({
   images,
 }: ProductImageManagerProps) {
   const [isPending, startTransition] = useTransition()
-  const [uploading, setUploading] = useState(false)
+  const [uploadProgress, setUploadProgress] = useState<{
+    done: number
+    total: number
+  } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  async function handleUpload(file: File) {
-    setUploading(true)
+  async function handleUpload(files: File[]) {
+    setUploadProgress({ done: 0, total: files.length })
     try {
-      const { url, fileName } = await uploadToBlob(
-        file,
-        `store/${productSlug}`,
-      )
-      await add_product_image(productId, url, fileName)
+      // Uploaded one at a time rather than in parallel: each insert
+      // picks its sortOrder (and whether it's the first/main image)
+      // from the current rows, which would race if done concurrently.
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i]
+        const { url, fileName } = await uploadToBlob(
+          file,
+          `store/${productSlug}`,
+        )
+        await add_product_image(productId, url, fileName)
+        setUploadProgress({
+          done: i + 1,
+          total: files.length,
+        })
+      }
     } finally {
-      setUploading(false)
+      setUploadProgress(null)
       if (fileInputRef.current)
         fileInputRef.current.value = ""
     }
@@ -98,16 +111,18 @@ export function ProductImageManager({
         ref={fileInputRef}
         type="file"
         accept="image/*"
-        disabled={uploading}
+        multiple
+        disabled={uploadProgress !== null}
         onChange={(e) => {
-          const file = e.target.files?.[0]
-          if (file) handleUpload(file)
+          const files = Array.from(e.target.files ?? [])
+          if (files.length > 0) handleUpload(files)
         }}
         className="text-sm"
       />
-      {uploading && (
+      {uploadProgress && (
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Uploading...
+          Uploading {uploadProgress.done}/
+          {uploadProgress.total}...
         </p>
       )}
     </div>
