@@ -84,6 +84,7 @@ function ProductCard({
           lang,
         )}
         className="line-clamp-3 grow text-sm text-gray-600 dark:text-slate-300"
+        allowLinks={false}
       />
       <div className="flex flex-wrap gap-2">
         {product.tags.map((tag) => (

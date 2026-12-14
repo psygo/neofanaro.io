@@ -32,20 +32,33 @@ const components: Components = {
   ),
 }
 
+// Strips links down to their plain text — for previews that are
+// themselves nested inside a Link (e.g. a store card), where a
+// markdown link would render a nested <a>, which is invalid HTML and
+// causes a hydration mismatch.
+const componentsWithoutLinks: Components = {
+  ...components,
+  a: ({ children }) => <>{children}</>,
+}
+
 type MarkdownTextProps = {
   content: string
   className?: string
+  allowLinks?: boolean
 }
 
 export function MarkdownText({
   content,
   className = "",
+  allowLinks = true,
 }: MarkdownTextProps) {
   return (
     <div className={`break-words ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkBreaks]}
-        components={components}
+        components={
+          allowLinks ? components : componentsWithoutLinks
+        }
       >
         {content}
       </ReactMarkdown>
