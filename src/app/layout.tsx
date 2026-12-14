@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Script from "next/script"
 
 import "@utils"
 
@@ -72,7 +73,14 @@ export default async function RootLayout({
           // server-rendered — this only covers signed-out visitors,
           // whose preference only lives in localStorage, and needs to
           // land before first paint to avoid a flash back to default.
-          <script
+          // next/script's beforeInteractive strategy (rather than a
+          // plain <script> tag) is what Next.js itself recommends for
+          // this exact case — React otherwise warns that a <script>
+          // rendered by a component never executes when a later
+          // client-side update (e.g. router.refresh()) re-inserts it.
+          <Script
+            id="site-theme-preload"
+            strategy="beforeInteractive"
             dangerouslySetInnerHTML={{
               __html: `try{if(localStorage.getItem("site-theme")==="neobrutalist")document.documentElement.classList.add("theme-neobrutalist")}catch(e){}`,
             }}
