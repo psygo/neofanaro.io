@@ -85,7 +85,7 @@ export function ProductImageManager({
                   )
                 })
               }
-              className="text-xs text-slate-600 underline-offset-2 hover:underline disabled:cursor-default disabled:text-slate-400 disabled:no-underline dark:text-slate-400"
+              className="cursor-pointer text-xs text-slate-600 underline-offset-2 hover:underline disabled:cursor-default disabled:text-slate-400 disabled:no-underline dark:text-slate-400"
             >
               {image.isMain ? "Main" : "Set as main"}
             </button>
@@ -100,7 +100,7 @@ export function ProductImageManager({
                   )
                 })
               }
-              className="text-xs text-red-600 hover:underline dark:text-red-400"
+              className="cursor-pointer text-xs text-red-600 hover:underline disabled:cursor-default disabled:text-red-400 dark:text-red-400"
             >
               Delete
             </button>
@@ -117,7 +117,7 @@ export function ProductImageManager({
           const files = Array.from(e.target.files ?? [])
           if (files.length > 0) handleUpload(files)
         }}
-        className="text-sm"
+        className="text-sm text-slate-500 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-700 hover:file:bg-slate-200 disabled:file:cursor-default dark:text-slate-400 dark:file:bg-slate-800 dark:file:text-slate-200 dark:hover:file:bg-slate-700"
       />
       {uploadProgress && (
         <p className="text-sm text-slate-500 dark:text-slate-400">
