@@ -508,3 +508,60 @@ export const orderItemsRelations = relations(
     }),
   }),
 )
+
+export const newsletterSubscriberStatusEnum = pgEnum(
+  "newsletter_subscriber_status",
+  ["pending", "confirmed", "unsubscribed"],
+)
+
+export const newsletterSubscribersTable = pgTable(
+  "newsletter_subscribers",
+  {
+    id: serial().primaryKey(),
+    email: text().notNull(),
+    lang: text().notNull().default("en"),
+    status: newsletterSubscriberStatusEnum()
+      .notNull()
+      .default("pending"),
+    confirmToken: text("confirm_token").notNull(),
+    unsubscribeToken: text("unsubscribe_token").notNull(),
+    createdAt: timestamp("created_at")
+      .notNull()
+      .defaultNow(),
+    confirmedAt: timestamp("confirmed_at"),
+  },
+  (table) => [
+    uniqueIndex("newsletter_subscribers_email_idx").on(
+      table.email,
+    ),
+  ],
+)
+
+// One row per article that's already gone out as a newsletter issue —
+// lets the send script refuse to send the same article twice.
+export const newsletterSendsTable = pgTable(
+  "newsletter_sends",
+  {
+    id: serial().primaryKey(),
+    articleId: integer("article_id").notNull(),
+    recipientCount: integer("recipient_count")
+      .notNull()
+      .default(0),
+    sentAt: timestamp("sent_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("newsletter_sends_article_idx").on(
+      table.articleId,
+    ),
+  ],
+)
+
+export const newsletterSendsRelations = relations(
+  newsletterSendsTable,
+  ({ one }) => ({
+    article: one(articlesTable, {
+      fields: [newsletterSendsTable.articleId],
+      references: [articlesTable.id],
+    }),
+  }),
+)
