@@ -45,7 +45,10 @@ export function ArticleCard({ post }: ArticleCardProps) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <LangLink href={`/articles/${post.path}`}>
+      <LangLink
+        href={`/articles/${post.path}`}
+        className="block w-full"
+      >
         <div
           style={{ borderLeftWidth: 0 }}
           className={`neo:rounded-none neo:border-[3px] neo:border-black neo:bg-white neo:shadow-[6px_6px_0_0_#000] neo:transition-[transform,box-shadow] neo:duration-150 neo:ease-linear neo:hover:translate-x-0.75 neo:hover:translate-y-0.75 neo:hover:bg-white neo:hover:shadow-[2px_2px_0_0_#000] neo:dark:border-white neo:dark:bg-slate-900 neo:dark:shadow-[6px_6px_0_0_#fff] neo:dark:hover:bg-slate-900 neo:dark:hover:shadow-[2px_2px_0_0_#fff] relative flex flex-row gap-4 overflow-hidden ${cardDecoration}`}
