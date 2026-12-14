@@ -5,6 +5,7 @@ import Stripe from "stripe"
 
 import { db, ordersTable } from "@db"
 import { stripe } from "@server/payments/stripe"
+import { deliverDigitalItems } from "@server/store/deliverOrder"
 
 export async function POST(request: Request) {
   const body = await request.text()
@@ -41,6 +42,14 @@ export async function POST(request: Request) {
                 : null,
           })
           .where(eq(ordersTable.id, Number(orderId)))
+
+        await deliverDigitalItems(Number(orderId)).catch(
+          (e) =>
+            console.error(
+              `Failed to deliver digital items for order ${orderId}:`,
+              e,
+            ),
+        )
       }
       break
     }
