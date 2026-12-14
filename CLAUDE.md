@@ -12,7 +12,7 @@ After completing a task, commit the changes and push to `main` without asking fo
 
 The commit SHA of the last full audit is tracked in `.claude/last-audit-commit`. Before starting new work, check the commit count since that marker:
 
-```
+```bash
 git rev-list $(cat .claude/last-audit-commit)..HEAD --count
 ```
 
@@ -25,3 +25,7 @@ Never edit the prose/text content of an article entry (`src/components/articles/
 ## Format with Prettier
 
 Run `npx prettier --write` on every file you create or edit before committing. Don't hand-format or second-guess its output.
+
+## Lint Markdown files
+
+Run `npm run lint:md` after creating or editing any `.md` file and fix what it reports before committing. Config lives in `.markdownlint.json` (line-length is disabled; everything else is default).
