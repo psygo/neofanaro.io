@@ -11,6 +11,8 @@ import { useLang } from "@hooks"
 
 import { getMainImage, localizedText } from "@utils"
 
+import { MarkdownText } from "@components/common/markdownText"
+
 import { formatPrice } from "./formatPrice"
 import { useStore } from "./storeProvider"
 
@@ -75,13 +77,14 @@ function ProductCard({
           lang,
         )}
       </h3>
-      <p className="grow text-sm text-gray-600 dark:text-slate-300">
-        {localizedText(
+      <MarkdownText
+        content={localizedText(
           product.descriptionEn,
           product.descriptionPt,
           lang,
         )}
-      </p>
+        className="grow text-sm text-gray-600 dark:text-slate-300"
+      />
       <div className="flex flex-wrap gap-2">
         {product.tags.map((tag) => (
           <span

@@ -14,6 +14,7 @@ import { useLang } from "@hooks"
 import { getMainImage, localizedText } from "@utils"
 
 import { ArticleImageLightbox } from "@components/articles/articleImageLightbox"
+import { MarkdownText } from "@components/common/markdownText"
 
 import { formatPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
@@ -95,13 +96,14 @@ export function ProductDetail({
               lang,
             )}
           </h1>
-          <p className="text-gray-700 dark:text-slate-300">
-            {localizedText(
+          <MarkdownText
+            content={localizedText(
               product.descriptionEn,
               product.descriptionPt,
               lang,
             )}
-          </p>
+            className="text-gray-700 dark:text-slate-300"
+          />
           <div className="flex flex-wrap gap-2">
             {product.tags.map((tag) => (
               <span

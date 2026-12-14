@@ -91,7 +91,7 @@ export function ProductForm({
         />
       </label>
       <label className={labelClasses}>
-        Description (English)
+        Description (English, Markdown supported)
         <textarea
           name="descriptionEn"
           required
@@ -101,7 +101,7 @@ export function ProductForm({
         />
       </label>
       <label className={labelClasses}>
-        Description (Portuguese)
+        Description (Portuguese, Markdown supported)
         <textarea
           name="descriptionPt"
           required
