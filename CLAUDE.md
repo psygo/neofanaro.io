@@ -1,0 +1,19 @@
+# Architecture & coding management
+
+## Don't repeat code
+
+If the same (or near-identical) logic or markup appears in two places, extract it into a shared component, hook, or utility rather than copy-pasting. Before writing new UI or logic, check whether an existing component already does it (e.g. the `Article*` family in `src/components/articles/`, `@hooks`, `@utils`) and extend or reuse it instead of duplicating. A second copy is the signal to abstract — don't wait for a third.
+
+## Commit and push automatically
+
+After completing a task, commit the changes and push to `main` without asking for confirmation first — this is a solo project with no PR review step. Prefer atomic commits: one logical change per commit, rather than bundling unrelated changes together. Still follow the repo's normal commit hygiene (meaningful messages, no secrets staged).
+
+## Audit every 10 commits
+
+The commit SHA of the last full audit is tracked in `.claude/last-audit-commit`. Before starting new work, check the commit count since that marker:
+
+```
+git rev-list $(cat .claude/last-audit-commit)..HEAD --count
+```
+
+If it's 10 or more, run a full codebase audit first (architecture consistency, dead code, duplicated logic, schema drift) using the `code-review` or `adversarial-reviewer` skill against the full `main` branch rather than a diff, then update `.claude/last-audit-commit` to the current `HEAD` SHA before continuing with the requested task.
