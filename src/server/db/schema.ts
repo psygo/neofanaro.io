@@ -428,6 +428,38 @@ export const productsRelations = relations(
   ({ many }) => ({
     cartItems: many(cartItemsTable),
     orderItems: many(orderItemsTable),
+    images: many(productImagesTable),
+  }),
+)
+
+export const productImagesTable = pgTable(
+  "product_images",
+  {
+    id: serial().primaryKey(),
+    productId: integer("product_id").notNull(),
+    src: text().notNull(),
+    alt: text().notNull().default(""),
+    // Exactly one image per product should have this set — enforced in
+    // code (see setMainProductImage), not a DB constraint, since it's a
+    // "this one out of many" rule rather than a per-row invariant.
+    isMain: boolean("is_main").notNull().default(false),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (table) => [
+    uniqueIndex("product_images_product_sort_idx").on(
+      table.productId,
+      table.sortOrder,
+    ),
+  ],
+)
+
+export const productImagesRelations = relations(
+  productImagesTable,
+  ({ one }) => ({
+    product: one(productsTable, {
+      fields: [productImagesTable.productId],
+      references: [productsTable.id],
+    }),
   }),
 )
 

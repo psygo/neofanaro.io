@@ -211,6 +211,13 @@
       "when": 1797261673515,
       "tag": "0029_newsletter_email_events",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797267462980,
+      "tag": "0030_lush_umar",
+      "breakpoints": true
     }
   ]
 }
