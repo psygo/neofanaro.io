@@ -67,6 +67,13 @@ export function NewsletterSignup() {
             : "Please enter a valid email."}
         </p>
       )}
+      {state.errorCode === "server_error" && (
+        <p className="text-xs text-red-600 dark:text-red-400">
+          {lang === "pt"
+            ? "Algo deu errado. Tente novamente mais tarde."
+            : "Something went wrong. Please try again later."}
+        </p>
+      )}
     </form>
   )
 }

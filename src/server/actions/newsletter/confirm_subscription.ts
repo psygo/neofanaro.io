@@ -3,6 +3,7 @@
 import { eq } from "drizzle-orm"
 
 import { db, newsletterSubscribersTable } from "@db"
+import { findSubscriberByToken } from "@server/newsletter/subscribers"
 
 export type ConfirmSubscriptionResult =
   | "confirmed"
@@ -12,22 +13,29 @@ export type ConfirmSubscriptionResult =
 export async function confirm_subscription(
   token: string,
 ): Promise<ConfirmSubscriptionResult> {
-  const [subscriber] = await db
-    .select()
-    .from(newsletterSubscribersTable)
-    .where(
-      eq(newsletterSubscribersTable.confirmToken, token),
+  try {
+    const subscriber = await findSubscriberByToken(
+      newsletterSubscribersTable.confirmToken,
+      token,
     )
-    .limit(1)
 
-  if (!subscriber) return "invalid_token"
-  if (subscriber.status === "confirmed")
-    return "already_confirmed"
+    if (!subscriber) return "invalid_token"
+    if (subscriber.status === "confirmed")
+      return "already_confirmed"
 
-  await db
-    .update(newsletterSubscribersTable)
-    .set({ status: "confirmed", confirmedAt: new Date() })
-    .where(eq(newsletterSubscribersTable.id, subscriber.id))
+    await db
+      .update(newsletterSubscribersTable)
+      .set({ status: "confirmed", confirmedAt: new Date() })
+      .where(
+        eq(newsletterSubscribersTable.id, subscriber.id),
+      )
 
-  return "confirmed"
+    return "confirmed"
+  } catch (e) {
+    console.error(
+      "Failed to confirm newsletter subscription:",
+      e,
+    )
+    return "invalid_token"
+  }
 }
