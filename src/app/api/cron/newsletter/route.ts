@@ -7,19 +7,18 @@ import {
   newsletterSendsTable,
 } from "@db"
 import { sendArticleIssue } from "@server/newsletter/sendArticleIssue"
+import { requireBearer } from "@server/utils/requireBearer"
 
 // Vercel Cron calls this on the schedule in vercel.json, sending
 // `Authorization: Bearer $CRON_SECRET` automatically — the same
 // secret, set as a Vercel env var, is checked here so no one else can
 // trigger a send by hitting this URL directly.
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization")
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 },
-    )
-  }
+  const unauthorized = requireBearer(
+    request,
+    process.env.CRON_SECRET,
+  )
+  if (unauthorized) return unauthorized
 
   const unsent = await db
     .select({ path: articlesTable.path })

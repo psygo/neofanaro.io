@@ -1,18 +1,14 @@
 import { NextResponse } from "next/server"
 
 import { sendArticleIssue } from "@server/newsletter/sendArticleIssue"
+import { requireBearer } from "@server/utils/requireBearer"
 
 export async function POST(request: Request) {
-  const authHeader = request.headers.get("authorization")
-  if (
-    authHeader !==
-    `Bearer ${process.env.NEWSLETTER_SEND_SECRET}`
-  ) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 },
-    )
-  }
+  const unauthorized = requireBearer(
+    request,
+    process.env.NEWSLETTER_SEND_SECRET,
+  )
+  if (unauthorized) return unauthorized
 
   const { slug } = await request.json()
   if (!slug) {

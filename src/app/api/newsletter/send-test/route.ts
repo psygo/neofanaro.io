@@ -1,26 +1,20 @@
 import { eq } from "drizzle-orm"
 import { NextResponse } from "next/server"
 
-import { ArticleWithComments } from "@types"
-
 import { db, articlesTable } from "@db"
 import { sendIssueEmail } from "@server/newsletter/emails"
+import { requireBearer } from "@server/utils/requireBearer"
 
 // Sends a one-off preview of an article's newsletter email to a single
 // address, regardless of the article's status — doesn't touch
 // newsletter_sends, so it never blocks the real send once the article
 // is actually published.
 export async function POST(request: Request) {
-  const authHeader = request.headers.get("authorization")
-  if (
-    authHeader !==
-    `Bearer ${process.env.NEWSLETTER_SEND_SECRET}`
-  ) {
-    return NextResponse.json(
-      { error: "Unauthorized" },
-      { status: 401 },
-    )
-  }
+  const unauthorized = requireBearer(
+    request,
+    process.env.NEWSLETTER_SEND_SECRET,
+  )
+  if (unauthorized) return unauthorized
 
   const { slug, to, lang } = await request.json()
   if (!slug || !to) {
@@ -43,19 +37,12 @@ export async function POST(request: Request) {
     )
   }
 
-  const articleForEmail = {
-    ...article,
-    series: [],
-    comments: [],
-    currentPlayer: null,
-  } as ArticleWithComments
-
   try {
     await sendIssueEmail(
       to,
       "test-unsubscribe-token",
       lang ?? "en",
-      articleForEmail,
+      article,
     )
   } catch (e) {
     console.error("send-test failed:", e)
