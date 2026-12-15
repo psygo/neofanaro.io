@@ -7,6 +7,7 @@ import Image from "next/image"
 import {
   add_product_image,
   delete_product_image,
+  move_product_image,
   set_main_product_image,
 } from "@actions"
 
@@ -60,7 +61,7 @@ export function ProductImageManager({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-3">
-        {images.map((image) => (
+        {images.map((image, index) => (
           <div
             key={image.id}
             className="flex w-28 flex-col items-center gap-1"
@@ -73,6 +74,44 @@ export function ProductImageManager({
                 sizes="112px"
                 className="object-cover"
               />
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={isPending || index === 0}
+                onClick={() =>
+                  startTransition(async () => {
+                    await move_product_image(
+                      productId,
+                      image.id,
+                      "left",
+                    )
+                  })
+                }
+                aria-label="Move image left"
+                className="cursor-pointer text-xs text-slate-600 underline-offset-2 hover:underline disabled:cursor-default disabled:text-slate-400 disabled:no-underline dark:text-slate-400"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                disabled={
+                  isPending || index === images.length - 1
+                }
+                onClick={() =>
+                  startTransition(async () => {
+                    await move_product_image(
+                      productId,
+                      image.id,
+                      "right",
+                    )
+                  })
+                }
+                aria-label="Move image right"
+                className="cursor-pointer text-xs text-slate-600 underline-offset-2 hover:underline disabled:cursor-default disabled:text-slate-400 disabled:no-underline dark:text-slate-400"
+              >
+                →
+              </button>
             </div>
             <button
               type="button"
