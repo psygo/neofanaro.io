@@ -24,6 +24,7 @@ import { ProductFormatTags } from "@components/common/productFormatTags"
 import { formatPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
 import { useStore } from "../storeProvider"
+import { getWisePayUrl } from "../wisePayUrl"
 
 type ProductDetailProps = {
   product: ProductFromDb
@@ -50,6 +51,10 @@ export function ProductDetail({
   const { formatTags, topicTags } = splitProductTags(
     product.tags,
   )
+  // Lessons are booked manually, not fulfilled digitally — paying
+  // through Wise instead of Stripe checkout avoids the cut Stripe
+  // takes on an in-person service.
+  const isWisePayment = product.tags.includes("lesson")
   const otherImages = images.filter(
     (image) => image.id !== currentImage?.id,
   )
@@ -163,22 +168,37 @@ export function ProductDetail({
               {formatPrice(product.priceCents, lang)}
             </p>
             <div className="flex items-center gap-3">
-              {quantityInCart > 0 && (
-                <p className="text-sm text-gray-600 dark:text-slate-400">
+              {isWisePayment ? (
+                <a
+                  href={getWisePayUrl(product.priceCents)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={primaryButtonClasses}
+                >
                   {lang === "pt"
-                    ? `${quantityInCart} no carrinho`
-                    : `${quantityInCart} in cart`}
-                </p>
+                    ? "Pagar com Wise"
+                    : "Pay with Wise"}
+                </a>
+              ) : (
+                <>
+                  {quantityInCart > 0 && (
+                    <p className="text-sm text-gray-600 dark:text-slate-400">
+                      {lang === "pt"
+                        ? `${quantityInCart} no carrinho`
+                        : `${quantityInCart} in cart`}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product.id)}
+                    className={primaryButtonClasses}
+                  >
+                    {lang === "pt"
+                      ? "Adicionar"
+                      : "Add to cart"}
+                  </button>
+                </>
               )}
-              <button
-                type="button"
-                onClick={() => addToCart(product.id)}
-                className={primaryButtonClasses}
-              >
-                {lang === "pt"
-                  ? "Adicionar"
-                  : "Add to cart"}
-              </button>
             </div>
           </div>
         </div>
