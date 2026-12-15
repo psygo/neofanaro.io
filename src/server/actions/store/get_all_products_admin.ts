@@ -1,5 +1,7 @@
 "use server"
 
+import { asc } from "drizzle-orm"
+
 import { ProductFromDb } from "@types"
 
 import { db, productsTable } from "@db"
@@ -14,7 +16,10 @@ export async function get_all_products_admin(): Promise<
   const moderator = await requireModerator()
   if (!moderator) return null
 
-  const products = await db.select().from(productsTable)
+  const products = await db
+    .select()
+    .from(productsTable)
+    .orderBy(asc(productsTable.sortOrder))
   const imagesMap = await getImagesByProductIds(
     products.map((product) => product.id),
   )

@@ -427,6 +427,7 @@ export const productsTable = pgTable("products", {
   // triggers the post-purchase download email, not a separate flag.
   fileBlobUrl: text("file_blob_url"),
   fileName: text("file_name"),
+  sortOrder: integer("sort_order").notNull().default(0),
 })
 
 export const productsRelations = relations(

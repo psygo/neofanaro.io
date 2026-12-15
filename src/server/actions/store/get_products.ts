@@ -1,6 +1,6 @@
 "use server"
 
-import { eq } from "drizzle-orm"
+import { asc, eq } from "drizzle-orm"
 
 import { ProductFromDb } from "@types"
 
@@ -14,6 +14,7 @@ export async function get_products(): Promise<
     .select()
     .from(productsTable)
     .where(eq(productsTable.active, true))
+    .orderBy(asc(productsTable.sortOrder))
 
   const imagesMap = await getImagesByProductIds(
     products.map((product) => product.id),

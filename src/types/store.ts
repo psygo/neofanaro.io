@@ -20,6 +20,7 @@ export type ProductFromDb = {
   images: ProductImage[]
   fileBlobUrl: string | null
   fileName: string | null
+  sortOrder: number
 }
 
 export type CartItemWithProduct = {
