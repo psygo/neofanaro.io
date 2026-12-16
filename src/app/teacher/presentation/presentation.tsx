@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { containerOutline } from "@styles"
 
 import { WithReactChildren } from "@types"
@@ -156,15 +158,21 @@ function LessonTypes() {
   )
 }
 
-type PriceContainerProps = WithReactChildren
+type PriceContainerProps = WithReactChildren & {
+  href: string
+}
 
-function PriceContainer({ children }: PriceContainerProps) {
+function PriceContainer({
+  children,
+  href,
+}: PriceContainerProps) {
   return (
-    <div
-      className={`${containerOutline} flex w-full flex-col gap-0.5 bg-gray-50 shadow-sm dark:bg-slate-800`}
+    <Link
+      href={href}
+      className={`${containerOutline} flex w-full flex-col gap-0.5 bg-gray-50 shadow-sm transition hover:border-gray-400 dark:bg-slate-800 dark:hover:border-slate-500`}
     >
       {children}
-    </div>
+    </Link>
   )
 }
 
@@ -172,7 +180,7 @@ function PricePerHourCard() {
   const lang = useLang()
 
   return (
-    <PriceContainer>
+    <PriceContainer href="/store/private-lesson-single">
       <p className="text-xl font-black">
         {lang === "pt" ? "R$ 75" : "US$ 18"}
       </p>
@@ -187,7 +195,7 @@ function PricePerPackCard() {
   const lang = useLang()
 
   return (
-    <PriceContainer>
+    <PriceContainer href="/store/private-lesson-pack">
       <p className="text-xl font-black">
         {lang === "pt" ? "R$ 275" : "US$ 65"}
       </p>
