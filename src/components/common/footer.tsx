@@ -5,7 +5,7 @@ import { NewsletterSignup } from "@components/common/newsletterSignup"
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-10 flex max-w-lg flex-col items-center gap-4 border-t border-gray-200 px-8 pt-6 dark:border-slate-800">
+    <footer className="mx-auto mt-10 flex w-full max-w-lg flex-col items-center gap-4 border-t border-gray-200 px-8 pt-6 dark:border-slate-800">
       <NewsletterSignup />
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3 pb-3">
         <GithubLogo />

@@ -27,7 +27,7 @@ export function NewsletterSignup() {
           ? "Assine a newsletter"
           : "Subscribe to the newsletter"}
       </p>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <input
           type="email"
           name="email"
