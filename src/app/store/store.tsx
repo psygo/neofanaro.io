@@ -27,11 +27,6 @@ export function Store() {
 
   return (
     <section className="flex flex-col gap-4">
-      <p className="text-sm text-gray-600 dark:text-slate-400">
-        {lang === "pt"
-          ? "Esta é uma prévia da loja — nenhum pagamento é processado de verdade ainda."
-          : "This is a store preview — no payment is actually processed yet."}
-      </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <ProductCard
