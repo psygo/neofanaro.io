@@ -57,7 +57,7 @@ export function ArticleWidthSlider({
         }
         setIsDragging(true)
       }}
-      className="not-prose hidden shrink-0 cursor-ew-resize rounded p-1 text-gray-400 select-none hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200 sm:block"
+      className="not-prose sm:glass:hidden hidden shrink-0 cursor-ew-resize rounded p-1 text-gray-400 select-none hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200 sm:block"
       title="Drag to resize"
     >
       <svg

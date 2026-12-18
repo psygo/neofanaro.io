@@ -1,6 +1,10 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+} from "react"
 
 import { ArticleWithComments } from "@types"
 
@@ -80,8 +84,12 @@ export function Article({
   return (
     <article
       lang={articleLang}
-      className={`prose dark:prose-invert go-diagram-scope min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
-      style={{ maxWidth: `${maxWidth}rem` }}
+      className={`prose dark:prose-invert go-diagram-scope glass:max-w-none max-w-(--article-max-width) min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
+      style={
+        {
+          "--article-max-width": `${maxWidth}rem`,
+        } as CSSProperties
+      }
     >
       <ArticleViewTracker path={article.path} />
       {/* <ArticleProgressBar /> */}
