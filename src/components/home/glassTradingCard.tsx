@@ -118,7 +118,7 @@ export function GlassTradingCard() {
                     fill="currentColor"
                   />
                 </svg>
-                6d
+                Fox 7d
               </span>
             </div>
             <div className="relative mx-3 aspect-[4/5.3] overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20">
