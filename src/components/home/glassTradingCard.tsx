@@ -167,7 +167,7 @@ export function GlassTradingCard() {
             </div>
             <div
               aria-hidden="true"
-              className="glass-motion pointer-events-none absolute inset-0 mix-blend-soft-light dark:mix-blend-color-dodge"
+              className="glass-motion pointer-events-none absolute inset-0 mix-blend-normal dark:mix-blend-color-dodge"
               style={{
                 background: sheenGradient(
                   hover
