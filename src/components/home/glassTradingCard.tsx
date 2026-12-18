@@ -8,6 +8,8 @@ import { useLang } from "@hooks/useLang"
 
 type Pointer = { x: number; y: number; hover: boolean }
 
+const SHEEN_TILE = 520
+
 const resting: Pointer = { x: 0.5, y: 0.5, hover: false }
 
 function prefersReducedMotion() {
@@ -16,18 +18,14 @@ function prefersReducedMotion() {
   ).matches
 }
 
-// Slides the idle sheen back and forth as the page scrolls, like
-// the default theme's foil image does.
+// Drifts the idle sheen along as the page scrolls; the tiled
+// gradient makes it loop endlessly.
 function useScrollSheen() {
-  const [sheen, setSheen] = useState(50)
+  const [sheen, setSheen] = useState(0)
 
   useEffect(() => {
     function update() {
-      setSheen(
-        Math.round(
-          50 + 50 * Math.sin(window.scrollY / 180),
-        ),
-      )
+      setSheen(Math.round(window.scrollY * 0.35))
     }
     update()
     window.addEventListener("scroll", update, {
@@ -155,8 +153,8 @@ export function GlassTradingCard() {
                 label="Go"
                 value={
                   pt
-                    ? "Fox 6–7 dan · Livros"
-                    : "Fox 6–7 dan · Books"
+                    ? "Fox 7 dan · Autor"
+                    : "Fox 7 dan · Author"
                 }
               />
             </div>
@@ -166,19 +164,11 @@ export function GlassTradingCard() {
               style={{
                 background:
                   "linear-gradient(115deg,transparent 20%,#ff7eb3 30%,#ffd36e 38%,#7afcff 46%,#a98bff 54%,transparent 64%)",
-                backgroundSize: "300% 300%",
+                backgroundSize: `${SHEEN_TILE}px ${SHEEN_TILE}px`,
                 backgroundPosition: hover
-                  ? `${x * 100}% ${y * 100}%`
-                  : `${sheen}% ${sheen}%`,
+                  ? `${x * SHEEN_TILE}px ${y * SHEEN_TILE}px`
+                  : `${sheen}px ${sheen}px`,
                 opacity: hover ? 0.32 : 0.2,
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 mix-blend-overlay"
-              style={{
-                background:
-                  "repeating-linear-gradient(55deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px)",
               }}
             />
             <div
