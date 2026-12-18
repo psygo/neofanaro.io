@@ -7,6 +7,7 @@ import Image from "next/image"
 import { WithReactChildren } from "@types"
 
 import { ArticleImageLightbox } from "./articleImageLightbox"
+import { ResizableMedia } from "./resizableMedia"
 
 type ArticleImageWithLegendProps = WithReactChildren & {
   src: string
@@ -30,10 +31,7 @@ export function ArticleImageWithLegend({
 
   return (
     <div className="flex flex-col items-center gap-2 pt-4 pb-2.5">
-      <div
-        className="w-full px-4"
-        style={{ maxWidth: `${width}px` }}
-      >
+      <ResizableMedia defaultWidth={width} className="px-4">
         {/* Clipping via an ancestor's `overflow-hidden`, rather than
             relying on the <img> to clip its own raster content with
             its own `border-radius`, sidesteps a real Chromium
@@ -63,7 +61,7 @@ export function ArticleImageWithLegend({
             className="responsive-image mt-0 mb-0 block"
           />
         </button>
-      </div>
+      </ResizableMedia>
       <div className="px-10 text-sm text-slate-600 sm:text-base dark:text-slate-400 [&>p]:mt-0 [&>p]:mb-0">
         {children}
       </div>

@@ -9,6 +9,8 @@ import { WithReactChildren } from "@types"
 
 import { slugify } from "@utils"
 
+import { ResizableMedia } from "./resizableMedia"
+
 export { ArticleTableOfContents } from "./articleToc"
 export { DiagramRef } from "./diagramRef"
 export { ArticleImageWithLegend } from "./articleImageWithLegend"
@@ -291,7 +293,10 @@ export function ArticleYouTubeIframe({
 }: ArticleIframeProps) {
   return (
     <div className="mt-5 mb-5 flex justify-center">
-      <div className="mx-2 flex w-full max-w-lg flex-col gap-2 sm:mx-6">
+      <ResizableMedia
+        defaultWidth={512}
+        className="mx-2 flex w-full flex-col gap-2 sm:mx-6"
+      >
         <div className="flex aspect-video w-full items-center overflow-hidden rounded-md border border-slate-200 shadow-lg sm:rounded-lg dark:border-slate-700">
           <iframe
             className="h-full w-full"
@@ -306,7 +311,7 @@ export function ArticleYouTubeIframe({
             {children}
           </ArticleIframeCaption>
         )}
-      </div>
+      </ResizableMedia>
     </div>
   )
 }
@@ -325,7 +330,10 @@ export function ArticleBilibiliIframe({
 
   return (
     <div className="mt-5 mb-5 flex justify-center">
-      <div className="mx-6 flex w-full max-w-lg flex-col gap-2">
+      <ResizableMedia
+        defaultWidth={512}
+        className="mx-6 flex w-full flex-col gap-2"
+      >
         <div className="flex aspect-video w-full items-center overflow-hidden rounded-lg border border-slate-200 shadow-lg dark:border-slate-700">
           <iframe
             className="h-full w-full"
@@ -341,7 +349,7 @@ export function ArticleBilibiliIframe({
             {children}
           </ArticleIframeCaption>
         )}
-      </div>
+      </ResizableMedia>
     </div>
   )
 }
@@ -380,8 +388,9 @@ export function ArticleAiSenseiIframe({
 
   return (
     <div className="mt-5 mb-5 flex justify-center">
-      <div
-        className="mx-2 flex w-full max-w-lg flex-col gap-2 sm:mx-6"
+      <ResizableMedia
+        defaultWidth={512}
+        className="mx-2 flex w-full flex-col gap-2 sm:mx-6"
         style={{ containerType: "inline-size" }}
       >
         <div
@@ -406,7 +415,7 @@ export function ArticleAiSenseiIframe({
             {children}
           </ArticleIframeCaption>
         )}
-      </div>
+      </ResizableMedia>
     </div>
   )
 }
@@ -427,8 +436,9 @@ export function ArticleInstagramIframe({
 
   return (
     <div className="mt-8 mb-5 flex justify-center">
-      <div
-        className="mx-2 flex w-full max-w-lg flex-col gap-2 sm:mx-6"
+      <ResizableMedia
+        defaultWidth={512}
+        className="mx-2 flex w-full flex-col gap-2 sm:mx-6"
         style={{ containerType: "inline-size" }}
       >
         <div
@@ -453,7 +463,7 @@ export function ArticleInstagramIframe({
             {children}
           </ArticleIframeCaption>
         )}
-      </div>
+      </ResizableMedia>
     </div>
   )
 }

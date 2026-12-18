@@ -391,3 +391,14 @@ html.theme-glass {
 .theme-glass .glass-tint-border {
   border-color: var(--glass-hi-border);
 }
+
+.theme-glass .article-width {
+  border-radius: 28px;
+  padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .theme-glass .article-width {
+    padding: 2rem 2.5rem;
+  }
+}
