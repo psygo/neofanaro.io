@@ -10,8 +10,11 @@ import { ArticleWithComments } from "@types"
 
 import { useLang } from "@hooks"
 
+import { mainMaxWidthRem } from "@styles"
+
 import { localizedText } from "@utils"
 
+import { useSiteTheme } from "../common/siteThemeProvider"
 import { ArticleComments } from "./articleComments"
 // import { ArticleProgressBar } from "./articleProgressBar"
 import { ArticleViewTracker } from "./articleViewTracker"
@@ -32,8 +35,8 @@ type ArticleProps = {
   children: React.ReactNode
 }
 
-// An article's own default width, independent of <Main>'s (wider)
-// max width — the slider below lets it stretch up to that instead.
+// An article's own default width outside the glass theme, which
+// fills its column — the slider below lets it stretch up to that.
 const DEFAULT_MAX_WIDTH_REM = 42
 
 export function Article({
@@ -41,8 +44,9 @@ export function Article({
   children,
 }: ArticleProps) {
   const lang = useLang()
-  const [maxWidth, setMaxWidth] = useState(
-    DEFAULT_MAX_WIDTH_REM,
+  const { siteTheme } = useSiteTheme()
+  const [maxWidth, setMaxWidth] = useState<number | null>(
+    null,
   )
   const [isDragging, setIsDragging] = useState(false)
 
@@ -84,11 +88,13 @@ export function Article({
   return (
     <article
       lang={articleLang}
-      className={`prose dark:prose-invert go-diagram-scope glass:max-w-none max-w-(--article-max-width) min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
+      className={`prose dark:prose-invert go-diagram-scope glass:max-w-[var(--article-max-width,50rem)] max-w-[var(--article-max-width,42rem)] min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
       style={
-        {
-          "--article-max-width": `${maxWidth}rem`,
-        } as CSSProperties
+        maxWidth === null
+          ? undefined
+          : ({
+              "--article-max-width": `${maxWidth}rem`,
+            } as CSSProperties)
       }
     >
       <ArticleViewTracker path={article.path} />
@@ -103,7 +109,12 @@ export function Article({
             )}
           </ArticleTitle>
           <ArticleWidthSlider
-            maxWidth={maxWidth}
+            maxWidth={
+              maxWidth ??
+              (siteTheme === "glass"
+                ? mainMaxWidthRem
+                : DEFAULT_MAX_WIDTH_REM)
+            }
             setMaxWidth={setMaxWidth}
             setIsDragging={setIsDragging}
           />
