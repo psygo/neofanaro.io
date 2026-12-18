@@ -299,20 +299,12 @@ function GlassGoProfPresentation({
         <div className="grid flex-[1_1_320px] grid-cols-2 content-center gap-3.5">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
-          <a
-            href="mailto:philippefanaro@gmail.com"
-            className="glass-button col-span-2 flex items-center justify-center gap-2.5 rounded-2xl p-4 text-center font-semibold transition hover:opacity-90"
-          >
-            {lang === "pt"
-              ? "Fale comigo para uma partida educativa grátis"
-              : "Contact me for a free teaching game"}
-          </a>
+          <CourseVideo
+            url={courseVideoUrl(lang)}
+            title="Regras do Go"
+            className="glass:shadow-none col-span-2"
+          />
         </div>
-        <CourseVideo
-          url={courseVideoUrl(lang)}
-          title="Regras do Go"
-          className="glass:shadow-none w-full"
-        />
       </section>
     </div>
   )
@@ -328,7 +320,7 @@ function GlassPriceCard({
   return (
     <LangLink
       href={price.href}
-      className="flex flex-col gap-2.5 rounded-[22px] border border-(--glass-hi-border) bg-(--glass-hi) p-6 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+      className="glass-tint flex flex-col gap-2.5 rounded-[22px] p-6 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
     >
       <span className="text-sm text-(--glass-label)">
         {price.glassLabel[lang]}
