@@ -8,13 +8,14 @@ import { update_theme } from "@actions"
 
 import { ThemePreference } from "@types"
 
-import { useLang } from "@hooks"
+import { useIsClient, useLang } from "@hooks"
 
 import { Select } from "@components/common/select"
 
 export function ThemeForm() {
   const lang = useLang()
   const { theme, setTheme } = useTheme()
+  const mounted = useIsClient()
   const [, startTransition] = useTransition()
 
   function handleChange(newValue: string) {
@@ -31,7 +32,7 @@ export function ThemeForm() {
         {lang === "pt" ? "Modo do Tema" : "Theme Mode"}
       </label>
       <Select
-        value={theme ?? "system"}
+        value={mounted ? (theme ?? "system") : "system"}
         onChange={handleChange}
         options={[
           {
