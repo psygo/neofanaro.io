@@ -239,7 +239,7 @@ export function ChineseYouTubersAutodub({
         <ArticleParagraph>
           On Bilibili, I only know of{" "}
           <ArticleLink href="https://space.bilibili.com/en/271671622">
-            棋手唐天源 (Tang Tianyuan)
+            棋手唐天源 (Tang Tianyuan 1p)
           </ArticleLink>
           , thanks once again to Alexandre Amaro 8d Fox.
           And, in Korean, with autodubbing, I mostly only
@@ -268,6 +268,16 @@ export function ChineseYouTubersAutodub({
           </ArticleLink>{" "}
           channel.
         </ArticleParagraph>
+        <ArticleBlockQuote>
+          The
+          <ArticleLink href="https://allthingsgogame.com/2026/10/26/tang-tianyuan-going-pro-ai-suspicions-teaching-across-borders/">
+            <em>All Things Go Podcast</em> interviewed Tang
+            Tianyuan 1p recently
+          </ArticleLink>
+          . It seems he is way more impactful in the Chinese
+          community than I expected, probably one of the top
+          Go commentators in China.
+        </ArticleBlockQuote>
         <ArticleParagraph>
           I&apos;ll see if I can research more on the rest
           of the CJK channels! Leave your channel
