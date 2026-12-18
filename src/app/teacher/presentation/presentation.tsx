@@ -298,10 +298,7 @@ function GlassGoProfPresentation({
         </div>
         <div className="grid flex-[1_1_320px] grid-cols-2 content-center gap-3.5">
           <GlassPriceCard price={lessonPrices.single} />
-          <GlassPriceCard
-            price={lessonPrices.pack}
-            highlighted
-          />
+          <GlassPriceCard price={lessonPrices.pack} />
           <a
             href="mailto:philippefanaro@gmail.com"
             className="glass-button col-span-2 flex items-center justify-center gap-2.5 rounded-2xl p-4 text-center font-semibold transition hover:opacity-90"
@@ -323,25 +320,17 @@ function GlassGoProfPresentation({
 
 function GlassPriceCard({
   price,
-  highlighted = false,
 }: {
   price: (typeof lessonPrices)[keyof typeof lessonPrices]
-  highlighted?: boolean
 }) {
   const lang = useLang() === "pt" ? "pt" : "en"
 
   return (
     <LangLink
       href={price.href}
-      className={`flex flex-col gap-2.5 rounded-[22px] border p-6 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
-        highlighted
-          ? "border-(--glass-hi-border) bg-(--glass-hi)"
-          : "border-(--glass-chip-border) bg-(--glass-chip)"
-      }`}
+      className="flex flex-col gap-2.5 rounded-[22px] border border-(--glass-hi-border) bg-(--glass-hi) p-6 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
     >
-      <span
-        className={`text-sm ${highlighted ? "text-(--glass-label)" : "text-(--glass-muted)"}`}
-      >
+      <span className="text-sm text-(--glass-label)">
         {price.glassLabel[lang]}
       </span>
       <span
