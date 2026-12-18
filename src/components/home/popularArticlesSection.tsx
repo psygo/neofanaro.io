@@ -10,19 +10,47 @@ import { useLang } from "@hooks/useLang"
 
 import { articleCategoryColor } from "@styles"
 
+import { localizedText } from "@utils"
+
 import { ArticleCard } from "@components/articles/articleCard"
+import {
+  ArticleDate,
+  ArticleViews,
+} from "@components/articles/articleTitleSection"
+import { LangLink } from "@components/common/langLink"
+import {
+  GlassSectionHeader,
+  GlassSectionLink,
+} from "@components/glass/glassSectionHeader"
 
 type PopularArticlesSectionProps = {
   articles: PopularArticlesByCategory
+  // Section number in the glass theme's home page sequence.
+  index?: string
 }
 
 export function PopularArticlesSection({
+  articles,
+  index,
+}: PopularArticlesSectionProps) {
+  return (
+    <>
+      <DefaultPopularArticles articles={articles} />
+      <GlassPopularArticles
+        articles={articles}
+        index={index}
+      />
+    </>
+  )
+}
+
+function DefaultPopularArticles({
   articles,
 }: PopularArticlesSectionProps) {
   const lang = useLang()
 
   return (
-    <section className="flex flex-col items-center gap-6">
+    <section className="glass:hidden flex flex-col items-center gap-6">
       <h2 className="mb-4 text-3xl font-black">
         {lang === "pt"
           ? "Artigos Populares"
@@ -83,5 +111,128 @@ function PopularArticlesCategory({
         ))}
       </div>
     </div>
+  )
+}
+
+// ---------------------------------------------------------
+// Glass theme: one grid, each card labelled with its category
+
+function GlassPopularArticles({
+  articles,
+  index,
+}: PopularArticlesSectionProps) {
+  const lang = useLang()
+
+  const categories = [
+    {
+      title: "Baduk",
+      tags: ["baduk"],
+      posts: articles.baduk,
+    },
+    {
+      title: "Software",
+      tags: ["software"],
+      posts: articles.software,
+    },
+    {
+      title: lang === "pt" ? "Outros" : "Others",
+      tags: [],
+      posts: articles.other,
+    },
+  ]
+
+  // An article can belong to several categories; in one flat grid
+  // it should appear once, under the first category that lists it.
+  const cards = categories
+    .flatMap((category) =>
+      category.posts.map((post) => ({ post, category })),
+    )
+    .filter(
+      ({ post }, i, all) =>
+        all.findIndex(
+          (card) => card.post.id === post.id,
+        ) === i,
+    )
+
+  return (
+    <section className="glass:flex hidden flex-col gap-7">
+      <GlassSectionHeader
+        index={index}
+        iconSrc="/nav/book.svg"
+        eyebrow={lang === "pt" ? "Escrita" : "Writing"}
+        title={
+          lang === "pt"
+            ? "Artigos populares"
+            : "Popular articles"
+        }
+        action={
+          <GlassSectionLink href="/articles">
+            {lang === "pt"
+              ? "Todos os artigos →"
+              : "All articles →"}
+          </GlassSectionLink>
+        }
+      />
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+        {cards.map(({ post, category }) => (
+          <GlassArticleCard
+            key={post.id}
+            post={post}
+            category={category.title}
+            color={articleCategoryColor(category.tags)}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+type GlassArticleCardProps = {
+  post: ArticleWithVotes
+  category: string
+  color: string
+}
+
+function GlassArticleCard({
+  post,
+  category,
+  color,
+}: GlassArticleCardProps) {
+  const lang = useLang()
+
+  return (
+    <LangLink
+      href={`/articles/${post.path}`}
+      className="glass-surface flex h-full flex-col gap-3 rounded-[22px] p-6.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    >
+      <span className="flex items-center gap-2 text-xs tracking-widest text-(--glass-label) uppercase">
+        <span
+          aria-hidden="true"
+          className="size-2 rounded-full"
+          style={{ backgroundColor: color }}
+        />
+        {category}
+      </span>
+      <h3 className="text-xl leading-snug font-semibold text-(--glass-head)">
+        {localizedText(post.titleEn, post.titlePt, lang)}
+      </h3>
+      <p className="text-sm leading-normal text-(--glass-muted)">
+        {localizedText(
+          post.descriptionEn,
+          post.descriptionPt,
+          lang,
+        )}
+      </p>
+      <div className="mt-auto flex items-center gap-3.5 pt-2 text-[13px] text-(--glass-faint)">
+        <ArticleDate
+          date={new Date(post.date)}
+          className="font-normal"
+        />
+        <ArticleViews
+          views={post.views}
+          className="font-normal"
+        />
+      </div>
+    </LangLink>
   )
 }

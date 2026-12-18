@@ -16,37 +16,73 @@ import {
   GithubLogo,
 } from "@components/common/footer"
 import { CpiSuspense } from "@components/common/cpiSuspense"
+import {
+  GlassSectionHeader,
+  GlassSectionLink,
+} from "@components/glass/glassSectionHeader"
+
+import {
+  LocalizedString,
+  SoftwareProject,
+  projectStars,
+  softwareProjectOrder,
+  softwareProjects,
+  softwareStack,
+} from "./softwareProjects"
 
 type SoftwareWorkSectionProps = {
   stars: SoftwareWorkGithubStars
+  // Section number in the glass theme's home page sequence.
+  index?: string
 }
 
 export function SoftwareWorkSection({
   stars,
+  index,
 }: SoftwareWorkSectionProps) {
   return (
-    <section className="mx-auto flex flex-col gap-6">
-      <div className="flex flex-col gap-4 sm:gap-2">
-        <h2 className="text-center text-2xl font-black sm:text-[21pt]">
-          Full Stack Developer
-        </h2>
-        <SoftwareStackLogos />
-      </div>
-      <div className="flex w-full flex-col gap-4">
-        <CpiSuspense>
-          <Gia />
-          <WikipediaTimeline />
-          <Aquarifolio />
-          <Magi />
-          <Fic starTotal={stars.fic} />
-          <TecnicasDeGo starTotal={stars.tecnicasDeGo} />
-          <YouTubeKbdNav starTotal={stars.youtubeKbdNav} />
-          <Lang101 />
-        </CpiSuspense>
-      </div>
-      <SoftwareCvButtons />
-    </section>
+    <>
+      <section className="glass:hidden mx-auto flex flex-col gap-6">
+        <div className="flex flex-col gap-4 sm:gap-2">
+          <h2 className="text-center text-2xl font-black sm:text-[21pt]">
+            Full Stack Developer
+          </h2>
+          <SoftwareStackLogos />
+        </div>
+        <div className="flex w-full flex-col gap-4">
+          <CpiSuspense>
+            <Gia />
+            <WikipediaTimeline />
+            <Aquarifolio />
+            <Magi />
+            <GithubRepoCard
+              project={softwareProjects.fic}
+              stars={stars}
+            />
+            <GithubRepoCard
+              project={softwareProjects.tecnicasDeGo}
+              stars={stars}
+            />
+            <GithubRepoCard
+              project={softwareProjects.youtubeKbdNav}
+              stars={stars}
+            />
+            <Lang101 />
+          </CpiSuspense>
+        </div>
+        <SoftwareCvButtons />
+      </section>
+      <CpiSuspense>
+        <GlassProjectsSection stars={stars} index={index} />
+      </CpiSuspense>
+    </>
   )
+}
+
+function useLocalized() {
+  const lang = useLang()
+  return (text: LocalizedString) =>
+    lang === "pt" ? text.pt : text.en
 }
 
 function SoftwareCvButtons() {
@@ -61,400 +97,201 @@ function SoftwareCvButtons() {
 function SoftwareStackLogos() {
   return (
     <div className="flex items-center justify-center gap-3">
-      <Link
-        target="_blank"
-        rel="noreferrer noopener"
-        href="https://react.dev/"
-        className="-mr-0.5"
-      >
-        <Image
-          loading="eager"
-          src="/software_work/react.svg"
-          alt="repo"
-          width={40}
-          height={40}
-          className="dark:invert"
-        />
-      </Link>
-      <Link
-        target="_blank"
-        rel="noreferrer noopener"
-        href="https://www.typescriptlang.org/"
-      >
-        <Image
-          loading="eager"
-          src="/software_work/typescript.svg"
-          alt="repo"
-          width={40}
-          height={40}
-          className="dark:invert"
-        />
-      </Link>
-      <Link
-        target="_blank"
-        rel="noreferrer noopener"
-        href="https://nextjs.org/"
-        className="mr-1.25 ml-1"
-      >
-        <Image
-          loading="eager"
-          src="/software_work/nextjs.svg"
-          alt="repo"
-          width={32}
-          height={32}
-          className="dark:invert"
-        />
-      </Link>
-      <Link
-        target="_blank"
-        rel="noreferrer noopener"
-        href="https://www.latex-project.org/"
-      >
-        <Image
-          loading="eager"
-          src="/software_work/tex.svg"
-          alt="repo"
-          width={40}
-          height={40}
-          className="dark:invert"
-        />
-      </Link>
+      {softwareStack.map((tech) => (
+        <Link
+          key={tech.name}
+          target="_blank"
+          rel="noreferrer noopener"
+          href={tech.href}
+          className={tech.className}
+        >
+          <Image
+            loading="eager"
+            src={tech.src}
+            alt={tech.name}
+            width={tech.size}
+            height={tech.size}
+            className="dark:invert"
+          />
+        </Link>
+      ))}
     </div>
   )
 }
 
-type RepoCardProps = {
-  starTotal: number | null
+// ---------------------------------------------------------
+// Default theme: the stacked list
+
+type ProjectCardProps = {
+  project: SoftwareProject
 }
 
-function Fic({ starTotal }: RepoCardProps) {
-  const lang = useLang()
-
-  return (
-    <GithubRepoCard
-      href="https://pub.dev/packages/fast_immutable_collections"
-      imageSrc="/software_work/fic.svg"
-      imageSize={90}
-      title="Fast Immutable Collections"
-      description={
-        lang === "pt"
-          ? "Estruturas de Dados Imutáveis em Dart"
-          : "Immutable Data Structures for Dart"
-      }
-      tags={["dart", "flutter"]}
-      starTotal={starTotal ?? 200}
-      starsApproximate={starTotal === null}
-    />
-  )
-}
-
-function TecnicasDeGo({ starTotal }: RepoCardProps) {
-  const lang = useLang()
-
-  return (
-    <GithubRepoCard
-      href="https://github.com/psygo/tecnicas_de_go"
-      imageSrc="/software_work/tecnicas_de_go_capa.svg"
-      imageSize={90}
-      imageClassName="rounded bg-white"
-      title="Técnicas de Go"
-      description={
-        lang === "pt"
-          ? "Um livro e um pacote LaTeX completo para desenhar diagramas vetoriais de Go (Baduk ou Weiqi)"
-          : "A book and a complete LaTeX package for drawing Go (Baduk or Weiqi) vector diagrams"
-      }
-      tags={["latex", "svg"]}
-      starTotal={starTotal ?? 20}
-      starsApproximate={starTotal === null}
-    />
-  )
-}
-
-function YouTubeKbdNav({ starTotal }: RepoCardProps) {
-  const lang = useLang()
-
-  return (
-    <GithubRepoCard
-      href="https://github.com/psygo/youtube_kbd_nav"
-      imageSrc="/software_work/yt_kbd_nav.svg"
-      imageSize={90}
-      title="YouTube Kbd Nav"
-      description={
-        lang === "pt"
-          ? "Uma extensão de navegador para controlar o YouTube inteiramente através do teclado."
-          : "A browser extension for controlling YouTube entirely through the keyboard"
-      }
-      tags={["typescript", "browser"]}
-      starTotal={starTotal ?? 20}
-      starsApproximate={starTotal === null}
-    />
-  )
-}
-
-function Aquarifolio() {
-  const lang = useLang()
+function EmbedCard({
+  project,
+  frameClassName,
+}: ProjectCardProps & { frameClassName: string }) {
+  const localized = useLocalized()
 
   return (
     <Link
-      href="https://aquarifolio.vercel.app/"
+      href={project.href}
       target="_blank"
       rel="noreferrer noopener"
       className={`${containerOutline} bg-gray-0 flex flex-col gap-3 px-4.5 py-3 pb-4.5`}
     >
       <GithubRepoCardTitleAndDescription
-        title="Aquarifolio"
-        description={
-          lang === "pt"
-            ? "Uma apresentação 3D do meu trabalho"
-            : "A 3D presentation of my work"
-        }
+        title={project.title}
+        description={localized(project.description)}
       />
-      <Tags tags={["react", "three.js", "next.js"]} />
+      <Tags tags={project.tags} />
       <iframe
-        id="inlineFrameExample"
-        title="Inline Frame Example"
-        className="h-60 w-full rounded-xl sm:h-80"
-        src="https://aquarifolio.vercel.app/"
+        title={project.title}
+        // Lazy, so it never loads while the glass theme hides
+        // this list.
+        loading="lazy"
+        className={`w-full ${frameClassName}`}
+        src={project.embedUrl}
       ></iframe>
+    </Link>
+  )
+}
+
+function Aquarifolio() {
+  return (
+    <EmbedCard
+      project={softwareProjects.aquarifolio}
+      frameClassName="h-60 rounded-xl sm:h-80"
+    />
+  )
+}
+
+function Magi() {
+  return (
+    <EmbedCard
+      project={softwareProjects.magi}
+      frameClassName="h-60 rounded-2xl sm:h-90"
+    />
+  )
+}
+
+// A logo-and-text row for projects that have a write-up on this
+// site rather than a GitHub star count.
+function ImageRowCard({
+  project,
+  logoSrc,
+  wideLogo,
+}: ProjectCardProps & {
+  logoSrc: string
+  // GerentIA's logo is wider than tall, so it's drawn at its own
+  // size instead of filling the square slot.
+  wideLogo?: boolean
+}) {
+  const localized = useLocalized()
+
+  return (
+    <Link
+      href={project.href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className={`${containerOutline} bg-gray-0 flex w-full flex-row items-center gap-5 px-4.5 py-3`}
+    >
+      {wideLogo ? (
+        <div className="hidden h-22.5 w-22.5 shrink-0 items-center justify-center sm:flex">
+          <Image
+            loading="eager"
+            src={logoSrc}
+            alt={project.title}
+            width={65}
+            height={50}
+          />
+        </div>
+      ) : (
+        <div className="relative hidden h-22.5 w-22.5 shrink-0 sm:block">
+          <Image
+            loading="eager"
+            src={logoSrc}
+            alt={project.title}
+            fill
+            sizes="90px"
+            className="rounded-lg object-contain"
+          />
+        </div>
+      )}
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <h3 className="text-md font-bold sm:text-lg">
+            {project.title}
+          </h3>
+          <Image
+            loading="eager"
+            src={logoSrc}
+            alt={`${project.title} Logo`}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className={`h-6 w-6 object-contain sm:hidden ${wideLogo ? "" : "rounded"}`}
+          />
+        </div>
+        <p className="-mt-2 text-sm text-slate-950 dark:text-slate-300">
+          {localized(project.description)}
+        </p>
+        <Tags tags={project.tags} />
+      </div>
     </Link>
   )
 }
 
 function Lang101() {
-  const lang = useLang()
-
+  const project = softwareProjects.lang101
   return (
-    <Link
-      href="/articles/lang101"
-      target="_blank"
-      rel="noreferrer noopener"
-      // className={`${containerOutline} bg-gray-0 flex flex-col gap-3 px-4.5 py-3 pb-4.5`}
-      className={`${containerOutline} bg-gray-0 flex w-full flex-row items-center gap-5 px-4.5 py-3`}
-    >
-      <div className="relative hidden h-22.5 w-22.5 shrink-0 sm:block">
-        <Image
-          loading="eager"
-          src="/software_work/lang101.png"
-          alt="Github Repo"
-          fill
-          sizes="90px"
-          className="rounded-lg object-contain"
-        />
-      </div>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <h3 className="text-md font-bold sm:text-lg">
-            Lang101
-          </h3>
-          <Image
-            loading="eager"
-            src="/software_work/lang101.png"
-            alt="Github Repo Logo"
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="h-6 w-6 rounded object-contain sm:hidden"
-          />
-        </div>
-        <p className="-mt-2 text-sm text-slate-950 dark:text-slate-300">
-          {lang === "pt"
-            ? "Um aplicativo de aprendizado de línguas por flashcards e Elo"
-            : "A language learning app with flashcards and Elo"}
-        </p>
-        <Tags
-          tags={["react native", "app", "typescript", "ai"]}
-        />
-      </div>
-    </Link>
-    // <GithubRepoCard
-    //   href="/articles/lang101"
-    //   imageSrc="/software_work/lang101.png"
-    //   imageSize={60}
-    //   title="Lang101"
-    //   description={
-    //     lang === "pt"
-    //       ? "Um aplicativo de aprendizado de línguas por flashcards e Elo"
-    //       : "A language learning app with flashcards and Elo"
-    //   }
-    //   tags={["react native", "app", "typescript", "ai"]}
-    //   starTotal={20}
-    // />
+    <ImageRowCard
+      project={project}
+      logoSrc={project.logo.src}
+    />
   )
 }
 
 function WikipediaTimeline() {
-  const lang = useLang()
-
+  const project = softwareProjects.wikipediaTimeline
   return (
-    <Link
-      href="/articles/wikipedia-timeline"
-      target="_blank"
-      rel="noreferrer noopener"
-      className={`${containerOutline} bg-gray-0 flex w-full flex-row items-center gap-5 px-4.5 py-3`}
-    >
-      <div className="relative hidden h-22.5 w-22.5 shrink-0 sm:block">
-        <Image
-          loading="eager"
-          src="/software_work/wikipedia_timeline.png"
-          alt="Wikipedia Timeline"
-          fill
-          sizes="90px"
-          className="rounded-lg object-contain"
-        />
-      </div>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <h3 className="text-md font-bold sm:text-lg">
-            Wikipedia Timeline
-          </h3>
-          <Image
-            loading="eager"
-            src="/software_work/wikipedia_timeline.png"
-            alt="Wikipedia Timeline Logo"
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="h-6 w-6 rounded object-contain sm:hidden"
-          />
-        </div>
-        <p className="-mt-2 text-sm text-slate-950 dark:text-slate-300">
-          {lang === "pt"
-            ? "Um componente de linha do tempo para a Wikipédia"
-            : "A Timeline Component for Wikipedia"}
-        </p>
-        <Tags
-          tags={[
-            "wikipedia",
-            "lua",
-            "ai",
-            "web component",
-            "react",
-          ]}
-        />
-      </div>
-    </Link>
+    <ImageRowCard
+      project={project}
+      logoSrc={project.logo.src}
+    />
   )
 }
 
 function Gia() {
-  const lang = useLang()
   const { resolvedTheme } = useTheme()
   const mounted = useIsClient()
+  const project = softwareProjects.gerentia
 
-  const giaLogoSrc =
+  const logoSrc =
     mounted && resolvedTheme === "dark"
-      ? "/articles/gerentia/gia_logo_pet_dark_512.png"
-      : "/articles/gerentia/gia.svg"
+      ? project.logo.darkSrc
+      : project.logo.src
 
   return (
-    <Link
-      href="/articles/gerentia"
-      target="_blank"
-      rel="noreferrer noopener"
-      // className={`${containerOutline} bg-gray-0 flex flex-col gap-3 px-4.5 py-3 pb-4.5`}
-      className={`${containerOutline} bg-gray-0 flex w-full flex-row items-center gap-5 px-4.5 py-3`}
-    >
-      <div className="hidden h-22.5 w-22.5 shrink-0 items-center justify-center sm:flex">
-        <Image
-          loading="eager"
-          src={giaLogoSrc}
-          alt="GerentIA"
-          width={65}
-          height={50}
-        />
-      </div>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <h3 className="text-md font-bold sm:text-lg">
-            GerentIA
-          </h3>
-          <Image
-            loading="eager"
-            src={giaLogoSrc}
-            alt="GerentIA Logo"
-            width={0}
-            height={0}
-            sizes="100vw"
-            className="h-6 w-6 object-contain sm:hidden"
-          />
-        </div>
-        <p className="-mt-2 text-sm text-slate-950 dark:text-slate-300">
-          {lang === "pt"
-            ? "IA + CRM + ERP"
-            : "AI + CRM + ERP"}
-        </p>
-        <Tags tags={["ai", "react native", "app"]} />
-      </div>
-    </Link>
-    // <GithubRepoCard
-    //   href="/articles/gerentia"
-    //   imageSrc="/articles/gerentia/gia.svg"
-    //   imageSize={90}
-    //   title="GerentIA"
-    //   description={
-    //     lang === "pt" ? "IA + CRM + ERP" : "AI + CRM + ERP"
-    //   }
-    //   tags={["ai", "crm", "erp"]}
-    //   starTotal={200}
-    // />
+    <ImageRowCard
+      project={project}
+      logoSrc={logoSrc}
+      wideLogo
+    />
   )
-}
-
-function Magi() {
-  const lang = useLang()
-
-  return (
-    <Link
-      href="https://magi-phi.vercel.app/"
-      target="_blank"
-      rel="noreferrer noopener"
-      className={`${containerOutline} bg-gray-0 flex flex-col gap-3 px-4.5 py-3 pb-4.5`}
-    >
-      <GithubRepoCardTitleAndDescription
-        title="Magi"
-        description={
-          lang === "pt"
-            ? "Uma exploração 2D da internet"
-            : "A 2D exploration of the internet"
-        }
-      />
-      <Tags tags={["react", "graph", "next.js", "sql"]} />
-      <iframe
-        id="inlineFrameExample"
-        title="Inline Frame Example"
-        className="h-60 w-full rounded-2xl sm:h-90"
-        src="https://magi-phi.vercel.app/"
-      ></iframe>
-    </Link>
-  )
-}
-
-type GithubRepoCardProps = {
-  href: string
-  imageSrc: string
-  imageSize: number
-  imageClassName?: string
-  title: string
-  description: string
-  tags: string[]
-  starTotal: number
-  starsApproximate?: boolean
 }
 
 function GithubRepoCard({
-  href,
-  imageSrc,
-  imageSize,
-  imageClassName = "",
-  title,
-  description,
-  tags,
-  starTotal,
-  starsApproximate = false,
-}: GithubRepoCardProps) {
+  project,
+  stars,
+}: ProjectCardProps & { stars: SoftwareWorkGithubStars }) {
+  const localized = useLocalized()
+  const imageSrc = project.logo?.src ?? ""
+  const imageClassName = project.logo?.className ?? ""
+  const starCount = projectStars(project, stars)
+
   return (
     <Link
-      href={href}
+      href={project.href}
       target="_blank"
       rel="noreferrer noopener"
       className={`${containerOutline} bg-gray-0 flex w-full flex-row items-center gap-5 px-4.5 py-3`}
@@ -463,18 +300,14 @@ function GithubRepoCard({
         loading="eager"
         src={imageSrc}
         alt="Github Repo"
-        width={imageSize}
-        height={imageSize}
+        width={90}
+        height={90}
         className={`hidden sm:block ${imageClassName}`}
       />
       <div className="flex flex-col gap-3">
-        {/* <GithubRepoCardTitleAndDescription
-          title={title}
-          description={description}
-        /> */}
         <div className="flex items-center gap-2">
           <h3 className="text-md font-bold sm:text-lg">
-            {title}
+            {project.title}
           </h3>
           <Image
             loading="eager"
@@ -487,14 +320,16 @@ function GithubRepoCard({
           />
         </div>
         <p className="-mt-2 text-sm text-slate-950 dark:text-slate-300">
-          {description}
+          {localized(project.description)}
         </p>
         <div className="flex flex-col gap-2.5">
-          <Tags tags={tags} />
-          <GithubStars
-            total={starTotal}
-            approximate={starsApproximate}
-          />
+          <Tags tags={project.tags} />
+          {starCount && (
+            <GithubStars
+              total={starCount.total}
+              approximate={starCount.approximate}
+            />
+          )}
         </div>
       </div>
     </Link>
@@ -556,7 +391,7 @@ type TagProps = {
 
 function Tag({ text }: TagProps) {
   return (
-    <span className="rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+    <span className="glass:glass-chip glass:font-medium rounded-2xl border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
       {text}
     </span>
   )
@@ -573,5 +408,133 @@ function Tags({ tags }: TagsProps) {
         <Tag key={i} text={tag} />
       ))}
     </div>
+  )
+}
+
+// ---------------------------------------------------------
+// Glass theme: the project grid
+
+type GlassProjectsSectionProps = {
+  stars: SoftwareWorkGithubStars
+  index?: string
+}
+
+function GlassProjectsSection({
+  stars,
+  index,
+}: GlassProjectsSectionProps) {
+  const lang = useLang()
+
+  return (
+    <section className="glass:flex hidden flex-col gap-7">
+      <GlassSectionHeader
+        index={index}
+        iconSrc="/nav/tie.svg"
+        eyebrow={
+          lang === "pt"
+            ? "Programador full-stack"
+            : "Full-stack developer"
+        }
+        title={
+          lang === "pt"
+            ? "Projetos selecionados"
+            : "Selected projects"
+        }
+        action={
+          <GlassSectionLink
+            href="https://github.com/psygo"
+            iconSrc="/footer/github_logo.svg"
+          >
+            {lang === "pt"
+              ? "Tudo no GitHub →"
+              : "All on GitHub →"}
+          </GlassSectionLink>
+        }
+      />
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+        {softwareProjectOrder.map((id) => (
+          <GlassProjectCard
+            key={id}
+            project={softwareProjects[id]}
+            stars={stars}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function GlassProjectCard({
+  project,
+  stars,
+}: ProjectCardProps & { stars: SoftwareWorkGithubStars }) {
+  const localized = useLocalized()
+  const starCount = projectStars(project, stars)
+
+  return (
+    <Link
+      href={project.href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="glass-surface flex min-h-49 flex-col gap-3.5 rounded-[22px] p-5.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+    >
+      <div className="flex items-start justify-between">
+        <GlassProjectTile project={project} />
+        {starCount && (
+          <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs">
+            <Image
+              src="/software_work/star.svg"
+              alt="GitHub stars"
+              width={12}
+              height={12}
+            />
+            {starCount.total}
+            {starCount.approximate ? "+" : ""}
+          </span>
+        )}
+      </div>
+      <div>
+        <h3 className="text-[19px] font-semibold text-(--glass-head)">
+          {project.title}
+        </h3>
+        <p className="mt-1.5 text-sm leading-normal text-(--glass-muted)">
+          {localized(project.description)}
+        </p>
+      </div>
+      <p className="mt-auto text-xs text-(--glass-label)">
+        {project.tags.join(" · ")}
+      </p>
+    </Link>
+  )
+}
+
+function GlassProjectTile({ project }: ProjectCardProps) {
+  const tile =
+    "glass-surface flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-[14px]"
+
+  if (project.logo) {
+    return (
+      <span className={tile}>
+        <Image
+          src={project.logo.src}
+          alt=""
+          width={40}
+          height={40}
+          className="h-10 w-10 object-contain"
+        />
+      </span>
+    )
+  }
+
+  return (
+    <span
+      className={`${tile} text-[15px] font-bold text-(--glass-head)`}
+      style={{
+        backgroundImage: `linear-gradient(color-mix(in srgb, ${project.monogram?.tint} 32%, transparent), transparent)`,
+        fontFamily: "var(--font-space-grotesk)",
+      }}
+    >
+      {project.monogram?.text}
+    </span>
   )
 }

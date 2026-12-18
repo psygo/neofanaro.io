@@ -3,17 +3,21 @@ import Script from "next/script"
 
 import "@utils"
 
+import { ThemePreference, WithReactChildren } from "@types"
+
 import {
-  SiteTheme,
-  ThemePreference,
-  WithReactChildren,
-} from "@types"
+  siteThemeClass,
+  siteThemePreloadScript,
+  toSiteTheme,
+} from "@utils"
 
 import {
   geistMono,
   geistSans,
+  interFont,
   latexFont,
   newComputerModernFont,
+  spaceGroteskFont,
 } from "@styles"
 import "@styles"
 
@@ -21,6 +25,7 @@ import { getCurrentPlayer, topLevelMetadata } from "@server"
 
 import { Nav } from "@components/common/nav"
 import { Footer } from "@components/common/footer"
+import { GlassBackdrop } from "@components/glass/glassBackdrop"
 import { CpiSuspense } from "@components/common/cpiSuspense"
 import { HtmlLangSync } from "@components/common/htmlLangSync"
 import { PageViewTracker } from "@components/common/pageViewTracker"
@@ -45,14 +50,6 @@ function toThemePreference(
   return themePreferences.find((option) => option === theme)
 }
 
-const siteThemes: SiteTheme[] = ["default", "neobrutalist"]
-
-function toSiteTheme(
-  siteTheme: string,
-): SiteTheme | undefined {
-  return siteThemes.find((option) => option === siteTheme)
-}
-
 export default async function RootLayout({
   children,
 }: WithReactChildren) {
@@ -65,9 +62,10 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${latexFont.variable} ${newComputerModernFont.variable} h-full antialiased ${initialSiteTheme === "neobrutalist" ? "theme-neobrutalist" : ""}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${latexFont.variable} ${newComputerModernFont.variable} ${interFont.variable} ${spaceGroteskFont.variable} h-full antialiased ${initialSiteTheme ? siteThemeClass(initialSiteTheme) : ""}`}
     >
-      <body className="flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
+      <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
+        <GlassBackdrop />
         {!player && (
           // A signed-in player's site theme is already applied above,
           // server-rendered — this only covers signed-out visitors,
@@ -82,7 +80,7 @@ export default async function RootLayout({
             id="site-theme-preload"
             strategy="beforeInteractive"
             dangerouslySetInnerHTML={{
-              __html: `try{if(localStorage.getItem("site-theme")==="neobrutalist")document.documentElement.classList.add("theme-neobrutalist")}catch(e){}`,
+              __html: siteThemePreloadScript,
             }}
           />
         )}

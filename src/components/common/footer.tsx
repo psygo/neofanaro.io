@@ -5,7 +5,7 @@ import { NewsletterSignup } from "@components/common/newsletterSignup"
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-10 flex w-full max-w-lg flex-col items-center gap-4 border-t border-gray-200 px-8 pt-6 dark:border-slate-800">
+    <footer className="glass:max-w-290 glass:border-(--glass-chip-border) mx-auto mt-10 flex w-full max-w-lg flex-col items-center gap-4 border-t border-gray-200 px-8 pt-6 dark:border-slate-800">
       <NewsletterSignup />
       <div className="mt-2 flex flex-wrap items-center justify-center gap-3 pb-3">
         <GithubLogo />
@@ -121,7 +121,7 @@ type FooterLogoProps = {
 }
 
 const footerLogoStyling =
-  "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:bg-slate-50 sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+  "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:bg-slate-50 sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[14px] glass:hover:bg-(--glass-surface-hover) sm:glass:h-11 sm:glass:w-11"
 
 export function FooterLogo({
   src,

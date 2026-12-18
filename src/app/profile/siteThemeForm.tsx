@@ -35,11 +35,15 @@ export function SiteThemeForm() {
         options={[
           {
             value: "default",
-            label: lang === "pt" ? "Padrão" : "Default",
+            label: "Neo",
           },
           {
             value: "neobrutalist",
             label: "Neobrutalist",
+          },
+          {
+            value: "glass",
+            label: "Glassy",
           },
         ]}
       />

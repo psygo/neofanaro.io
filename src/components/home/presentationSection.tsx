@@ -12,7 +12,7 @@ export function PresentationSection() {
   const lang = useLang()
 
   return (
-    <section className="mx-auto flex flex-col items-center gap-5.5 sm:flex-row sm:gap-8 sm:px-7">
+    <section className="glass:hidden mx-auto flex flex-col items-center gap-5.5 sm:flex-row sm:gap-8 sm:px-7">
       <div className="flex flex-col gap-4">
         <h2 className="text-center text-3xl font-black sm:text-left sm:text-4xl">
           Philippe Fanaro

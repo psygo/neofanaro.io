@@ -36,7 +36,7 @@ export function Modal({
       onClick={onClose}
     >
       <div
-        className="flex w-full max-w-sm flex-col gap-4 rounded-xl bg-white p-5 shadow-xl dark:bg-slate-900"
+        className="glass:glass-popover flex w-full max-w-sm flex-col gap-4 rounded-xl bg-white p-5 shadow-xl dark:bg-slate-900"
         onClick={(e) => e.stopPropagation()}
       >
         {title && (

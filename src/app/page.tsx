@@ -7,6 +7,7 @@ import { Main } from "@components/common/main"
 import { ArticlesStatsHeader } from "@components/articles/articlesStatsHeader"
 import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
+import { GlassHero } from "@components/home/glassHero"
 import { CpiSuspense } from "@components/common/cpiSuspense"
 
 import { GoProfPresentationSection } from "./teacher/presentation/presentation"
@@ -19,14 +20,19 @@ export default async function Home() {
     await get_software_work_github_stars()
 
   return (
-    <Main>
+    <Main wide>
       <CpiSuspense>
         <PresentationSection />
-        <SoftwareWorkSection stars={softwareWorkStars} />
-        <GoProfPresentationSection />
+        <GlassHero />
+        <SoftwareWorkSection
+          stars={softwareWorkStars}
+          index="01"
+        />
+        <GoProfPresentationSection index="02" />
         {/* <ArticlesStatsHeader /> */}
         <PopularArticlesSection
           articles={popularArticles}
+          index="03"
         />
       </CpiSuspense>
     </Main>
