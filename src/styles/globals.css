@@ -397,7 +397,7 @@ html.theme-glass {
   padding: 1.25rem;
   background-color: color-mix(
     in srgb,
-    var(--glass-surface) 88%,
+    var(--glass-surface) 94%,
     transparent
   );
 }
@@ -415,7 +415,7 @@ html.theme-glass {
 /* Below sm the nav spills into the body's side padding. */
 @media (max-width: 39.999rem) {
   .theme-glass .glass-nav {
-    margin-inline: -0.75rem;
+    margin-inline: -0.25rem;
     align-self: center;
   }
 }
