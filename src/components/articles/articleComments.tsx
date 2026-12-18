@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useActionState } from "react"
 
 import {
@@ -23,7 +23,10 @@ import {
 import type { Player } from "@server"
 
 import { LangLink } from "@components/common/langLink"
-import { CommentMarkdown } from "./commentMarkdown"
+import {
+  CommentMarkdown,
+  MentionableAuthorsProvider,
+} from "./commentMarkdown"
 import { VoteButtons } from "./voteButtons"
 
 const inputClasses =
@@ -94,75 +97,86 @@ export function ArticleComments({
       )
   }
 
+  const authors = useMemo(
+    () =>
+      comments.map(({ playerId, playerName }) => ({
+        id: playerId,
+        name: playerName,
+      })),
+    [comments],
+  )
+
   return (
-    <section className="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
-      <h2 className="text-lg font-bold">
-        {lang === "pt" ? "Comentários" : "Comments"}
-      </h2>
-      {!currentPlayer && (
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {lang === "pt" ? (
-            <>
-              Você precisa{" "}
-              <LangLink
-                href="/sign-in"
-                className="underline underline-offset-4"
-              >
-                entrar na sua conta
-              </LangLink>{" "}
-              para comentar.
-            </>
-          ) : (
-            <>
-              You need to{" "}
-              <LangLink
-                href="/sign-in"
-                className="underline underline-offset-4"
-              >
-                sign in
-              </LangLink>{" "}
-              to comment.
-            </>
-          )}
-        </p>
-      )}
-      {currentPlayer && (
-        <CommentForm
-          articleId={articleId}
-          articlePath={articlePath}
-          onSuccess={handleNewComment}
-        />
-      )}
-      {comments.length === 0 && (
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {lang === "pt"
-            ? "Ainda não há comentários."
-            : "No comments yet."}
-        </p>
-      )}
-      <div className="flex flex-col gap-4">
-        {topLevelComments.map((comment) => (
-          <CommentThread
-            key={comment.id}
-            comment={comment}
-            depth={0}
+    <MentionableAuthorsProvider value={authors}>
+      <section className="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 dark:border-slate-800">
+        <h2 className="text-lg font-bold">
+          {lang === "pt" ? "Comentários" : "Comments"}
+        </h2>
+        {!currentPlayer && (
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {lang === "pt" ? (
+              <>
+                Você precisa{" "}
+                <LangLink
+                  href="/sign-in"
+                  className="underline underline-offset-4"
+                >
+                  entrar na sua conta
+                </LangLink>{" "}
+                para comentar.
+              </>
+            ) : (
+              <>
+                You need to{" "}
+                <LangLink
+                  href="/sign-in"
+                  className="underline underline-offset-4"
+                >
+                  sign in
+                </LangLink>{" "}
+                to comment.
+              </>
+            )}
+          </p>
+        )}
+        {currentPlayer && (
+          <CommentForm
             articleId={articleId}
             articlePath={articlePath}
-            isSignedIn={!!currentPlayer}
-            isAuthor={
-              currentPlayer?.id === comment.playerId
-            }
-            replyingToId={replyingToId}
-            onReplyToggle={setReplyingToId}
-            repliesTo={repliesTo}
-            currentPlayerId={currentPlayer?.id ?? null}
-            onNewComment={handleNewComment}
-            onUpdated={handleCommentUpdated}
-            onVoted={handleCommentVoted}
+            onSuccess={handleNewComment}
           />
-        ))}
-      </div>
-    </section>
+        )}
+        {comments.length === 0 && (
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {lang === "pt"
+              ? "Ainda não há comentários."
+              : "No comments yet."}
+          </p>
+        )}
+        <div className="flex flex-col gap-4">
+          {topLevelComments.map((comment) => (
+            <CommentThread
+              key={comment.id}
+              comment={comment}
+              depth={0}
+              articleId={articleId}
+              articlePath={articlePath}
+              isSignedIn={!!currentPlayer}
+              isAuthor={
+                currentPlayer?.id === comment.playerId
+              }
+              replyingToId={replyingToId}
+              onReplyToggle={setReplyingToId}
+              repliesTo={repliesTo}
+              currentPlayerId={currentPlayer?.id ?? null}
+              onNewComment={handleNewComment}
+              onUpdated={handleCommentUpdated}
+              onVoted={handleCommentVoted}
+            />
+          ))}
+        </div>
+      </section>
+    </MentionableAuthorsProvider>
   )
 }
 

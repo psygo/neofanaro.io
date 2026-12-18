@@ -46,20 +46,25 @@ type MarkdownTextProps = {
   content: string
   className?: string
   allowLinks?: boolean
+  components?: Components
 }
 
 export function MarkdownText({
   content,
   className = "",
   allowLinks = true,
+  components: overrides,
 }: MarkdownTextProps) {
   return (
     <div className={`break-words ${className}`}>
       <ReactMarkdown
         remarkPlugins={[remarkBreaks, remarkGfm]}
-        components={
-          allowLinks ? components : componentsWithoutLinks
-        }
+        components={{
+          ...(allowLinks
+            ? components
+            : componentsWithoutLinks),
+          ...overrides,
+        }}
       >
         {content}
       </ReactMarkdown>
