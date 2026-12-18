@@ -183,7 +183,7 @@ export function GoViewerControls({
     <div
       ref={containerRef}
       tabIndex={-1}
-      className={`mx-auto flex max-w-full flex-col items-center gap-[clamp(0.125rem,1cqw,0.25rem)] rounded-lg p-1 outline-none dark:bg-slate-950 ${className}`}
+      className={`go-viewer-controls mx-auto flex max-w-full flex-col items-center gap-[clamp(0.125rem,1cqw,0.25rem)] rounded-lg p-1 outline-none dark:bg-slate-950 ${className}`}
       style={{ containerType: "inline-size" }}
       // Keyboard nav only kicks in once a control button has been
       // clicked and so holds focus — this handler fires from that
