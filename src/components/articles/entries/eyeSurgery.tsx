@@ -376,10 +376,106 @@ export function EyeSurgery({ article }: ArticleProps) {
             post on Reddit
           </ArticleLink>{" "}
           &mdash;:
-          <ArticleUnorderedList>
-            <li></li>
-          </ArticleUnorderedList>
         </ArticleParagraph>
+        <ArticleUnorderedList>
+          <li>
+            Unfortunately, more and more I feel I have
+            exchanged one &quot;disability&quot;, namely
+            myopia, for another, dry eyes.
+          </li>
+          <li>
+            I cannot claim anything scientific from the
+            recommendations down below, I&apos;m an n of 1
+            after all, and I&apos;m applying many variables
+            at the same time.
+          </li>
+
+          <li>
+            LASIK is really detrimental for your peripheral
+            vision, especially if you need to go from one
+            end to another very fast repeatedly, it dries
+            the eyes much faster, and usually generates a
+            migraine. In that sense, depending on the sport,
+            it could even be worse than being nearsighted.
+          </li>
+          <li>
+            From all of the recommendations I received, the
+            most effective so far have been to reduce
+            &mdash; I had already been experimenting with
+            these, but tried to do it more, since some of my
+            friends told me they impacted them a lot
+            &mdash;:
+            <ArticleUnorderedList>
+              <li>Brightness</li>
+              <li>Contrast</li>
+              <li>Blue Light</li>
+            </ArticleUnorderedList>
+          </li>
+          <li>
+            I&apos;ve tried quite a few more brands of eye
+            drops in the past month, however, I still find{" "}
+            <em>Fresh Tears</em>&nbsp;to be the best, and
+            it&apos;s also the cheapest.
+          </li>
+          <li>
+            For sleeping, and ophtalmologist has suggested
+            using a gel-like eye drop for recovery. Using
+            1-2 drops before closing your eyes does indeed
+            help with improving this condition overnight,
+            otherwise it either stays the same or gets
+            worse.
+          </li>
+          <li>
+            I was surprised to know that many people were
+            already aware of LASIK&apos;s shortcomings, and
+            disappointed at myself and the doctor who
+            operated on me. I should have been more careful,
+            of course.
+            <ArticleUnorderedList>
+              <li>
+                But, considering that I didn&apos;t know of
+                anyone mentioning any side-effects from
+                LASIK, the fact that in Brazil LASIK is seen
+                as very safe, and that my father had never
+                mentioned anything after more than 15 years
+                since he had that same surgery, it was very
+                difficult for me not to be feeling as if the
+                surgery would be a no-brainer.
+              </li>
+              <li>
+                And that&apos;s not to mention that I was
+                coming from 15 years of frustration with how
+                limiting being nearsighted in sports really
+                is. I did use contact lenses during that
+                time, but that&apos;s still not the best.
+                And using contacts is annoying for your
+                peripheral vision. And have I mentioned I
+                used them for water polo? How many times was
+                in agony for losing them or having them
+                displaced in the middle of a match...
+              </li>
+            </ArticleUnorderedList>
+          </li>
+          <li>
+            <ArticleLink href="https://www.reddit.com/r/baduk/s/y94pRnP3KP">
+              A Redditor mentioned blueberry-based
+              supplementation
+            </ArticleLink>{" "}
+            as a game-changer for dry eyes. I haven&apos;t
+            tried it yet, but it could be interesting, given
+            that it was so impactful to someone.
+          </li>
+          <li>
+            Many people suggested closing your eyes while
+            thinking about variations. However, it&apos;s
+            not as easy as it sounds, and it is much more
+            intermittent than playing blind from start to
+            finish. Chess players popularized playing
+            blindfolded, but not a single one of them would
+            rather play without looking, when it comes to
+            performing optimally.
+          </li>
+        </ArticleUnorderedList>
       </ArticleSection>
     </Article>
   )
