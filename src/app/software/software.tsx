@@ -510,11 +510,11 @@ function GlassProjectCard({
 
 function GlassProjectTile({ project }: ProjectCardProps) {
   const tile =
-    "flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-[14px] shadow-[0_6px_18px_rgba(0,0,0,.18)]"
+    "glass-surface flex h-13 w-13 shrink-0 items-center justify-center overflow-hidden rounded-[14px]"
 
   if (project.logo) {
     return (
-      <span className={`${tile} bg-[#f8fafc]`}>
+      <span className={tile}>
         <Image
           src={project.logo.src}
           alt=""
@@ -528,9 +528,9 @@ function GlassProjectTile({ project }: ProjectCardProps) {
 
   return (
     <span
-      className={`${tile} text-[15px] font-bold text-[#0b0f1a]`}
+      className={`${tile} text-[15px] font-bold text-(--glass-head)`}
       style={{
-        background: project.monogram?.tint,
+        backgroundImage: `linear-gradient(color-mix(in srgb, ${project.monogram?.tint} 32%, transparent), transparent)`,
         fontFamily: "var(--font-space-grotesk)",
       }}
     >
