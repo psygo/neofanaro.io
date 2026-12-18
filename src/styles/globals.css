@@ -419,3 +419,7 @@ html.theme-glass {
     align-self: center;
   }
 }
+
+.theme-glass .glass-nav {
+  padding-block: 0.625rem;
+}
