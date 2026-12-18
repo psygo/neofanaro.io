@@ -87,7 +87,7 @@ export function GlassTradingCard() {
         <div
           className="relative rounded-2xl p-1.75"
           style={{
-            background: `conic-gradient(from ${Math.round(x * 360)}deg,#c7d2fe,#f0abfc,#fde68a,#99f6e4,#a5b4fc,#c7d2fe)`,
+            background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
             transform: `${lift} rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             transformStyle: "preserve-3d",
             transition: `transform ${hover ? ".12s ease-out" : ".7s cubic-bezier(.2,.8,.2,1)"}, box-shadow .3s`,
@@ -159,17 +159,6 @@ export function GlassTradingCard() {
                     : "Fox 6–7 dan · Books"
                 }
               />
-              <div className="flex items-center justify-between border-t border-slate-900/12 pt-2.5 text-[11px] text-slate-500 dark:border-white/12 dark:text-[#94a3b8]">
-                <span>
-                  No. 001 / 001 · {pt ? "Brasil" : "Brazil"}
-                </span>
-                <Image
-                  src="/software_work/star.svg"
-                  alt=""
-                  width={14}
-                  height={14}
-                />
-              </div>
             </div>
             <div
               aria-hidden="true"
@@ -181,7 +170,7 @@ export function GlassTradingCard() {
                 backgroundPosition: hover
                   ? `${x * 100}% ${y * 100}%`
                   : `${sheen}% ${sheen}%`,
-                opacity: hover ? 0.55 : 0.4,
+                opacity: hover ? 0.32 : 0.2,
               }}
             />
             <div
