@@ -29,7 +29,8 @@ export function ThemeToggle() {
         onClick={toggle}
         className="flex cursor-pointer items-center justify-center rounded-full text-slate-700 transition duration-300 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
         style={{
-          width: "var(--nav-slot-size)",
+          width:
+            "var(--nav-item-width, var(--nav-slot-size))",
           height: "var(--nav-slot-size)",
         }}
       >

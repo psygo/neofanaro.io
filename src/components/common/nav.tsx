@@ -1,5 +1,7 @@
 "use client"
 
+import { useLayoutEffect, useRef, useState } from "react"
+
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -18,19 +20,78 @@ type NavProps = {
   player: Player | null
 }
 
+type PillBox = { left: number; width: number } | null
+
+// The glass theme's active-page highlight: one pill that slides
+// to the active link, instead of each link painting its own.
+function useSlidingPill(pathname: string) {
+  const listRef = useRef<HTMLUListElement>(null)
+  const [box, setBox] = useState<PillBox>(null)
+  const [animate, setAnimate] = useState(false)
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+
+    function measure() {
+      const active = list?.querySelector<HTMLElement>(
+        "[data-nav-active]",
+      )
+      setBox(
+        active
+          ? {
+              left: active.offsetLeft,
+              width: active.offsetWidth,
+            }
+          : null,
+      )
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(list)
+    list
+      .querySelectorAll("li")
+      .forEach((li) => observer.observe(li))
+    const frame = requestAnimationFrame(() =>
+      setAnimate(true),
+    )
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [pathname])
+
+  return { listRef, box, animate }
+}
+
 export function Nav({ player }: NavProps) {
+  const pathname = usePathname() || "/"
+  const { listRef, box, animate } = useSlidingPill(pathname)
+
   return (
     <nav
-      className="glass:glass-surface glass:[--nav-padding-x:6px] glass:ring-0 glass:lg:pt-1.5 glass:lg:pb-1.5 mx-auto rounded-full bg-slate-100 pt-2.5 pb-2.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:0px] glass:lg:[--nav-gap:6px] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.25)] glass:ring-0 glass:lg:pt-1.5 glass:lg:pb-1.5 mx-auto rounded-full bg-slate-100 pt-2.5 pb-2.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={{
         paddingLeft: "var(--nav-padding-x)",
         paddingRight: "var(--nav-padding-x)",
       }}
     >
       <ul
-        className="flex flex-nowrap items-center justify-center"
+        ref={listRef}
+        className="relative flex flex-nowrap items-center justify-center"
         style={{ gap: "var(--nav-gap)" }}
       >
+        <span
+          aria-hidden="true"
+          className={`glass:block pointer-events-none absolute top-0 hidden rounded-full bg-slate-950/6 dark:bg-white/10 ${animate ? "transition-[left,width,opacity] duration-400 ease-[cubic-bezier(.22,1,.36,1)]" : ""}`}
+          style={{
+            left: box?.left ?? 0,
+            width: box?.width ?? 0,
+            height: "var(--nav-slot-size)",
+            opacity: box ? 1 : 0,
+          }}
+        />
         <FanaroIcon />
         <SoftwareLogo />
         <TeacherLogo />
@@ -146,7 +207,7 @@ type NavLogoProps = {
 }
 
 const activeLinkClasses =
-  "bg-slate-950/5 text-slate-950 dark:bg-white/10 dark:text-white"
+  "bg-slate-950/5 text-slate-950 glass:bg-transparent dark:bg-white/10 dark:text-white dark:glass:bg-transparent"
 const inactiveLinkClasses =
   "bg-transparent text-slate-700 dark:text-slate-300"
 
@@ -160,22 +221,18 @@ function NavIcon({
   labelClassName = "",
 }: NavLogoProps) {
   const pathname = usePathname() || "/"
-  let isActive = ""
-
-  if (href === "/") {
-    isActive =
-      pathname === href
-        ? activeLinkClasses
-        : inactiveLinkClasses
-  } else {
-    isActive = pathname.includes(href)
-      ? activeLinkClasses
-      : inactiveLinkClasses
-  }
+  const active =
+    href === "/"
+      ? pathname === href
+      : pathname.includes(href)
+  const isActive = active
+    ? activeLinkClasses
+    : inactiveLinkClasses
 
   return (
     <LangLink href={href}>
       <li
+        data-nav-active={active || undefined}
         className={`${isActive} flex items-center justify-center rounded-full transition duration-300 hover:bg-slate-200 dark:hover:bg-slate-800 ${label ? "glass:lg:gap-2 glass:lg:px-3.5 glass:lg:text-sm glass:lg:[--nav-item-width:auto]" : ""}`}
         style={{
           width:
@@ -223,7 +280,8 @@ function CountryFlagLogo({
         href={href}
         className="flex items-center justify-center rounded-full transition duration-300 hover:bg-slate-200 dark:hover:bg-slate-800"
         style={{
-          width: "var(--nav-slot-size)",
+          width:
+            "var(--nav-item-width, var(--nav-slot-size))",
           height: "var(--nav-slot-size)",
         }}
       >
