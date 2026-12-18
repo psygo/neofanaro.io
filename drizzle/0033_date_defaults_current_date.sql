@@ -1,0 +1,2 @@
+ALTER TABLE "articles" ALTER COLUMN "date" SET DEFAULT CURRENT_DATE;--> statement-breakpoint
+ALTER TABLE "games" ALTER COLUMN "date" SET DEFAULT CURRENT_DATE;

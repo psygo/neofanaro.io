@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm"
+import { relations, sql } from "drizzle-orm"
 import {
   boolean,
   date,
@@ -13,10 +13,6 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core"
 
-function todayDate() {
-  return new Date().toLocaleDateString("en-CA")
-}
-
 export const articleStatusEnum = pgEnum("article_status", [
   "published",
   "draft",
@@ -28,7 +24,9 @@ export const articlesTable = pgTable(
   {
     id: serial().primaryKey(),
     path: text().notNull().default("/"),
-    date: date().notNull().default(todayDate()),
+    date: date()
+      .notNull()
+      .default(sql`CURRENT_DATE`),
     langs: json().notNull().default(["en"]),
     titleEn: text("title_en").notNull().default("Title"),
     titlePt: text("title_pt").notNull().default(""),
@@ -235,7 +233,9 @@ export const leaguePlayersRelations = relations(
 export const gamesTable = pgTable("games", {
   // Metadata
   id: serial().primaryKey(),
-  date: date().notNull().default(todayDate()),
+  date: date()
+    .notNull()
+    .default(sql`CURRENT_DATE`),
   // Game Data
   ratingBlack: integer().notNull(),
   ratingDiffBlack: integer().notNull(),
