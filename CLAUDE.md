@@ -33,3 +33,5 @@ Run `npm run lint:md` after creating or editing any `.md` file and fix what it r
 ## Run database migrations yourself
 
 After generating a Drizzle migration (`npx drizzle-kit generate`), apply it with `npx drizzle-kit migrate` rather than leaving it for the user — commit the migration files first, then run it. Report what was applied.
+
+The database's `drizzle.__drizzle_migrations` history is out of sync with the `drizzle/` folder (the schema was applied by other means), so `migrate` exits 1 without applying anything; check the column or table afterwards instead of trusting the exit text, and apply the change with the command the user approves.
