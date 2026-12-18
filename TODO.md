@@ -2,6 +2,7 @@
 
 ## Priorities
 
+- Add a mention to Tianyuan with the info from Travis (All Things Go)
 - Ethical Dan Series
 - Edits for the Eye Surgery article:
   - Compressa de água quente pode melhorar olho seco.

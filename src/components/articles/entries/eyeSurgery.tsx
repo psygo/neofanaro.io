@@ -9,6 +9,8 @@ import {
   ArticleLink,
   ArticleParagraph,
   ArticleSection,
+  ArticleSectionTitle,
+  ArticleUnorderedList,
   ImageLegend,
   NoWrap,
 } from "../articleContent"
@@ -356,6 +358,27 @@ export function EyeSurgery({ article }: ArticleProps) {
           Anyways, I&apos;ll keep updating this article as I
           get progress along this saga, and as others shed
           some light on it.
+        </ArticleParagraph>
+      </ArticleSection>
+      <ArticleSection>
+        <ArticleSectionTitle>
+          Appendix: Notes on Feedback
+        </ArticleSectionTitle>
+        <ArticleParagraph>
+          Already on the first day after I published this
+          article I was receiving kind words, useful
+          feedback and recommendations from friends and
+          people all over the globe. Here goes a summary of
+          all the extra knowledge people were able to
+          provide me &mdash; a lot of it coming from the
+          respective{" "}
+          <ArticleLink href="https://www.reddit.com/r/baduk/comments/1yj4oz3/how_eyesightcorrecting_surgery_is_damaging_my_go/">
+            post on Reddit
+          </ArticleLink>{" "}
+          &mdash;:
+          <ArticleUnorderedList>
+            <li></li>
+          </ArticleUnorderedList>
         </ArticleParagraph>
       </ArticleSection>
     </Article>
