@@ -129,7 +129,7 @@ function TeacherLogo() {
 
   return (
     <NavIcon
-      label={lang === "pt" ? "Aulas de Go" : "Go lessons"}
+      label={lang === "pt" ? "Aulas de Go" : "Go Lessons"}
       src="/nav/teacher.svg"
       alt="Teacher"
       href="/teacher"
