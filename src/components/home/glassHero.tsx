@@ -1,10 +1,6 @@
 "use client"
 
-import Image from "next/image"
-
 import { useLang } from "@hooks/useLang"
-
-import { softwareStack } from "@/src/app/software/softwareProjects"
 
 import { LangLink } from "@components/common/langLink"
 
@@ -39,7 +35,7 @@ export function GlassHero() {
         <div className="flex flex-wrap gap-3">
           <LangLink
             href="/software"
-            className="glass-button flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold transition hover:opacity-90"
+            className="glass-tint flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
           >
             {pt ? "Ver projetos" : "See projects"}
             <svg
@@ -85,29 +81,6 @@ export function GlassHero() {
               ? "Agende uma partida educativa grátis"
               : "Book a free teaching game"}
           </LangLink>
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-2.5">
-          <span className="mr-1 text-xs tracking-[.14em] text-(--glass-faint) uppercase">
-            {pt ? "Feito com" : "Built with"}
-          </span>
-          {softwareStack.map((tech) => (
-            <a
-              key={tech.name}
-              href={tech.href}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="glass-chip inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition hover:text-(--glass-head)"
-            >
-              <Image
-                src={tech.src}
-                alt=""
-                width={16}
-                height={16}
-                className="h-4 w-4 dark:invert"
-              />
-              {tech.name}
-            </a>
-          ))}
         </div>
       </div>
       <GlassTradingCard />

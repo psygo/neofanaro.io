@@ -290,6 +290,15 @@ html.theme-glass {
   color: var(--glass-btn-text);
 }
 
+/* Tinted glass for highlighted actions and price cards. */
+@utility glass-tint {
+  background-color: var(--glass-hi);
+  border: 1px solid var(--glass-hi-border);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  color: var(--glass-head);
+}
+
 /* Uppercase section eyebrow ("01 — Full-stack developer"). */
 @utility glass-eyebrow {
   font-size: 13px;
