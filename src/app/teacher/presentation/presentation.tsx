@@ -311,11 +311,12 @@ function GlassGoProfPresentation({
               : "Contact me for a free teaching game"}
           </a>
         </div>
+        <CourseVideo
+          url={courseVideoUrl(lang)}
+          title="Regras do Go"
+          className="glass:shadow-none w-full"
+        />
       </section>
-      <CourseVideo
-        url={courseVideoUrl(lang)}
-        title="Regras do Go"
-      />
     </div>
   )
 }
@@ -418,14 +419,18 @@ function Course({
 type CourseVideoProps = {
   url: string
   title: string
+  className?: string
 }
 
 export function CourseVideo({
   url,
   title,
+  className = "",
 }: CourseVideoProps) {
   return (
-    <div className="glass:glass-surface glass:rounded-[22px] aspect-video overflow-hidden rounded-2xl border border-slate-200 shadow-lg dark:border-slate-700">
+    <div
+      className={`glass:rounded-[22px] aspect-video overflow-hidden rounded-2xl border border-slate-200 shadow-lg dark:border-slate-700 ${className}`}
+    >
       <iframe
         className="h-full w-full"
         src={url}
