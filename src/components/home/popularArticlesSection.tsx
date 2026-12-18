@@ -12,7 +12,10 @@ import { articleCategoryColor } from "@styles"
 
 import { localizedText } from "@utils"
 
-import { ArticleCard } from "@components/articles/articleCard"
+import {
+  ArticleCard,
+  ArticleThumbnailBackdrop,
+} from "@components/articles/articleCard"
 import {
   ArticleDate,
   ArticleViews,
@@ -203,9 +206,12 @@ function GlassArticleCard({
   return (
     <LangLink
       href={`/articles/${post.path}`}
-      className="glass-surface flex h-full flex-col gap-3 rounded-[22px] p-6.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="glass-surface article-card relative flex h-full flex-col gap-3 overflow-hidden rounded-[22px] p-6.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <span className="flex items-center gap-2 text-xs tracking-widest text-(--glass-label) uppercase">
+      {post.thumbnailSrc && (
+        <ArticleThumbnailBackdrop src={post.thumbnailSrc} />
+      )}
+      <span className="relative flex items-center gap-2 text-xs tracking-widest text-(--glass-label) uppercase">
         <span
           aria-hidden="true"
           className="size-2 rounded-full"
@@ -213,17 +219,17 @@ function GlassArticleCard({
         />
         {category}
       </span>
-      <h3 className="text-xl leading-snug font-semibold text-(--glass-head)">
+      <h3 className="relative text-xl leading-snug font-semibold text-(--glass-head)">
         {localizedText(post.titleEn, post.titlePt, lang)}
       </h3>
-      <p className="text-sm leading-normal text-(--glass-muted)">
+      <p className="relative text-sm leading-normal text-(--glass-muted)">
         {localizedText(
           post.descriptionEn,
           post.descriptionPt,
           lang,
         )}
       </p>
-      <div className="mt-auto flex items-center gap-3.5 pt-2 text-[13px] text-(--glass-faint)">
+      <div className="relative mt-auto flex items-center gap-3.5 pt-2 text-[13px] text-(--glass-faint)">
         <ArticleDate
           date={new Date(post.date)}
           className="font-normal"

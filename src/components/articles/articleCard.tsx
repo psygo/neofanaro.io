@@ -41,8 +41,6 @@ export function ArticleCard({ post }: ArticleCardProps) {
     lang,
   )
 
-  const hasThumbnail = Boolean(post.thumbnailSrc)
-
   return (
     <div className="flex flex-col gap-1.5">
       <LangLink
@@ -53,17 +51,10 @@ export function ArticleCard({ post }: ArticleCardProps) {
           style={{ borderLeftWidth: 0 }}
           className={`neo:rounded-none neo:border-[3px] neo:border-black neo:bg-white neo:shadow-[6px_6px_0_0_#000] neo:transition-[transform,box-shadow] neo:duration-150 neo:ease-linear neo:hover:translate-x-0.75 neo:hover:translate-y-0.75 neo:hover:bg-white neo:hover:shadow-[2px_2px_0_0_#000] neo:dark:border-white neo:dark:bg-slate-900 neo:dark:shadow-[6px_6px_0_0_#fff] neo:dark:hover:bg-slate-900 neo:dark:hover:shadow-[2px_2px_0_0_#fff] article-card relative flex flex-row gap-4 overflow-hidden ${cardDecoration}`}
         >
-          {hasThumbnail && (
-            <div className="glass:opacity-45 absolute inset-0">
-              <Image
-                src={post.thumbnailSrc as string}
-                alt=""
-                fill
-                sizes="100vw"
-                className="glass:[mask-image:linear-gradient(to_left,black_20%,transparent_90%)] object-cover"
-              />
-              <div className="glass:from-(--glass-scrim) glass:via-(--glass-scrim) absolute inset-0 bg-gradient-to-r from-white from-0% via-white via-50% to-transparent to-85% dark:from-slate-900 dark:via-slate-900" />
-            </div>
+          {post.thumbnailSrc && (
+            <ArticleThumbnailBackdrop
+              src={post.thumbnailSrc}
+            />
           )}
           <span
             aria-hidden
@@ -106,6 +97,25 @@ export function ArticleCard({ post }: ArticleCardProps) {
           </div>
         </div>
       </LangLink>
+    </div>
+  )
+}
+
+export function ArticleThumbnailBackdrop({
+  src,
+}: {
+  src: string
+}) {
+  return (
+    <div className="glass:opacity-45 absolute inset-0">
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="100vw"
+        className="glass:[mask-image:linear-gradient(to_left,black_20%,transparent_90%)] object-cover"
+      />
+      <div className="glass:from-(--glass-scrim) glass:via-(--glass-scrim) absolute inset-0 bg-gradient-to-r from-white from-0% via-white via-50% to-transparent to-85% dark:from-slate-900 dark:via-slate-900" />
     </div>
   )
 }
