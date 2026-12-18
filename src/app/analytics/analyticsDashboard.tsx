@@ -75,7 +75,7 @@ export function AnalyticsDashboard({
       : 0
 
   return (
-    <div className="flex w-full max-w-4xl flex-col gap-10">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-10">
       <h1 className="text-3xl font-black">
         {lang === "pt" ? "Analytics" : "Analytics"}
       </h1>

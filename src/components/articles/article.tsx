@@ -88,7 +88,7 @@ export function Article({
   return (
     <article
       lang={articleLang}
-      className={`prose dark:prose-invert go-diagram-scope article-width max-w-(--article-max-width) min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
+      className={`prose dark:prose-invert go-diagram-scope article-width mx-auto w-full max-w-(--article-max-width) min-w-0 border-r-2 transition-colors duration-150 sm:px-2 ${fontClass} ${fontSizeClass} ${isDragging ? "border-r-slate-300 dark:border-r-slate-600" : "border-r-transparent"}`}
       style={
         maxWidth === null
           ? undefined

@@ -24,7 +24,7 @@ export function ArticleWidthSlider({
     const onMouseMove = (e: MouseEvent) => {
       if (!dragState.current) return
       const delta =
-        (e.clientX - dragState.current.startX) / 16
+        (e.clientX - dragState.current.startX) / 8
       setMaxWidth(
         Math.min(
           mainMaxWidthRem,

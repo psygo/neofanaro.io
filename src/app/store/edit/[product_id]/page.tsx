@@ -35,7 +35,7 @@ export default async function EditProductPage({
 
       <ProductForm product={product} />
 
-      <div className="flex w-full max-w-lg flex-col gap-2">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
         <h2 className="text-lg font-bold">Images</h2>
         <ProductImageManager
           productId={product.id}
@@ -44,7 +44,7 @@ export default async function EditProductPage({
         />
       </div>
 
-      <div className="flex w-full max-w-lg flex-col gap-2">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
         <h2 className="text-lg font-bold">Digital file</h2>
         <ProductFileManager
           productId={product.id}

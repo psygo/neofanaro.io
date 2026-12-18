@@ -56,7 +56,7 @@ export function ProductForm({
   return (
     <form
       action={formAction}
-      className="flex w-full max-w-lg flex-col gap-3"
+      className="mx-auto flex w-full max-w-lg flex-col gap-3"
     >
       <label className={labelClasses}>
         Slug
