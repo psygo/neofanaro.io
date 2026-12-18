@@ -362,3 +362,11 @@ html.theme-glass {
     animation: none !important;
   }
 }
+
+.article-width {
+  --article-max-width: 42rem;
+}
+
+.theme-glass .article-width {
+  --article-max-width: 50rem;
+}
