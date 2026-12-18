@@ -6,9 +6,7 @@ import { eq, sql } from "drizzle-orm"
 
 import { db, articlesTable, dailyViewsTable } from "@db"
 
-function todayDate() {
-  return new Date().toLocaleDateString("en-CA")
-}
+import { todayDate } from "@utils"
 
 export async function add_article_view(path: string) {
   try {
