@@ -151,8 +151,6 @@
   --glass-scrim: rgba(255, 255, 255, 0.6);
   --glass-chip: rgba(15, 23, 42, 0.05);
   --glass-chip-border: rgba(15, 23, 42, 0.09);
-  --glass-btn: #0b1020;
-  --glass-btn-text: #ffffff;
   --glass-hi: rgba(99, 102, 241, 0.12);
   --glass-hi-border: rgba(99, 102, 241, 0.35);
   --glass-grid: rgba(15, 23, 42, 0.06);
@@ -191,8 +189,6 @@
   --glass-scrim: rgba(11, 15, 26, 0.55);
   --glass-chip: rgba(255, 255, 255, 0.07);
   --glass-chip-border: rgba(255, 255, 255, 0.1);
-  --glass-btn: #ffffff;
-  --glass-btn-text: #0b0f1a;
   --glass-hi: rgba(165, 180, 252, 0.16);
   --glass-hi-border: rgba(165, 180, 252, 0.4);
   --glass-grid: rgba(255, 255, 255, 0.04);
@@ -282,12 +278,6 @@ html.theme-glass {
   background-color: var(--glass-chip);
   border: 1px solid var(--glass-chip-border);
   color: var(--glass-body);
-}
-
-/* The solid, high-contrast primary button. */
-@utility glass-button {
-  background-color: var(--glass-btn);
-  color: var(--glass-btn-text);
 }
 
 /* Tinted glass for highlighted actions and price cards. */
