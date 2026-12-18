@@ -38,10 +38,6 @@ export function SiteThemeForm() {
             label: "Neo",
           },
           {
-            value: "neobrutalist",
-            label: "Neobrutalist",
-          },
-          {
             value: "glass",
             label: "Glassy",
           },
