@@ -302,7 +302,7 @@ function GlassGoProfPresentation({
           <CourseVideo
             url={courseVideoUrl(lang)}
             title="Regras do Go"
-            className="glass:shadow-none col-span-2"
+            className="glass:shadow-none glass-tint-border col-span-2"
           />
         </div>
       </section>

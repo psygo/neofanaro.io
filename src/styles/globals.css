@@ -387,3 +387,7 @@ html.theme-glass {
     transparent
   );
 }
+
+.theme-glass .glass-tint-border {
+  border-color: var(--glass-hi-border);
+}
