@@ -43,10 +43,10 @@ export function ChristmasTsumegos2026({
             had been created by the Dutch player Herman
             Hiddema 4d EGF
           </ArticleLink>
-          , at least as far back as 2010. There was a
-          problem with one of the tsumegos and I fixed it
-          while working on the video, which Herman Hiddema
-          himself acknowledged on the respective{" "}
+          , likely as far back as 2010. There was a problem
+          with one of the tsumegos and I fixed it while
+          working on the video, which Herman Hiddema himself
+          acknowledged on the respective{" "}
           <ArticleLink href="https://www.reddit.com/r/baduk/s/h8aoahDGYu">
             Reddit post
           </ArticleLink>
@@ -105,7 +105,7 @@ export function ChristmasTsumegos2026({
             The pro-level tsumego book, created by the
             Korean Ministry of Culture, Sports and Tourism,
             and KSPO (Korean Sports Promotion Organization).
-            The 2026 Christmas Problem, in the bottom-left
+            The 2026 Christmas Problem is in the bottom-left
             of page 12.
           </ImageLegend>
         </ArticleInstagramIframe>
@@ -134,8 +134,8 @@ export function ChristmasTsumegos2026({
         <ArticleParagraph>
           But, anyways, all the problems in that book are
           more difficult than any of us will likely ever
-          solve. The one that&apos;s the today&apos;s topic
-          is classed as a 5 dan tsumego on 101weiqi (
+          solve. The one that&apos;s today&apos;s topic is
+          classed as a 5 dan tsumego on 101weiqi (
           <ArticleLink href="https://www.101weiqi.com/q/159738/">
             Q-159,738
           </ArticleLink>
@@ -161,6 +161,34 @@ export function ChristmasTsumegos2026({
             problem.
           </GoViewerLegend>
         </GoViewer>
+        <ArticleParagraph>
+          It&apos;s quite surprising for it to be that
+          empirically difficult, since it contains at least
+          one axis of symmetry, reducing its complexity by
+          drastically.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          That being said, halving a complex problem could
+          still be hard :P Take a look at this viral,
+          perfect Valentine&apos;s Day problem (
+          <ArticleLink href="https://www.101weiqi.com/q/125253">
+            Q-125,253
+          </ArticleLink>
+          ) which is even featured on Telegraph Go&apos;s
+          second channel&apos;s avatar picture,{" "}
+          <ArticleLink href="https://www.youtube.com/@TeleTsumego">
+            TeleTsumego
+          </ArticleLink>
+          :
+        </ArticleParagraph>
+        <ArticleYouTubeIframe
+          src="https://www.youtube.com/embed/L09etgv8ACc"
+          title="A Tsumego Solved by Ke Jie Live"
+        />
+        <ArticleYouTubeIframe
+          src="https://www.youtube.com/embed/sEvLNj6bAMU"
+          title="There's a new Puzzle Rush for Tsumego!"
+        />
       </ArticleSection>
     </Article>
   )
