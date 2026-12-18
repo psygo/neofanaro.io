@@ -235,6 +235,23 @@ export function KoreanYouTubersAutodub({
               </ArticleTableCell>
               <ArticleTableCell>9p</ArticleTableCell>
             </ArticleTableRow>
+            <ArticleTableRow>
+              <ArticleTableCell>
+                문원장바둑스쿨
+              </ArticleTableCell>
+              <ArticleTableCell>
+                <ArticleLink href="https://www.youtube.com/@badukschool">
+                  @badukschool
+                </ArticleLink>
+              </ArticleTableCell>
+              <ArticleTableCell className="text-center">
+                ✗
+              </ArticleTableCell>
+              <ArticleTableCell>
+                Playthorugh
+              </ArticleTableCell>
+              <ArticleTableCell>Unkown</ArticleTableCell>
+            </ArticleTableRow>
           </ArticleTableBody>
         </ArticleTable>
         <ArticleParagraph>
