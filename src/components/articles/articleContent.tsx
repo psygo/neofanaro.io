@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  Children,
-  isValidElement,
-  useId,
-  type ReactNode,
-} from "react"
+import { useId, type ReactNode } from "react"
 
 import Image from "next/image"
 import Link from "next/link"
@@ -36,48 +31,10 @@ type ArticleParagraphProps = WithReactChildren & {
   textAlign?: React.CSSProperties["textAlign"]
 }
 
-const BLOCK_TAGS = new Set([
-  "ul",
-  "ol",
-  "div",
-  "table",
-  "pre",
-  "blockquote",
-])
-
-const BLOCK_COMPONENTS = new Set<unknown>([
-  ArticleOrderedList,
-  ArticleUnorderedList,
-])
-
-function hasBlockChild(children: ReactNode) {
-  return Children.toArray(children).some(
-    (child) =>
-      isValidElement(child) &&
-      (BLOCK_COMPONENTS.has(child.type) ||
-        (typeof child.type === "string" &&
-          BLOCK_TAGS.has(child.type))),
-  )
-}
-
 export function ArticleParagraph({
   children,
   textAlign = "justify",
 }: ArticleParagraphProps) {
-  // A <p> can't legally hold a list or other block, and browsers
-  // re-parse such markup, which breaks hydration — so a paragraph
-  // wrapping one becomes a <div> with the prose paragraph spacing.
-  if (hasBlockChild(children)) {
-    return (
-      <div
-        className="my-[1.25em] hyphens-auto"
-        style={{ textAlign }}
-      >
-        {children}
-      </div>
-    )
-  }
-
   return (
     <p className="hyphens-auto" style={{ textAlign }}>
       {children}
