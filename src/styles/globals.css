@@ -148,7 +148,7 @@
   /* Opaque enough for things that float over other content
      (menus, dialogs), where see-through would hurt legibility. */
   --glass-popover: rgba(255, 255, 255, 0.94);
-  --glass-scrim: rgba(255, 255, 255, 0.75);
+  --glass-scrim: rgba(255, 255, 255, 0.6);
   --glass-chip: rgba(15, 23, 42, 0.05);
   --glass-chip-border: rgba(15, 23, 42, 0.09);
   --glass-btn: #0b1020;
@@ -188,7 +188,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 20px 60px rgba(0, 0, 0, 0.35);
   --glass-popover: rgba(17, 21, 33, 0.96);
-  --glass-scrim: rgba(11, 15, 26, 0.7);
+  --glass-scrim: rgba(11, 15, 26, 0.55);
   --glass-chip: rgba(255, 255, 255, 0.07);
   --glass-chip-border: rgba(255, 255, 255, 0.1);
   --glass-btn: #ffffff;
@@ -369,4 +369,12 @@ html.theme-glass {
 
 .theme-glass .article-width {
   --article-max-width: 50rem;
+}
+
+.theme-glass .article-card {
+  background-color: color-mix(
+    in srgb,
+    var(--glass-surface) 65%,
+    transparent
+  );
 }
