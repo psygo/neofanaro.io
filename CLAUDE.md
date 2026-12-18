@@ -29,3 +29,7 @@ Run `npx prettier --write` on every file you create or edit before committing. D
 ## Lint Markdown files
 
 Run `npm run lint:md` after creating or editing any `.md` file and fix what it reports before committing. Config lives in `.markdownlint.json` (line-length is disabled; everything else is default).
+
+## Run database migrations yourself
+
+After generating a Drizzle migration (`npx drizzle-kit generate`), apply it with `npx drizzle-kit migrate` rather than leaving it for the user — commit the migration files first, then run it. Report what was applied.
