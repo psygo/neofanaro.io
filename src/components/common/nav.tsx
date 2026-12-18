@@ -21,7 +21,7 @@ type NavProps = {
 export function Nav({ player }: NavProps) {
   return (
     <nav
-      className="mx-auto rounded-full bg-slate-100 pt-2.5 pb-2.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="glass:glass-surface glass:[--nav-padding-x:6px] glass:ring-0 glass:lg:pt-1.5 glass:lg:pb-1.5 mx-auto rounded-full bg-slate-100 pt-2.5 pb-2.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={{
         paddingLeft: "var(--nav-padding-x)",
         paddingRight: "var(--nav-padding-x)",
@@ -57,13 +57,18 @@ function FanaroIcon() {
       alt="Home"
       href="/"
       size={22}
+      label="neofanaro"
+      labelClassName="font-semibold"
     />
   )
 }
 
 function TeacherLogo() {
+  const lang = useLang()
+
   return (
     <NavIcon
+      label={lang === "pt" ? "Aulas de Go" : "Go lessons"}
       src="/nav/teacher.svg"
       alt="Teacher"
       href="/teacher"
@@ -76,6 +81,7 @@ function TeacherLogo() {
 function SoftwareLogo() {
   return (
     <NavIcon
+      label="Software"
       src="/nav/tie.svg"
       alt="Software"
       href="/software"
@@ -86,8 +92,11 @@ function SoftwareLogo() {
 }
 
 function BlogLogo() {
+  const lang = useLang()
+
   return (
     <NavIcon
+      label={lang === "pt" ? "Artigos" : "Articles"}
       src="/nav/book.svg"
       alt="Blog"
       href="/articles"
@@ -98,8 +107,11 @@ function BlogLogo() {
 }
 
 function StoreLogo() {
+  const lang = useLang()
+
   return (
     <NavIcon
+      label={lang === "pt" ? "Loja" : "Store"}
       src="/nav/store.svg"
       alt="Store"
       href="/store"
@@ -127,6 +139,10 @@ type NavLogoProps = {
   href: string
   size: number
   className?: string
+  // Shown next to the icon only in the glass site theme, on wide
+  // screens, where the nav has room to become a labelled pill.
+  label?: string
+  labelClassName?: string
 }
 
 const activeLinkClasses =
@@ -140,6 +156,8 @@ function NavIcon({
   href,
   size,
   className = "",
+  label,
+  labelClassName = "",
 }: NavLogoProps) {
   const pathname = usePathname() || "/"
   let isActive = ""
@@ -158,9 +176,10 @@ function NavIcon({
   return (
     <LangLink href={href}>
       <li
-        className={`${isActive} flex items-center justify-center rounded-full transition duration-300 hover:bg-slate-200 dark:hover:bg-slate-800`}
+        className={`${isActive} flex items-center justify-center rounded-full transition duration-300 hover:bg-slate-200 dark:hover:bg-slate-800 ${label ? "glass:lg:gap-2 glass:lg:px-3.5 glass:lg:text-sm glass:lg:[--nav-item-width:auto]" : ""}`}
         style={{
-          width: "var(--nav-slot-size)",
+          width:
+            "var(--nav-item-width, var(--nav-slot-size))",
           height: "var(--nav-slot-size)",
         }}
       >
@@ -176,6 +195,13 @@ function NavIcon({
             height: "var(--nav-icon-size)",
           }}
         />
+        {label && (
+          <span
+            className={`glass:lg:inline hidden whitespace-nowrap ${labelClassName}`}
+          >
+            {label}
+          </span>
+        )}
       </li>
     </LangLink>
   )

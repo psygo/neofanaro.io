@@ -2,6 +2,7 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant neo (&:where(.theme-neobrutalist, .theme-neobrutalist *));
+@custom-variant glass (&:where(.theme-glass, .theme-glass *));
 
 :root {
   color-scheme: light dark;
@@ -116,4 +117,255 @@
 .responsive-image {
   width: 100%;
   height: auto;
+}
+
+/* ---------------------------------------------------------
+   Glassy ("glass") site theme
+
+   Everything below only applies under html.theme-glass. The
+   tokens hold the two palettes (light and dark); the palette
+   remap after them is what carries the look to every page
+   without touching each component: Tailwind v4 utilities read
+   their colors from --color-* variables, so redefining the
+   surface/border shades here turns the site's existing cards,
+   panels and borders into translucent glass. Text shades are
+   left alone — the design's text colors are already Tailwind's
+   slate scale. */
+
+.theme-glass {
+  --glass-bg: #f3f5fa;
+  --glass-head: #0b1020;
+  --glass-body: #334155;
+  --glass-muted: #475569;
+  --glass-faint: #5b6577;
+  --glass-label: #4338ca;
+  --glass-link: #1e293b;
+  --glass-surface: rgba(255, 255, 255, 0.58);
+  --glass-surface-hover: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.95);
+  --glass-shadow:
+    inset 0 1px 0 #ffffff, 0 16px 48px rgba(30, 41, 59, 0.1);
+  /* Opaque enough for things that float over other content
+     (menus, dialogs), where see-through would hurt legibility. */
+  --glass-popover: rgba(255, 255, 255, 0.94);
+  --glass-chip: rgba(15, 23, 42, 0.05);
+  --glass-chip-border: rgba(15, 23, 42, 0.09);
+  --glass-btn: #0b1020;
+  --glass-btn-text: #ffffff;
+  --glass-hi: rgba(99, 102, 241, 0.12);
+  --glass-hi-border: rgba(99, 102, 241, 0.35);
+  --glass-grid: rgba(15, 23, 42, 0.06);
+  --glass-accent: #6366f1;
+  --glass-orb-1: 0.3;
+  --glass-orb-2: 0.18;
+  --glass-stones: 0.6;
+
+  --article-category-other: #334155;
+}
+
+.theme-glass:not(.dark) {
+  --color-slate-50: rgba(255, 255, 255, 0.42);
+  --color-slate-100: rgba(255, 255, 255, 0.58);
+  --color-slate-200: rgba(15, 23, 42, 0.09);
+  --color-gray-100: rgba(255, 255, 255, 0.78);
+  --color-gray-200: rgba(15, 23, 42, 0.09);
+  --color-gray-300: rgba(15, 23, 42, 0.12);
+}
+
+.theme-glass.dark {
+  --glass-bg: #070a14;
+  --glass-head: #ffffff;
+  --glass-body: #cbd5e1;
+  --glass-muted: #94a3b8;
+  --glass-faint: #8590a3;
+  --glass-label: #a5b4fc;
+  --glass-link: #c7d2fe;
+  --glass-surface: rgba(255, 255, 255, 0.055);
+  --glass-surface-hover: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 60px rgba(0, 0, 0, 0.35);
+  --glass-popover: rgba(17, 21, 33, 0.96);
+  --glass-chip: rgba(255, 255, 255, 0.07);
+  --glass-chip-border: rgba(255, 255, 255, 0.1);
+  --glass-btn: #ffffff;
+  --glass-btn-text: #0b0f1a;
+  --glass-hi: rgba(165, 180, 252, 0.16);
+  --glass-hi-border: rgba(165, 180, 252, 0.4);
+  --glass-grid: rgba(255, 255, 255, 0.04);
+  --glass-orb-1: 0.32;
+  --glass-orb-2: 0.22;
+  --glass-stones: 0.55;
+
+  --color-slate-700: rgba(255, 255, 255, 0.12);
+  --color-slate-800: rgba(255, 255, 255, 0.08);
+  --color-slate-900: rgba(255, 255, 255, 0.055);
+  --color-slate-950: #070a14;
+  --article-category-other: #cbd5e1;
+}
+
+/* The page color also lives on <html> so overscroll and the
+   area past short pages match the backdrop. */
+html.theme-glass {
+  background-color: var(--glass-bg);
+}
+
+.theme-glass body {
+  font-family:
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* The page slide below briefly pushes content past the right
+     edge; clip (unlike hidden) adds no scrollbar or scroll
+     container, so sticky and fixed things keep working. */
+  overflow-x: clip;
+}
+
+/* Pages slide in from the right on every navigation —
+   app/template.tsx remounts the wrapper carrying this class, which
+   restarts the animation. Fill "backwards" so no transform lingers
+   afterwards (a leftover one would turn the wrapper into the
+   containing block of every fixed element inside it). */
+.theme-glass .glass-page-slide {
+  animation: glass-page-in 480ms
+    cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Display face for headings — except inside an article, whose
+   reader-chosen font (font-geist, font-latex, …) wins. */
+.theme-glass :where(h1, h2, h3) {
+  font-family:
+    var(--font-space-grotesk), var(--font-inter),
+    ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.theme-glass
+  :is(
+    .font-geist,
+    .font-latex,
+    .font-new-computer-modern,
+    .font-garamond
+  )
+  :where(h1, h2, h3) {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.theme-glass ::selection {
+  background-color: var(--glass-accent);
+  color: white;
+}
+
+/* Frosted panel: the design's `.g` surface. */
+@utility glass-surface {
+  background-color: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: var(--glass-shadow);
+}
+
+/* For things that float over other content (menus, dialogs,
+   tooltips): frosted but nearly opaque, so what's underneath
+   doesn't fight the text. */
+@utility glass-popover {
+  background-color: var(--glass-popover);
+  border-color: var(--glass-chip-border);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* Small pill for tags and metadata. */
+@utility glass-chip {
+  background-color: var(--glass-chip);
+  border: 1px solid var(--glass-chip-border);
+  color: var(--glass-body);
+}
+
+/* The solid, high-contrast primary button. */
+@utility glass-button {
+  background-color: var(--glass-btn);
+  color: var(--glass-btn-text);
+}
+
+/* Uppercase section eyebrow ("01 — Full-stack developer"). */
+@utility glass-eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--glass-label);
+}
+
+@keyframes glass-drift-1 {
+  to {
+    transform: translate(260px, 180px) scale(1.15);
+  }
+}
+
+@keyframes glass-drift-2 {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: translate(-300px, -140px) scale(0.9);
+  }
+}
+
+@keyframes glass-drift-3 {
+  to {
+    transform: translate(200px, -220px) scale(1.2);
+  }
+}
+
+/* A stone is placed, holds, and is taken back — one "move"
+   of the slow background game. */
+@keyframes glass-play {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  9% {
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes glass-page-in {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+
+@keyframes glass-float {
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes glass-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-motion,
+  .theme-glass .glass-page-slide {
+    animation: none !important;
+  }
 }

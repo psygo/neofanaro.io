@@ -85,7 +85,7 @@ export function MultiSelect({
 
       {open && (
         <div
-          className="absolute top-full right-0 z-10 mt-1 min-w-full overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800"
+          className="glass:glass-popover absolute top-full right-0 z-10 mt-1 min-w-full overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800"
           style={{ maxHeight: "16.5rem" }}
         >
           {options.map((option) => {
@@ -99,7 +99,7 @@ export function MultiSelect({
                 <span
                   className={`flex size-4 shrink-0 items-center justify-center rounded border transition-colors ${
                     checked
-                      ? "border-gray-700 bg-gray-700 text-white dark:border-slate-300 dark:bg-slate-300 dark:text-slate-900"
+                      ? "glass:dark:text-[#0b0f1a] border-gray-700 bg-gray-700 text-white dark:border-slate-300 dark:bg-slate-300 dark:text-slate-900"
                       : "border-gray-300 dark:border-slate-600"
                   }`}
                 >

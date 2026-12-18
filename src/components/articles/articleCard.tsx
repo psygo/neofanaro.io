@@ -62,7 +62,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
                 sizes="100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white from-0% via-white via-50% to-transparent to-85% dark:from-slate-900 dark:via-slate-900" />
+              <div className="glass:from-(--glass-popover) glass:via-(--glass-popover) absolute inset-0 bg-gradient-to-r from-white from-0% via-white via-50% to-transparent to-85% dark:from-slate-900 dark:via-slate-900" />
             </div>
           )}
           <span
@@ -112,7 +112,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
 
 function ArticleTitle({ children }: WithReactChildren) {
   return (
-    <h2 className="neo:uppercase neo:tracking-normal text-2xl font-extrabold tracking-wide">
+    <h2 className="neo:uppercase neo:tracking-normal glass:font-bold glass:tracking-normal text-2xl font-extrabold tracking-wide">
       {children}
     </h2>
   )

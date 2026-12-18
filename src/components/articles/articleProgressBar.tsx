@@ -72,7 +72,7 @@ export function ArticleProgressBar() {
           style={{ height: `${percentage}%` }}
         />
         <div
-          className={`absolute right-full mr-2 rounded bg-slate-800 px-2 py-1 text-xs whitespace-nowrap text-white transition-opacity duration-200 dark:bg-slate-700 dark:text-slate-100 ${
+          className={`glass:glass-popover absolute right-full mr-2 rounded bg-slate-800 px-2 py-1 text-xs whitespace-nowrap text-white transition-opacity duration-200 dark:bg-slate-700 dark:text-slate-100 ${
             showTooltip ? "opacity-100" : "opacity-0"
           }`}
           style={{ top: `calc(${percentage}% - 10px)` }}

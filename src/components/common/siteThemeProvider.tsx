@@ -9,7 +9,11 @@ import {
 
 import { SiteTheme, WithReactChildren } from "@types"
 
-const SITE_THEME_STORAGE_KEY = "site-theme"
+import {
+  SITE_THEME_STORAGE_KEY,
+  siteThemes,
+  toSiteTheme,
+} from "@utils"
 
 type SiteThemeContextValue = {
   siteTheme: SiteTheme
@@ -45,17 +49,21 @@ export function SiteThemeProvider({
     const stored = window.localStorage.getItem(
       SITE_THEME_STORAGE_KEY,
     )
-    if (stored === "default" || stored === "neobrutalist")
+    const storedSiteTheme = toSiteTheme(stored)
+    if (storedSiteTheme)
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external system (localStorage) on mount, the sanctioned use case for this pattern
-      setSiteThemeState(stored)
+      setSiteThemeState(storedSiteTheme)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.toggle(
-      "theme-neobrutalist",
-      siteTheme === "neobrutalist",
-    )
+    for (const theme of siteThemes) {
+      if (theme === "default") continue
+      document.documentElement.classList.toggle(
+        `theme-${theme}`,
+        theme === siteTheme,
+      )
+    }
   }, [siteTheme])
 
   function setSiteTheme(theme: SiteTheme) {

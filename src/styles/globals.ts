@@ -1,4 +1,9 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import {
+  Geist,
+  Geist_Mono,
+  Inter,
+  Space_Grotesk,
+} from "next/font/google"
 import localFont from "next/font/local"
 
 // ---------------------------------------------------------
@@ -12,6 +17,19 @@ export const geistSans = Geist({
 export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+})
+
+// The Glassy ("glass") site theme's body and display
+// faces — only applied under .theme-glass (see globals.css).
+export const interFont = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+})
+
+export const spaceGroteskFont = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
 })
 
 // KaTeX's own text font (Latin Modern, the classic LaTeX
@@ -91,10 +109,10 @@ export const garamondFontStack =
 export const mainMaxWidthRem = 50
 
 export const containerOutline =
-  "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-gray-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+  "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-gray-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
 
 export const cardDecoration =
-  "rounded-xl border-2 border-gray-300 px-6 pt-3 pb-3.5 shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-gray-100 hover:shadow-xl hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+  "rounded-xl border-2 border-gray-300 px-6 pt-3 pb-3.5 shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:bg-gray-100 hover:shadow-xl hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[22px] glass:hover:-translate-y-[3px] glass:hover:bg-(--glass-surface-hover)"
 
 const badukCategoryColor = "oklch(79.5% 0.184 86.047)"
 const softwareCategoryColor = "oklch(66.6% 0.179 58.318)"
