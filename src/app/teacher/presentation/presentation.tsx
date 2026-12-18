@@ -26,16 +26,16 @@ const lessonTypes = {
     "Game review",
     "Interactive game",
     "Tsumego lesson",
-    "Playing together against an opponent of similar rank",
-    "Specific topic lecture (joseki, fuseki, endgame, etc.)",
+    "Playing together",
+    "Specific topic lecture",
   ],
   pt: [
     "Partida educativa",
     "Revisão de partida",
     "Partida Interativa",
     "Aula de tsumego",
-    "Jogar juntos contra um oponente do nível do aluno",
-    "Aula sobre um tópico específico (joseki, fuseki, fim de jogo, etc.)",
+    "Jogar juntos",
+    "Aula sobre um tópico específico",
   ],
 }
 
@@ -296,13 +296,13 @@ function GlassGoProfPresentation({
           </ul>
           <GoTeacherLinks className="mt-1" />
         </div>
-        <div className="grid flex-[1_1_320px] grid-cols-2 content-center gap-3.5">
+        <div className="grid flex-[1_1_320px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] content-center gap-3.5">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
           <CourseVideo
             url={courseVideoUrl(lang)}
             title="Regras do Go"
-            className="glass:shadow-none glass-tint-border col-span-2"
+            className="glass:shadow-none glass-tint-border col-span-full"
           />
         </div>
       </section>
