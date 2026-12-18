@@ -2,6 +2,7 @@ import ReactMarkdown, {
   type Components,
 } from "react-markdown"
 import remarkBreaks from "remark-breaks"
+import remarkGfm from "remark-gfm"
 
 import { ArticleLink } from "@components/articles/articleContent"
 
@@ -55,7 +56,7 @@ export function MarkdownText({
   return (
     <div className={`break-words ${className}`}>
       <ReactMarkdown
-        remarkPlugins={[remarkBreaks]}
+        remarkPlugins={[remarkBreaks, remarkGfm]}
         components={
           allowLinks ? components : componentsWithoutLinks
         }
