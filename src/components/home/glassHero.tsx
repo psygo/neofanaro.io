@@ -37,7 +37,7 @@ export function GlassHero() {
             href="/software"
             className="glass-tint flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
           >
-            {pt ? "Ver projetos" : "See projects"}
+            {pt ? "Ver Projetos" : "See Projects"}
             <svg
               aria-hidden="true"
               width="16"
@@ -77,9 +77,7 @@ export function GlassHero() {
                 strokeWidth="1"
               />
             </svg>
-            {pt
-              ? "Agende uma partida educativa grátis"
-              : "Book a free teaching game"}
+            {pt ? "Agende uma Aula" : "Book a Lesson"}
           </LangLink>
         </div>
       </div>

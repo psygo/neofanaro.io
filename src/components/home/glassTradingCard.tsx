@@ -8,7 +8,14 @@ import { useLang } from "@hooks/useLang"
 
 type Pointer = { x: number; y: number; hover: boolean }
 
-const SHEEN_TILE = 520
+const SHEEN_PERIOD = 520
+
+// A repeating band (rather than a tiled image) so the loop has no seam.
+function sheenGradient(offset: number) {
+  const at = (fraction: number) =>
+    `${offset + fraction * SHEEN_PERIOD}px`
+  return `repeating-linear-gradient(115deg,transparent ${at(0)},#ff7eb3 ${at(0.2)},#ffd36e ${at(0.3)},#7afcff ${at(0.4)},#a98bff ${at(0.5)},transparent ${at(0.65)},transparent ${at(1)})`
+}
 
 const resting: Pointer = { x: 0.5, y: 0.5, hover: false }
 
@@ -99,8 +106,8 @@ export function GlassTradingCard() {
                 fontFamily: "var(--font-space-grotesk)",
               }}
             >
-              <span className="text-[15px] font-bold tracking-[.08em]">
-                PHILIPPE FANARO
+              <span className="text-base font-bold">
+                Philippe Fanaro
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-slate-900/8 px-2.5 py-0.5 text-sm font-bold dark:bg-white/10">
                 <svg
@@ -145,8 +152,8 @@ export function GlassTradingCard() {
                   : "Developer · Go teacher"}
               </div>
               <CardRow
-                label="Full-stack"
-                value="React · TS · Next.js"
+                label="Full Stack"
+                value="React · TS · Next.js · AI"
                 divided
               />
               <CardRow
@@ -160,14 +167,13 @@ export function GlassTradingCard() {
             </div>
             <div
               aria-hidden="true"
-              className="glass-motion pointer-events-none absolute inset-0 mix-blend-multiply dark:mix-blend-color-dodge"
+              className="glass-motion pointer-events-none absolute inset-0 mix-blend-soft-light dark:mix-blend-color-dodge"
               style={{
-                background:
-                  "linear-gradient(115deg,transparent 20%,#ff7eb3 30%,#ffd36e 38%,#7afcff 46%,#a98bff 54%,transparent 64%)",
-                backgroundSize: `${SHEEN_TILE}px ${SHEEN_TILE}px`,
-                backgroundPosition: hover
-                  ? `${x * SHEEN_TILE}px ${y * SHEEN_TILE}px`
-                  : `${sheen}px ${sheen}px`,
+                background: sheenGradient(
+                  hover
+                    ? (x + y) * 0.5 * SHEEN_PERIOD
+                    : sheen,
+                ),
                 opacity: hover ? 0.32 : 0.2,
               }}
             />
