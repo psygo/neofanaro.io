@@ -131,12 +131,7 @@ export function GlassTradingCard() {
                 fill
                 priority
                 sizes="340px"
-                className="object-cover object-[50%_18%] transition-transform duration-300 ease-out"
-                style={{
-                  transform: hover
-                    ? `scale(1.08) translate(${(0.5 - x) * 14}px, ${(0.5 - y) * 14}px)`
-                    : undefined,
-                }}
+                className="object-cover object-[50%_18%]"
               />
             </div>
             <div className="flex flex-col gap-2.5 px-4 pt-3.5 pb-4">
