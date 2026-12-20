@@ -12,6 +12,13 @@ import Image from "next/image"
 
 import { useLang } from "@hooks/useLang"
 
+import {
+  defaultBlackStoneColor,
+  defaultWhiteStoneBorderColor,
+  defaultWhiteStoneColor,
+  goViewerKayaTheme,
+} from "../goViewer/goViewerTheme"
+
 type Pointer = { x: number; y: number; hover: boolean }
 
 const SHEEN_PERIOD = 520
@@ -151,30 +158,13 @@ const stackTiles: { label: string; icon: ReactNode }[] = [
 ]
 
 const boardStones: [number, number, "b" | "w"][] = [
-  [2, 3, "b"],
-  [3, 3, "w"],
-  [2, 4, "w"],
-  [3, 4, "b"],
-  [4, 4, "w"],
-  [5, 4, "b"],
-  [2, 5, "b"],
+  [4, 4, "b"],
+  [4, 6, "b"],
   [3, 5, "w"],
-  [4, 5, "b"],
   [5, 5, "w"],
-  [3, 6, "w"],
-  [6, 6, "b"],
-  [5, 6, "w"],
-  [4, 7, "b"],
-  [1, 4, "w"],
 ]
 
-const starPoints: [number, number][] = [
-  [2, 4],
-  [6, 4],
-  [4, 5],
-  [2, 6],
-  [6, 6],
-]
+const starPoints: [number, number][] = [[4, 5]]
 
 // The glass theme's hero card: a foil-edged "trading card" that
 // tilts toward the pointer, with a holographic sheen and glare
@@ -282,18 +272,19 @@ export function GlassTradingCard() {
           style={{
             transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             transformStyle: "preserve-3d",
-            transition: `transform ${hover ? ".12s ease-out" : "1.4s cubic-bezier(.45,.05,.25,1)"}, box-shadow .3s`,
-            boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
+            transition: `transform ${hover ? ".12s ease-out" : "1.4s cubic-bezier(.45,.05,.25,1)"}`,
           }}
         >
           <div
-            className="grid"
+            className="grid rounded-2xl"
             style={{
+              boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
+
               transform: `rotateX(${spin.x}deg) rotateY(${spin.y}deg)`,
               transformStyle: "preserve-3d",
               transition: dragging
-                ? "none"
-                : "transform 1s cubic-bezier(.2,.8,.2,1)",
+                ? "box-shadow .3s"
+                : "transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .3s",
             }}
           >
             <CardFace foil={foil}>
@@ -369,11 +360,21 @@ export function GlassTradingCard() {
                 <span className="text-base font-bold">
                   {pt ? "Pedras & Stack" : "Stones & Stack"}
                 </span>
-                <span className="text-sm font-bold text-indigo-600 dark:text-[#a5b4fc]">
-                  neofanaro.io
-                </span>
+                <Image
+                  src="/logos/fanaro.io.svg"
+                  alt="neofanaro.io"
+                  width={24}
+                  height={24}
+                  draggable={false}
+                />
               </div>
-              <div className="relative mx-3 flex-1 overflow-hidden rounded-lg border border-slate-900/15 bg-[#dcb35c] dark:border-white/20">
+              <div
+                className="relative mx-3 flex-1 overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20"
+                style={{
+                  backgroundImage: `url(${goViewerKayaTheme.backgroundImage})`,
+                  backgroundSize: "cover",
+                }}
+              >
                 <GoBoardArt />
               </div>
               <div className="grid grid-cols-3 gap-2 px-3 pt-3 pb-3.5">
@@ -454,16 +455,26 @@ function GoBoardArt() {
       className="absolute inset-0 size-full"
     >
       <defs>
-        <radialGradient id="card-stone-b" cx="35%" cy="30%">
-          <stop offset="0" stopColor="#5b6272" />
-          <stop offset="1" stopColor="#0b0d12" />
-        </radialGradient>
-        <radialGradient id="card-stone-w" cx="35%" cy="30%">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#c9ced8" />
-        </radialGradient>
+        <filter
+          id="card-stone-shadow"
+          x="-30%"
+          y="-30%"
+          width="160%"
+          height="160%"
+        >
+          <feDropShadow
+            dx="0.04"
+            dy="0.07"
+            stdDeviation="0.06"
+            floodColor="#000"
+            floodOpacity="0.55"
+          />
+        </filter>
       </defs>
-      <g stroke="#3b2a10" strokeWidth="0.04" opacity="0.75">
+      <g
+        stroke={goViewerKayaTheme.gridColor}
+        strokeWidth="0.05"
+      >
         {Array.from({ length: 9 }, (_, i) => (
           <line
             key={`v${i}`}
@@ -489,7 +500,7 @@ function GoBoardArt() {
           cx={c + 0.5}
           cy={r + 0.5}
           r="0.09"
-          fill="#3b2a10"
+          fill={goViewerKayaTheme.gridColor}
         />
       ))}
       {boardStones.map(([c, r, color]) => (
@@ -498,9 +509,18 @@ function GoBoardArt() {
           cx={c + 0.5}
           cy={r + 0.5}
           r="0.46"
-          fill={`url(#card-stone-${color})`}
-          stroke="rgba(0,0,0,.35)"
-          strokeWidth="0.02"
+          fill={
+            color === "b"
+              ? defaultBlackStoneColor
+              : defaultWhiteStoneColor
+          }
+          stroke={
+            color === "w"
+              ? defaultWhiteStoneBorderColor
+              : undefined
+          }
+          strokeWidth="0.03"
+          filter="url(#card-stone-shadow)"
         />
       ))}
     </svg>

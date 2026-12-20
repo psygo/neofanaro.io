@@ -40,6 +40,10 @@ export const goViewerNewComputerModernFont =
 export const goViewerGaramondFont =
   '"Adobe Garamond Pro", "EB Garamond", Garamond, Georgia, serif'
 
+export const defaultBlackStoneColor = "#161616"
+export const defaultWhiteStoneColor = "#f5f5f5"
+export const defaultWhiteStoneBorderColor = "#161616"
+
 // Matches the look of this site's static, TeX-generated GoDiagram
 // SVGs: a white background, pure black grid, solid black stones
 // with no border, and white stones with a black border — spread

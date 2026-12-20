@@ -21,6 +21,9 @@ import {
 import { useGoViewer } from "./goViewerContext"
 import { useGoViewerPreferences } from "./goViewerPreferencesContext"
 import {
+  defaultBlackStoneColor,
+  defaultWhiteStoneBorderColor,
+  defaultWhiteStoneColor,
   goViewerKayaTheme,
   resolveGoViewerTheme,
 } from "./goViewerTheme"
@@ -34,9 +37,6 @@ const defaultPadding = 20
 const defaultCoordinatePadding = 16
 const defaultBackgroundColor = "#dcb35c"
 const defaultGridColor = "#4a3319"
-const defaultBlackStoneColor = "#161616"
-const defaultWhiteStoneColor = "#f5f5f5"
-const defaultWhiteStoneBorderColor = "#161616"
 // Standard Go column lettering skips "I" (too easily confused with
 // "1"/"J" historically) — A..H, then J..
 const columnLetters = "ABCDEFGHJKLMNOPQRSTUVWXYZ"
