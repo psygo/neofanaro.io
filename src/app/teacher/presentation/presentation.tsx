@@ -296,7 +296,7 @@ function GlassGoProfPresentation({
           </ul>
           <GoTeacherLinks className="mt-1" />
         </div>
-        <div className="grid flex-[1_1_320px] grid-cols-1 content-center gap-3.5 @min-[372px]:grid-cols-2 @min-[836px]:grid-cols-1">
+        <div className="grid flex-[1_1_320px] grid-cols-1 content-center gap-3.5 @min-[372px]:grid-cols-2">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
           <CourseVideo
