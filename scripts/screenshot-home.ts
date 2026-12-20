@@ -55,24 +55,23 @@ async function main() {
       .glass-card-intro { animation: none !important; transform: ${CARD_POSE} !important }`,
   })
 
-  const clip = await page.evaluate(
-    ([margin, bottom]) => {
-      const nav = document
-        .querySelector(".glass-nav")!
-        .getBoundingClientRect()
-      const hero = document
-        .querySelector("section[class*='glass:flex']")!
-        .getBoundingClientRect()
-      const top = Math.max(0, nav.top - margin)
-      return {
-        x: 0,
-        y: Math.floor(top + scrollY),
-        width: innerWidth,
-        height: Math.ceil(hero.bottom - top + bottom),
-      }
-    },
-    [TOP_MARGIN, BOTTOM_MARGIN],
-  )
+  const clip = await page.evaluate((margin) => {
+    const nav = document
+      .querySelector(".glass-nav")!
+      .getBoundingClientRect()
+    const card = document
+      .querySelector(".glass-card-fan")!
+      .getBoundingClientRect()
+    const top = Math.max(0, nav.top - margin)
+    return {
+      x: 0,
+      y: Math.floor(top + scrollY),
+      width: innerWidth,
+      height: Math.ceil(
+        card.bottom - top + (card.top - top),
+      ),
+    }
+  }, TOP_MARGIN)
 
   for (const output of outputs)
     await page.screenshot({
