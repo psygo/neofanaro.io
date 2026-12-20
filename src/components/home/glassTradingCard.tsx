@@ -381,7 +381,7 @@ export function GlassTradingCard() {
                 {stackTiles.map((tile) => (
                   <div
                     key={tile.label}
-                    className="gap-1.375 flex flex-col items-center rounded-lg bg-slate-900/6 py-2 text-[10px] font-semibold dark:bg-white/8"
+                    className="flex flex-col items-center gap-1 rounded-lg bg-slate-900/6 py-2 text-[10px] font-semibold dark:bg-white/8"
                   >
                     <svg
                       aria-hidden="true"
@@ -415,14 +415,14 @@ function CardFace({
 
   return (
     <div
-      className="p-1.375 relative col-start-1 row-start-1 flex rounded-2xl [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
+      className="relative col-start-1 row-start-1 flex rounded-2xl p-[5.5px] [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
       style={{
         transform: back ? "rotateY(180deg)" : undefined,
       }}
     >
       <div
         aria-hidden="true"
-        className="p-1.375 absolute inset-0 rounded-2xl"
+        className="absolute inset-0 rounded-2xl p-[5.5px]"
         style={{
           background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
           mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
