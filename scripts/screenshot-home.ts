@@ -19,10 +19,10 @@ const width = Number(option("width", "1440"))
 const height = Number(option("height", "800"))
 // Breathing room above the nav, so its edge isn't cropped.
 const TOP_MARGIN = 16
-const BOTTOM_MARGIN = 72
+const BOTTOM_MARGIN = 130
 // Rests the card turned slightly toward the text instead of mid-sway.
 const CARD_POSE =
-  "perspective(1100px) rotateY(-6deg) rotateX(1deg)"
+  "perspective(1100px) rotateY(6deg) rotateX(-1deg)"
 
 const outputs = [
   "public/metadata/neofanaro.io_sample_dark.png",
@@ -50,7 +50,8 @@ async function main() {
   })
   await page.waitForTimeout(INTRO_MS)
   await page.addStyleTag({
-    content: `section[class*="glass:flex"] { min-height: calc(${height}px - 7rem) !important }
+    content: `section[class*="glass:flex"] ~ * { visibility: hidden }
+      section[class*="glass:flex"] { min-height: calc(${height}px - 7rem) !important }
       .glass-card-intro { animation: none !important; transform: ${CARD_POSE} !important }`,
   })
 
