@@ -22,6 +22,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:md": "markdownlint '**/*.md' --ignore node_modules",
+    "screenshot-home": "tsx scripts/screenshot-home.ts",
     "new-article": "tsx scripts/create-article.ts",
     "send-newsletter": "tsx scripts/send-newsletter.ts"
   },

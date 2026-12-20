@@ -68,6 +68,7 @@ export function GlassHero() {
             href="/teacher"
             className="glass-surface flex items-center gap-2.5 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
+            {pt ? "Agende uma Aula" : "Book a Lesson"}
             <svg
               aria-hidden="true"
               width="18"
@@ -91,7 +92,6 @@ export function GlassHero() {
                 strokeWidth="1"
               />
             </svg>
-            {pt ? "Agende uma Aula" : "Book a Lesson"}
           </LangLink>
         </div>
       </div>
