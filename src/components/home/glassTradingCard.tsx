@@ -164,7 +164,7 @@ export function GlassTradingCard() {
             <div
               className="grid rounded-2xl"
               style={{
-                boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 44px -14px color-mix(in srgb, var(--glass-accent) 55%, transparent)`,
+                boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
 
                 transform: `rotateX(${spin.x}deg) rotateY(${spin.y}deg)`,
                 transformStyle: "preserve-3d",
