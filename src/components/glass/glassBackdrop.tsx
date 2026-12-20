@@ -60,7 +60,7 @@ export function GlassBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="glass:block pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden"
+      className="glass:block pointer-events-none fixed inset-x-0 top-0 -z-10 hidden h-lvh overflow-hidden"
       style={{ backgroundColor: "var(--glass-bg)" }}
     >
       <div
