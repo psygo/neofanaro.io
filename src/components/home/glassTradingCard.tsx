@@ -415,13 +415,24 @@ function CardFace({
 
   return (
     <div
-      className="col-start-1 row-start-1 flex rounded-2xl p-1.75 [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
+      className="relative col-start-1 row-start-1 flex rounded-2xl p-1.75 [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
       style={{
-        background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
         transform: back ? "rotateY(180deg)" : undefined,
       }}
     >
-      <div className="relative flex flex-1 flex-col overflow-hidden rounded-[11px] bg-[#fbfaf6] text-slate-900 dark:bg-[#0b0f1a] dark:text-[#f8fafc]">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-2xl p-1.75"
+        style={{
+          background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
+          mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          maskComposite: "exclude",
+          WebkitMask:
+            "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+          WebkitMaskComposite: "xor",
+        }}
+      />
+      <div className="relative flex flex-1 flex-col overflow-hidden rounded-[11px] bg-[#e8efff]/80 text-slate-900 dark:bg-[#111a3c]/80 dark:text-[#f8fafc]">
         {children}
         <div
           aria-hidden="true"
