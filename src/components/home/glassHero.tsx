@@ -1,6 +1,6 @@
 "use client"
 
-import type { CSSProperties } from "react"
+import { useEffect, type CSSProperties } from "react"
 
 import { useLang } from "@hooks/useLang"
 
@@ -9,11 +9,21 @@ import { TypewriterText } from "@components/common/typewriterText"
 
 import { GlassTradingCard } from "./glassTradingCard"
 
+function revealNav() {
+  document.documentElement.classList.remove("hero-intro")
+}
+
 // The glass theme's home page hero. The default theme keeps
 // <PresentationSection>; each hides under the other's theme.
 export function GlassHero() {
   const lang = useLang()
   const pt = lang === "pt"
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.add("hero-intro")
+    return () => root.classList.remove("hero-intro")
+  }, [])
 
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
@@ -23,6 +33,7 @@ export function GlassHero() {
         </h1>
         <TypewriterText
           startDelay={2400}
+          onDone={revealNav}
           className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
           text={
             pt
