@@ -219,9 +219,8 @@ export function GlassTradingCard() {
         x: prev.x - dy * DRAG_DEGREES_PER_PIXEL,
         y: prev.y + dx * DRAG_DEGREES_PER_PIXEL,
       }))
-      return
     }
-    if (e.pointerType === "mouse")
+    if (dragging || e.pointerType === "mouse")
       setPointer({ ...pointerPosition(e), hover: true })
   }
 
