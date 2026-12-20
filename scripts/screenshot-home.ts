@@ -19,10 +19,12 @@ const width = Number(option("width", "1440"))
 const height = Number(option("height", "800"))
 // Breathing room above the nav, so its edge isn't cropped.
 const TOP_MARGIN = 16
+// Space under the card, as a share of the space above it.
+const BOTTOM_GAP_RATIO = 0.75
 const BOTTOM_MARGIN = 130
 // Rests the card turned slightly toward the text instead of mid-sway.
 const CARD_POSE =
-  "perspective(1100px) rotateY(6deg) rotateX(-1deg)"
+  "perspective(1100px) rotateY(-6deg) rotateX(1deg)"
 
 const outputs = [
   "public/metadata/neofanaro.io_sample_dark.png",
@@ -55,23 +57,26 @@ async function main() {
       .glass-card-intro { animation: none !important; transform: ${CARD_POSE} !important }`,
   })
 
-  const clip = await page.evaluate((margin) => {
-    const nav = document
-      .querySelector(".glass-nav")!
-      .getBoundingClientRect()
-    const card = document
-      .querySelector(".glass-card-fan")!
-      .getBoundingClientRect()
-    const top = Math.max(0, nav.top - margin)
-    return {
-      x: 0,
-      y: Math.floor(top + scrollY),
-      width: innerWidth,
-      height: Math.ceil(
-        card.bottom - top + (card.top - top),
-      ),
-    }
-  }, TOP_MARGIN)
+  const clip = await page.evaluate(
+    ([margin, ratio]) => {
+      const nav = document
+        .querySelector(".glass-nav")!
+        .getBoundingClientRect()
+      const card = document
+        .querySelector(".glass-card-fan")!
+        .getBoundingClientRect()
+      const top = Math.max(0, nav.top - margin)
+      return {
+        x: 0,
+        y: Math.floor(top + scrollY),
+        width: innerWidth,
+        height: Math.ceil(
+          card.bottom - top + (card.top - top) * ratio,
+        ),
+      }
+    },
+    [TOP_MARGIN, BOTTOM_GAP_RATIO],
+  )
 
   for (const output of outputs)
     await page.screenshot({
