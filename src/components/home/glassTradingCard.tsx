@@ -78,7 +78,7 @@ export function GlassTradingCard() {
 
   return (
     <div
-      className="glass-motion mx-auto w-full max-w-80 flex-[0_0_auto] max-lg:[zoom:0.815] sm:w-80"
+      className="glass-motion mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80"
       style={{
         animation:
           "glass-float 5s ease-in-out infinite alternate",
