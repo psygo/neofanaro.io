@@ -126,7 +126,7 @@ export function GlassTradingCard() {
                 Fox 7d
               </span>
             </div>
-            <div className="relative mx-3 aspect-[4/5.3] overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20">
+            <div className="relative mx-3 aspect-[4/3.84] overflow-hidden rounded-lg border border-slate-900/15 lg:aspect-[4/5.3] dark:border-white/20">
               <Image
                 src="/pictures/philippe_playing_go.png"
                 alt={
