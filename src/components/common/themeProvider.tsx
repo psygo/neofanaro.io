@@ -9,8 +9,10 @@ import {
 
 import { ThemePreference, WithReactChildren } from "@types"
 
+import { saveThemeCookie, THEME_COOKIE } from "@utils"
+
 type ThemeProviderProps = WithReactChildren & {
-  initialTheme?: ThemePreference
+  initialTheme: ThemePreference
 }
 
 export function ThemeProvider({
@@ -20,7 +22,7 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme={initialTheme}
       enableSystem
     >
       <ThemeSync initialTheme={initialTheme} />
@@ -29,18 +31,20 @@ export function ThemeProvider({
   )
 }
 
-// Applies the signed-in player's stored theme preference on
-// mount, so it follows them across devices/browsers instead of
-// each one keeping its own independent localStorage value.
+// Applies the server-resolved theme mode (the player's setting,
+// else the saved cookie) on mount and whenever it changes — i.e.
+// on signing in or out — so it follows the player across devices
+// instead of each browser keeping its own localStorage value.
 function ThemeSync({
   initialTheme,
 }: {
-  initialTheme?: ThemePreference
+  initialTheme: ThemePreference
 }) {
   const { setTheme } = useTheme()
 
   useEffect(() => {
-    if (initialTheme) setTheme(initialTheme)
+    setTheme(initialTheme)
+    saveThemeCookie(THEME_COOKIE, initialTheme)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTheme])
 

@@ -8,8 +8,6 @@ import { sign_out } from "@actions"
 
 import { useLang } from "@hooks"
 
-import { SITE_THEME_STORAGE_KEY } from "@utils"
-
 export function SignOutButton() {
   const lang = useLang()
   const router = useRouter()
@@ -18,7 +16,6 @@ export function SignOutButton() {
   function handleSignOut() {
     startTransition(async () => {
       await sign_out()
-      window.localStorage.removeItem(SITE_THEME_STORAGE_KEY)
       router.push("/")
       router.refresh()
     })

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { cookies } from "next/headers"
 import Script from "next/script"
 
 import "@utils"
@@ -6,8 +7,11 @@ import "@utils"
 import { ThemePreference, WithReactChildren } from "@types"
 
 import {
+  FALLBACK_SITE_THEME,
+  homeIntroPreloadScript,
+  SITE_THEME_COOKIE,
   siteThemeClass,
-  siteThemePreloadScript,
+  THEME_COOKIE,
   toSiteTheme,
 } from "@utils"
 
@@ -46,7 +50,7 @@ const themePreferences: ThemePreference[] = [
 ]
 
 function toThemePreference(
-  theme: string,
+  theme: string | undefined,
 ): ThemePreference | undefined {
   return themePreferences.find((option) => option === theme)
 }
@@ -55,36 +59,33 @@ export default async function RootLayout({
   children,
 }: WithReactChildren) {
   const player = await getCurrentPlayer()
-  const initialSiteTheme = player
-    ? toSiteTheme(player.siteTheme)
-    : undefined
+  const cookieStore = await cookies()
+  const initialSiteTheme =
+    toSiteTheme(
+      player?.siteTheme ??
+        cookieStore.get(SITE_THEME_COOKIE)?.value,
+    ) ?? FALLBACK_SITE_THEME
+  const initialTheme =
+    toThemePreference(
+      player?.theme ?? cookieStore.get(THEME_COOKIE)?.value,
+    ) ?? "dark"
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${latexFont.variable} ${newComputerModernFont.variable} ${interFont.variable} ${spaceGroteskFont.variable} h-full antialiased ${initialSiteTheme ? siteThemeClass(initialSiteTheme) : ""}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${latexFont.variable} ${newComputerModernFont.variable} ${interFont.variable} ${spaceGroteskFont.variable} h-full antialiased ${siteThemeClass(initialSiteTheme)}`}
     >
       <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
         <GlassBackdrop />
-        {/* Always rendered, with the body emptied for signed-in
-            players (whose theme is server-rendered): React warns
-            when a <script> first appears on a later client render,
-            e.g. the router.refresh() after signing out. */}
         <Script
-          id="site-theme-preload"
+          id="home-intro-preload"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: player ? "" : siteThemePreloadScript,
+            __html: homeIntroPreloadScript,
           }}
         />
-        <ThemeProvider
-          initialTheme={
-            player
-              ? toThemePreference(player.theme)
-              : undefined
-          }
-        >
+        <ThemeProvider initialTheme={initialTheme}>
           <SiteThemeProvider
             initialSiteTheme={initialSiteTheme}
           >

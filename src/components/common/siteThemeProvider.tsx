@@ -11,9 +11,9 @@ import { SiteTheme, WithReactChildren } from "@types"
 
 import {
   FALLBACK_SITE_THEME,
-  SITE_THEME_STORAGE_KEY,
+  SITE_THEME_COOKIE,
+  saveThemeCookie,
   siteThemes,
-  toSiteTheme,
 } from "@utils"
 
 type SiteThemeContextValue = {
@@ -28,37 +28,30 @@ const SiteThemeContext =
   })
 
 type SiteThemeProviderProps = WithReactChildren & {
-  initialSiteTheme?: SiteTheme
+  initialSiteTheme: SiteTheme
 }
 
 // Mirrors <ThemeProvider>, but for the site's visual theme
 // (colors/shapes) instead of light/dark mode — toggles a
 // `theme-<name>` class on <html> that the `neo:` (etc.) Tailwind
-// variants in globals.css key off of. Signed-in players get their
-// choice server-rendered via `initialSiteTheme` (see the blocking
-// script in layout.tsx for the no-flash version); signed-out
-// visitors fall back to localStorage.
+// variants in globals.css key off of. The layout resolves
+// `initialSiteTheme` on the server (the player's setting, else the
+// cookie saved by the last choice, else Glassy) and server-renders
+// it, so there's no flash.
 export function SiteThemeProvider({
   initialSiteTheme,
   children,
 }: SiteThemeProviderProps) {
   const [siteTheme, setSiteThemeState] =
-    useState<SiteTheme>(
-      initialSiteTheme ?? FALLBACK_SITE_THEME,
-    )
+    useState<SiteTheme>(initialSiteTheme)
 
   // Re-runs when signing in or out: the server re-renders <html>'s
   // className, which wipes the theme class set from here, so the
   // state is resynced and the class below is reapplied.
   useEffect(() => {
-    const next =
-      initialSiteTheme ??
-      toSiteTheme(
-        window.localStorage.getItem(SITE_THEME_STORAGE_KEY),
-      ) ??
-      FALLBACK_SITE_THEME
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external system (localStorage) when the signed-in player changes, the sanctioned use case for this pattern
-    setSiteThemeState(next)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from the server-resolved theme when the signed-in player changes, the sanctioned use case for this pattern
+    setSiteThemeState(initialSiteTheme)
+    saveThemeCookie(SITE_THEME_COOKIE, initialSiteTheme)
   }, [initialSiteTheme])
 
   useEffect(() => {
@@ -73,10 +66,7 @@ export function SiteThemeProvider({
 
   function setSiteTheme(theme: SiteTheme) {
     setSiteThemeState(theme)
-    window.localStorage.setItem(
-      SITE_THEME_STORAGE_KEY,
-      theme,
-    )
+    saveThemeCookie(SITE_THEME_COOKIE, theme)
   }
 
   return (

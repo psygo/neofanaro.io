@@ -8,6 +8,8 @@ import { update_theme } from "@actions"
 
 import { ThemePreference } from "@types"
 
+import { saveThemeCookie, THEME_COOKIE } from "@utils"
+
 import { useIsClient, useLang } from "@hooks"
 
 import { Select } from "@components/common/select"
@@ -21,6 +23,7 @@ export function ThemeForm() {
   function handleChange(newValue: string) {
     const newTheme = newValue as ThemePreference
     setTheme(newTheme)
+    saveThemeCookie(THEME_COOKIE, newTheme)
     startTransition(() => {
       update_theme(newTheme)
     })
