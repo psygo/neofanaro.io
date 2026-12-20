@@ -19,6 +19,10 @@ const width = Number(option("width", "1440"))
 const height = Number(option("height", "800"))
 // Breathing room above the nav, so its edge isn't cropped.
 const TOP_MARGIN = 16
+const BOTTOM_MARGIN = 72
+// Rests the card turned slightly toward the text instead of mid-sway.
+const CARD_POSE =
+  "perspective(1100px) rotateY(-6deg) rotateX(1deg)"
 
 const outputs = [
   "public/metadata/neofanaro.io_sample_dark.png",
@@ -32,7 +36,7 @@ const INTRO_MS = 8000
 async function main() {
   const browser = await chromium.launch()
   const context = await browser.newContext({
-    viewport: { width, height },
+    viewport: { width, height: height + BOTTOM_MARGIN },
     deviceScaleFactor: 2,
   })
   await context.addCookies([
@@ -45,22 +49,29 @@ async function main() {
     content: "nextjs-portal { display: none !important }",
   })
   await page.waitForTimeout(INTRO_MS)
+  await page.addStyleTag({
+    content: `section[class*="glass:flex"] { min-height: calc(${height}px - 7rem) !important }
+      .glass-card-intro { animation: none !important; transform: ${CARD_POSE} !important }`,
+  })
 
-  const clip = await page.evaluate((margin) => {
-    const nav = document
-      .querySelector(".glass-nav")!
-      .getBoundingClientRect()
-    const hero = document
-      .querySelector("section[class*='glass:flex']")!
-      .getBoundingClientRect()
-    const top = Math.max(0, nav.top - margin)
-    return {
-      x: 0,
-      y: Math.floor(top + scrollY),
-      width: innerWidth,
-      height: Math.ceil(hero.bottom - top),
-    }
-  }, TOP_MARGIN)
+  const clip = await page.evaluate(
+    ([margin, bottom]) => {
+      const nav = document
+        .querySelector(".glass-nav")!
+        .getBoundingClientRect()
+      const hero = document
+        .querySelector("section[class*='glass:flex']")!
+        .getBoundingClientRect()
+      const top = Math.max(0, nav.top - margin)
+      return {
+        x: 0,
+        y: Math.floor(top + scrollY),
+        width: innerWidth,
+        height: Math.ceil(hero.bottom - top + bottom),
+      }
+    },
+    [TOP_MARGIN, BOTTOM_MARGIN],
+  )
 
   for (const output of outputs)
     await page.screenshot({
