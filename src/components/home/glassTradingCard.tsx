@@ -65,7 +65,6 @@ export function GlassTradingCard() {
   const { x, y, hover } = pointer
   const rotateX = (0.5 - y) * 30
   const rotateY = (x - 0.5) * 36
-  const lift = hover ? "translateZ(40px) scale(1.05)" : ""
 
   const pt = lang === "pt"
 
@@ -87,7 +86,7 @@ export function GlassTradingCard() {
           className="relative rounded-2xl p-1.75"
           style={{
             background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
-            transform: `${lift} rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+            transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             transformStyle: "preserve-3d",
             transition: `transform ${hover ? ".12s ease-out" : ".7s cubic-bezier(.2,.8,.2,1)"}, box-shadow .3s`,
             boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
