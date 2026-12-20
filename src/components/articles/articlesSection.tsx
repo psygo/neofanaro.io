@@ -11,6 +11,8 @@ import { get_articles } from "@actions"
 
 import { OrderBy, SortDirection } from "@types"
 
+import { articleMatchesSearch } from "@utils"
+
 import { useLang } from "@hooks/useLang"
 
 import { useArticles } from "@providers/articlesProvider"
@@ -21,6 +23,7 @@ import { Pagination } from "@components/common/pagination"
 import { Select } from "@components/common/select"
 
 import { ArticleCard } from "./articleCard"
+import { ArticleSearch } from "./articleSearch"
 
 const ARTICLES_PER_PAGE = 10
 
@@ -57,6 +60,9 @@ export function ArticlesSection() {
   )
   const [direction, setDirection] = useState<SortDirection>(
     () => directionFromUrl(searchParams),
+  )
+  const [query, setQuery] = useState(
+    () => searchParams.get("q") ?? "",
   )
   const [filtersOpen, setFiltersOpen] = useState(false)
   const pageFromUrl = Number(searchParams.get("page"))
@@ -126,6 +132,14 @@ export function ArticlesSection() {
     })
   }
 
+  function handleQueryChange(value: string) {
+    setQuery(value)
+    updateParams({
+      q: value.trim() ? value : null,
+      page: null,
+    })
+  }
+
   function handleOrderByChange(value: string) {
     const newOrderBy =
       value === "views" ? OrderBy.views : OrderBy.date
@@ -148,11 +162,16 @@ export function ArticlesSection() {
     })
   }
 
+  const matchingArticles = query.trim()
+    ? articles.filter((post) =>
+        articleMatchesSearch(post, query),
+      )
+    : articles
   const pageCount = Math.max(
-    Math.ceil(articles.length / ARTICLES_PER_PAGE),
+    Math.ceil(matchingArticles.length / ARTICLES_PER_PAGE),
     1,
   )
-  const visibleArticles = articles.slice(
+  const visibleArticles = matchingArticles.slice(
     (page - 1) * ARTICLES_PER_PAGE,
     page * ARTICLES_PER_PAGE,
   )
@@ -163,24 +182,30 @@ export function ArticlesSection() {
         <h2 className="text-2xl font-black">
           {lang === "pt" ? "Artigos" : "Articles"}
         </h2>
-        <button
-          type="button"
-          onClick={() => setFiltersOpen(true)}
-          title={lang === "pt" ? "Filtros" : "Filters"}
-          className="flex cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-gray-50 p-2 text-gray-600 hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-        >
-          <svg
-            className="size-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="flex items-center gap-2">
+          <ArticleSearch
+            value={query}
+            onChange={handleQueryChange}
+          />
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(true)}
+            title={lang === "pt" ? "Filtros" : "Filters"}
+            className="flex cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-gray-50 p-2 text-gray-600 hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
           >
-            <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
-          </svg>
-        </button>
+            <svg
+              className="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
+            </svg>
+          </button>
+        </div>
       </div>
       <Modal
         open={filtersOpen}
@@ -234,6 +259,13 @@ export function ArticlesSection() {
         />
       </Modal>
       <div className="flex w-full flex-col gap-3">
+        {visibleArticles.length === 0 && (
+          <p className="py-8 text-center text-slate-500 dark:text-slate-400">
+            {lang === "pt"
+              ? "Nenhum artigo encontrado"
+              : "No articles found"}
+          </p>
+        )}
         {visibleArticles.map((post) => (
           <ArticleCard key={post.id} post={post} />
         ))}

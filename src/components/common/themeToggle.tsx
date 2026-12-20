@@ -1,25 +1,10 @@
 "use client"
 
-import { useTransition } from "react"
-
-import { useTheme } from "next-themes"
-
-import { update_theme } from "@actions"
-
-import { useIsClient } from "@hooks"
+import { useIsClient, useThemeToggle } from "@hooks"
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme, toggle } = useThemeToggle()
   const mounted = useIsClient()
-  const [, startTransition] = useTransition()
-
-  function toggle() {
-    const next = resolvedTheme === "dark" ? "light" : "dark"
-    setTheme(next)
-    startTransition(() => {
-      update_theme(next)
-    })
-  }
 
   return (
     <li>

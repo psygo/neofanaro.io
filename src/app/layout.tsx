@@ -26,6 +26,7 @@ import { getCurrentPlayer, topLevelMetadata } from "@server"
 import { Nav } from "@components/common/nav"
 import { Footer } from "@components/common/footer"
 import { GlassBackdrop } from "@components/glass/glassBackdrop"
+import { CommandPalette } from "@components/common/commandPalette"
 import { CpiSuspense } from "@components/common/cpiSuspense"
 import { HtmlLangSync } from "@components/common/htmlLangSync"
 import { PageViewTracker } from "@components/common/pageViewTracker"
@@ -96,6 +97,7 @@ export default async function RootLayout({
           >
             <CpiSuspense>
               <HtmlLangSync />
+              <CommandPalette />
             </CpiSuspense>
             <PageViewTracker />
             <GoViewerPreferencesProvider

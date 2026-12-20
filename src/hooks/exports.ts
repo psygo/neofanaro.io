@@ -1,4 +1,5 @@
 export * from "./useArticleView"
 export * from "./useIsClient"
 export * from "./useLang"
+export * from "./useThemeToggle"
 export * from "./usePageView"
