@@ -22,17 +22,17 @@ export function GlassHero() {
           Philippe Fanaro
         </h1>
         <TypewriterText
-          startDelay={1800}
+          startDelay={2400}
           className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
           text={
             pt
               ? "Desenvolvo produtos full-stack e ensino o jogo de Go. Aqui compartilho meu trabalho e conteúdo útil nesses dois ramos um tanto distintos."
-              : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on two quite distinct fields."
+              : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on those two quite distinct fields."
           }
         />
         <div
           className="glass-drop-in flex flex-wrap gap-3"
-          style={{ "--delay": "1s" } as CSSProperties}
+          style={{ "--delay": "1.4s" } as CSSProperties}
         >
           <LangLink
             href="/software"

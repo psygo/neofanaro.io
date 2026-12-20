@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const CHARACTER_INTERVAL_MS = 50
+const CHARACTER_INTERVAL_MS = 70
 
 // The full text is laid out invisibly underneath so the block
 // never changes height while it types.

@@ -1,3 +1,5 @@
+import { Suspense } from "react"
+
 import {
   get_popular_articles_by_category,
   get_software_work_github_stars,
@@ -8,33 +10,40 @@ import { ArticlesStatsHeader } from "@components/articles/articlesStatsHeader"
 import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
 import { GlassHero } from "@components/home/glassHero"
-import { CpiSuspense } from "@components/common/cpiSuspense"
 
 import { GoProfPresentationSection } from "./teacher/presentation/presentation"
 import { SoftwareWorkSection } from "./software/software"
 
-export default async function Home() {
+async function HomeSections() {
   const popularArticles =
     await get_popular_articles_by_category()
   const softwareWorkStars =
     await get_software_work_github_stars()
 
   return (
+    <>
+      <SoftwareWorkSection
+        stars={softwareWorkStars}
+        index="01"
+      />
+      <GoProfPresentationSection index="02" />
+      {/* <ArticlesStatsHeader /> */}
+      <PopularArticlesSection
+        articles={popularArticles}
+        index="03"
+      />
+    </>
+  )
+}
+
+export default function Home() {
+  return (
     <Main wide>
-      <CpiSuspense>
+      <Suspense fallback={null}>
         <PresentationSection />
         <GlassHero />
-        <SoftwareWorkSection
-          stars={softwareWorkStars}
-          index="01"
-        />
-        <GoProfPresentationSection index="02" />
-        {/* <ArticlesStatsHeader /> */}
-        <PopularArticlesSection
-          articles={popularArticles}
-          index="03"
-        />
-      </CpiSuspense>
+        <HomeSections />
+      </Suspense>
     </Main>
   )
 }
