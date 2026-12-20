@@ -5,7 +5,6 @@ import { useEffect, type CSSProperties } from "react"
 import { useLang } from "@hooks/useLang"
 
 import { LangLink } from "@components/common/langLink"
-import { TypewriterText } from "@components/common/typewriterText"
 
 import { GlassTradingCard } from "./glassTradingCard"
 
@@ -36,15 +35,14 @@ export function GlassHero() {
         <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] text-(--glass-head) sm:text-7xl">
           Philippe Fanaro
         </h1>
-        <TypewriterText
-          startDelay={2400}
-          className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
-          text={
-            pt
-              ? "Desenvolvo produtos full-stack e ensino o jogo de Go. Aqui compartilho meu trabalho e conteúdo útil nesses dois ramos um tanto distintos."
-              : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on those two quite distinct fields."
-          }
-        />
+        <p
+          className="glass-drop-in max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
+          style={{ "--delay": "2.4s" } as CSSProperties}
+        >
+          {pt
+            ? "Desenvolvo produtos full-stack e ensino o jogo de Go. Aqui compartilho meu trabalho e conteúdo útil nesses dois ramos um tanto distintos."
+            : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on those two quite distinct fields."}
+        </p>
         <div
           className="glass-drop-in flex flex-wrap gap-3"
           style={{ "--delay": "1.4s" } as CSSProperties}
