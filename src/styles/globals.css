@@ -346,8 +346,7 @@ html.theme-glass {
 @keyframes glass-card-fan {
   from {
     opacity: 0;
-    transform: perspective(1400px) translateY(-48px)
-      rotateX(-80deg);
+    transform: translate(10vw, -70vh) rotate(18deg);
   }
 }
 
@@ -357,7 +356,6 @@ html.theme-glass {
 }
 
 .glass-card-fan {
-  transform-origin: top center;
   animation: glass-card-fan 4.6s
     cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
 }
