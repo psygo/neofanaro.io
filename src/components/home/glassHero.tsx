@@ -9,9 +9,7 @@ import { TypewriterText } from "@components/common/typewriterText"
 
 import { GlassTradingCard } from "./glassTradingCard"
 
-function revealNav() {
-  document.documentElement.classList.remove("hero-intro")
-}
+const NAV_REVEAL_DELAY_MS = 3000
 
 // The glass theme's home page hero. The default theme keeps
 // <PresentationSection>; each hides under the other's theme.
@@ -22,7 +20,14 @@ export function GlassHero() {
   useEffect(() => {
     const root = document.documentElement
     root.classList.add("hero-intro")
-    return () => root.classList.remove("hero-intro")
+    const reveal = setTimeout(
+      () => root.classList.remove("hero-intro"),
+      NAV_REVEAL_DELAY_MS,
+    )
+    return () => {
+      clearTimeout(reveal)
+      root.classList.remove("hero-intro")
+    }
   }, [])
 
   return (
@@ -92,7 +97,7 @@ export function GlassHero() {
           </LangLink>
         </div>
       </div>
-      <GlassTradingCard onLanded={revealNav} />
+      <GlassTradingCard />
     </section>
   )
 }
