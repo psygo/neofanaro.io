@@ -285,6 +285,8 @@ export function GlassTradingCard() {
 
                 transform: `rotateX(${spin.x}deg) rotateY(${spin.y}deg)`,
                 transformStyle: "preserve-3d",
+                willChange: "transform",
+                outline: "1px solid transparent",
                 transition: dragging
                   ? "box-shadow .3s"
                   : "transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .3s",
@@ -424,6 +426,7 @@ function CardFace({
       className="relative col-start-1 row-start-1 flex rounded-2xl p-[5.5px] [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
       style={{
         transform: back ? "rotateY(180deg)" : undefined,
+        outline: "1px solid transparent",
       }}
     >
       <div
