@@ -239,6 +239,13 @@
       "when": 1797623814281,
       "tag": "0033_date_defaults_current_date",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797778245163,
+      "tag": "0034_public_shooting_star",
+      "breakpoints": true
     }
   ]
 }

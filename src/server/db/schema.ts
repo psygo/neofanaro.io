@@ -122,10 +122,8 @@ export const players = pgTable("players", {
   articleFontSize: text("article_font_size")
     .default("medium")
     .notNull(),
-  theme: text("theme").default("system").notNull(),
-  siteTheme: text("site_theme")
-    .default("default")
-    .notNull(),
+  theme: text("theme").default("dark").notNull(),
+  siteTheme: text("site_theme").default("glass").notNull(),
   goViewerBackground: text("go_viewer_background")
     .default("auto")
     .notNull(),

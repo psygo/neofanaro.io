@@ -10,6 +10,7 @@ import {
 import { SiteTheme, WithReactChildren } from "@types"
 
 import {
+  FALLBACK_SITE_THEME,
   SITE_THEME_STORAGE_KEY,
   siteThemes,
   toSiteTheme,
@@ -22,7 +23,7 @@ type SiteThemeContextValue = {
 
 const SiteThemeContext =
   createContext<SiteThemeContextValue>({
-    siteTheme: "default",
+    siteTheme: FALLBACK_SITE_THEME,
     setSiteTheme: () => {},
   })
 
@@ -42,7 +43,9 @@ export function SiteThemeProvider({
   children,
 }: SiteThemeProviderProps) {
   const [siteTheme, setSiteThemeState] =
-    useState<SiteTheme>(initialSiteTheme ?? "default")
+    useState<SiteTheme>(
+      initialSiteTheme ?? FALLBACK_SITE_THEME,
+    )
 
   useEffect(() => {
     if (initialSiteTheme) return

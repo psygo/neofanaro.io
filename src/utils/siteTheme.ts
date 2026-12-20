@@ -11,6 +11,8 @@ export const siteThemes: SiteTheme[] = [
 
 export const SITE_THEME_STORAGE_KEY = "site-theme"
 
+export const FALLBACK_SITE_THEME: SiteTheme = "glass"
+
 export function toSiteTheme(
   value: string | null | undefined,
 ): SiteTheme | undefined {
@@ -27,9 +29,10 @@ export function siteThemeClass(
 
 // Inline script for signed-out visitors, whose choice only lives in
 // localStorage — it has to land before first paint, otherwise the
-// page flashes back to the default theme.
+// page flashes back to the fallback theme. Visitors who never
+// picked one get FALLBACK_SITE_THEME.
 export const siteThemePreloadScript = `try{var t=localStorage.getItem(${JSON.stringify(
   SITE_THEME_STORAGE_KEY,
-)});if(${JSON.stringify(
-  siteThemes.filter((theme) => theme !== "default"),
-)}.indexOf(t)>-1)document.documentElement.classList.add("theme-"+t)}catch(e){}`
+)});if(${JSON.stringify(siteThemes)}.indexOf(t)<0)t=${JSON.stringify(
+  FALLBACK_SITE_THEME,
+)};if(t!=="default")document.documentElement.classList.add("theme-"+t)}catch(e){}`
