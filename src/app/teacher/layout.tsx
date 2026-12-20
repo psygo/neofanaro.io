@@ -9,7 +9,7 @@ export default function TeacherLayout({
   children,
 }: WithReactChildren) {
   return (
-    <Main>
+    <Main wide>
       <CpiSuspense>
         <TeacherTabs />
         {children}

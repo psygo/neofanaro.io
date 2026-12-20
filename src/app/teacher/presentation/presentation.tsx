@@ -255,7 +255,7 @@ function GlassGoProfPresentation({
 
   return (
     <div className="glass:flex hidden flex-col gap-6">
-      <section className="glass-surface flex flex-wrap gap-12 rounded-[32px] p-7 sm:p-12">
+      <section className="glass-surface @container flex flex-wrap gap-12 rounded-[32px] p-7 sm:p-12">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4.5">
           <GlassSectionHeader
             index={index}
@@ -267,8 +267,8 @@ function GlassGoProfPresentation({
             }
             title={
               lang === "pt"
-                ? "Aulas com um 6–7 dan do Fox"
-                : "Lessons with a Fox 6–7 dan"
+                ? "Aulas com um 7 dan do Fox"
+                : "Lessons with a Fox 7 dan"
             }
           />
           <p className="text-[17px] leading-relaxed text-(--glass-body)">
@@ -296,7 +296,7 @@ function GlassGoProfPresentation({
           </ul>
           <GoTeacherLinks className="mt-1" />
         </div>
-        <div className="grid flex-[1_1_320px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] content-center gap-3.5">
+        <div className="grid flex-[1_1_320px] grid-cols-[repeat(auto-fit,minmax(150px,1fr))] content-center gap-3.5 @min-[836px]:grid-cols-1">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
           <CourseVideo

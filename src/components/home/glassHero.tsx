@@ -35,7 +35,7 @@ export function GlassHero() {
         <div className="flex flex-wrap gap-3">
           <LangLink
             href="/software"
-            className="glass-tint flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+            className="glass-surface flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
             {pt ? "Ver Projetos" : "See Projects"}
             <svg
