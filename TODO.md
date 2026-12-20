@@ -2,6 +2,8 @@
 
 ## Priorities
 
+- Change the main website's OG preview image. And the one on the Github page.
+
 - Add a mention to Tianyuan with the info from Travis (All Things Go)
 - Ethical Dan Series
 - Edits for the Eye Surgery article:

@@ -9,18 +9,14 @@ import {
 } from "react"
 
 import Image from "next/image"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
-
-import "flag-icons/css/flag-icons.min.css"
 
 import type { Player } from "@server"
 
 import { useLang } from "@hooks/useLang"
 
 import { LangLink } from "./langLink"
-import { CpiSuspense } from "./cpiSuspense"
-import { ThemeToggle } from "./themeToggle"
+import { NavMenu } from "./navMenu"
 
 type NavProps = {
   player: Player | null
@@ -98,7 +94,7 @@ export function Nav({ player }: NavProps) {
       className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:[--nav-slot-size:min(40px,calc((100vw_-_47px_-_(var(--nav-count)_-_1)*3px)/(var(--nav-count)*1.4)))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:[--nav-padding-y:4px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={
         {
-          "--nav-count": player?.moderator ? 9 : 8,
+          "--nav-count": player?.moderator ? 7 : 6,
           paddingTop: "var(--nav-padding-y, 10px)",
           paddingBottom: "var(--nav-padding-y, 10px)",
           paddingLeft: "var(--nav-padding-x)",
@@ -127,11 +123,7 @@ export function Nav({ player }: NavProps) {
         <BlogLogo />
         <StoreLogo />
         {player?.moderator && <AnalyticsLogo />}
-        <CpiSuspense>
-          <LanguageIcon />
-        </CpiSuspense>
-        <ThemeToggle />
-        <UserIcon player={player} />
+        <NavMenu player={player} />
       </ul>
     </nav>
   )
@@ -292,85 +284,3 @@ function NavIcon({
     </LangLink>
   )
 }
-
-// ---------------------------------------------------------
-// Language Logos
-
-function CountryFlagLogo({
-  countryCode,
-  href,
-}: {
-  countryCode: string
-  href: string
-}) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="flex items-center justify-center rounded-full transition duration-300 hover:bg-slate-200 dark:hover:bg-slate-800"
-        style={{
-          width:
-            "var(--nav-item-width, var(--nav-slot-size))",
-          height: "var(--nav-slot-size)",
-        }}
-      >
-        <span
-          className={`fi fi-${countryCode} rounded-xl`}
-          style={{
-            width: "var(--nav-flag-size)",
-            height: "var(--nav-flag-size)",
-          }}
-        ></span>
-      </Link>
-    </li>
-  )
-}
-
-function UsaFlagLogo() {
-  return (
-    <CountryFlagLogo countryCode="us" href="?lang=pt" />
-  )
-}
-
-function BrazilFlagLogo() {
-  return <CountryFlagLogo countryCode="br" href="?" />
-}
-
-function LanguageIcon() {
-  const currentLang = useLang()
-
-  return currentLang === "en" ? (
-    <UsaFlagLogo />
-  ) : (
-    <BrazilFlagLogo />
-  )
-}
-
-// ---------------------------------------------------------
-// User
-
-function UserIcon({ player }: { player: Player | null }) {
-  if (!player) {
-    return (
-      <NavIcon
-        src="/nav/sign_in.svg"
-        alt="Sign in"
-        href="/sign-in"
-        size={23.5}
-        className="opacity-70 dark:opacity-80 dark:invert"
-      />
-    )
-  }
-
-  return (
-    <NavIcon
-      src="/nav/user.svg"
-      alt={player.nick || player.name}
-      href="/profile"
-      size={21}
-      className="opacity-70 dark:opacity-80 dark:invert"
-    />
-  )
-}
-
-// ---------------------------------------------------------
