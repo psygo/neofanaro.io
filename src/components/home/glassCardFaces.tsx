@@ -209,7 +209,7 @@ export function CardFace({
         aria-hidden="true"
         className="absolute inset-0 rounded-2xl p-[5.5px]"
         style={{
-          background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
+          background: `conic-gradient(from ${Math.round(x * 360)}deg,#aab1cc,#bba3c4,#c2b88f,#9bbab5,#98a0c6,#aab1cc)`,
           mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
           maskComposite: "exclude",
           WebkitMask:
