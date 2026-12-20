@@ -67,24 +67,17 @@ export default async function RootLayout({
     >
       <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
         <GlassBackdrop />
-        {!player && (
-          // A signed-in player's site theme is already applied above,
-          // server-rendered — this only covers signed-out visitors,
-          // whose preference only lives in localStorage, and needs to
-          // land before first paint to avoid a flash back to default.
-          // next/script's beforeInteractive strategy (rather than a
-          // plain <script> tag) is what Next.js itself recommends for
-          // this exact case — React otherwise warns that a <script>
-          // rendered by a component never executes when a later
-          // client-side update (e.g. router.refresh()) re-inserts it.
-          <Script
-            id="site-theme-preload"
-            strategy="beforeInteractive"
-            dangerouslySetInnerHTML={{
-              __html: siteThemePreloadScript,
-            }}
-          />
-        )}
+        {/* Always rendered, with the body emptied for signed-in
+            players (whose theme is server-rendered): React warns
+            when a <script> first appears on a later client render,
+            e.g. the router.refresh() after signing out. */}
+        <Script
+          id="site-theme-preload"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: player ? "" : siteThemePreloadScript,
+          }}
+        />
         <ThemeProvider
           initialTheme={
             player
