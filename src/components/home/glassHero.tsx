@@ -1,8 +1,11 @@
 "use client"
 
+import type { CSSProperties } from "react"
+
 import { useLang } from "@hooks/useLang"
 
 import { LangLink } from "@components/common/langLink"
+import { TypewriterText } from "@components/common/typewriterText"
 
 import { GlassTradingCard } from "./glassTradingCard"
 
@@ -13,17 +16,24 @@ export function GlassHero() {
   const pt = lang === "pt"
 
   return (
-    <section className="glass:flex hidden flex-wrap items-center gap-14 pt-4 sm:pt-8">
+    <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-        <h1 className="text-5xl leading-none font-bold tracking-[-.03em] text-(--glass-head) sm:text-7xl">
+        <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] text-(--glass-head) sm:text-7xl">
           Philippe Fanaro
         </h1>
-        <p className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl">
-          {pt
-            ? "Desenvolvo produtos full-stack e ensino o jogo de Go. Aqui compartilho meu trabalho e conteúdo útil nesses dois ramos um tanto distintos."
-            : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on two quite distinct fields."}
-        </p>
-        <div className="flex flex-wrap gap-3">
+        <TypewriterText
+          startDelay={900}
+          className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
+          text={
+            pt
+              ? "Desenvolvo produtos full-stack e ensino o jogo de Go. Aqui compartilho meu trabalho e conteúdo útil nesses dois ramos um tanto distintos."
+              : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on two quite distinct fields."
+          }
+        />
+        <div
+          className="glass-drop-in flex flex-wrap gap-3"
+          style={{ "--delay": ".5s" } as CSSProperties}
+        >
           <LangLink
             href="/software"
             className="glass-surface flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"

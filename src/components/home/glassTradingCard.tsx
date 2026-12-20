@@ -250,150 +250,157 @@ export function GlassTradingCard() {
   const pt = lang === "pt"
 
   return (
-    <div
-      className="glass-motion mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80"
-      style={{
-        animation:
-          "glass-float 5s ease-in-out infinite alternate",
-      }}
-    >
+    <div className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80 xl:w-96 xl:max-w-96">
       <div
-        onPointerDown={handleDown}
-        onPointerMove={handleMove}
-        onPointerUp={handleUp}
-        onPointerCancel={handleUp}
-        onPointerLeave={handleLeave}
-        className={`glass-card-intro select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
-        style={{ perspective: 1100, touchAction: "pan-y" }}
+        className="glass-motion"
+        style={{
+          animation:
+            "glass-float 5s ease-in-out infinite alternate",
+        }}
       >
         <div
-          className="relative rounded-2xl"
+          onPointerDown={handleDown}
+          onPointerMove={handleMove}
+          onPointerUp={handleUp}
+          onPointerCancel={handleUp}
+          onPointerLeave={handleLeave}
+          className={`glass-card-intro select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
           style={{
-            transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-            transformStyle: "preserve-3d",
-            transition: `transform ${hover ? ".12s ease-out" : "1.4s cubic-bezier(.45,.05,.25,1)"}`,
+            perspective: 1100,
+            touchAction: "pan-y",
           }}
         >
           <div
-            className="grid rounded-2xl"
+            className="relative rounded-2xl"
             style={{
-              boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
-
-              transform: `rotateX(${spin.x}deg) rotateY(${spin.y}deg)`,
+              transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
               transformStyle: "preserve-3d",
-              transition: dragging
-                ? "box-shadow .3s"
-                : "transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .3s",
+              transition: `transform ${hover ? ".12s ease-out" : "1.4s cubic-bezier(.45,.05,.25,1)"}`,
             }}
           >
-            <CardFace foil={foil}>
-              <div
-                className="flex items-center justify-between px-4 py-3"
-                style={{
-                  fontFamily: "var(--font-space-grotesk)",
-                }}
-              >
-                <span className="text-base font-bold">
-                  Philippe Fanaro
-                </span>
-                <span className="flex items-center gap-1.5 rounded-full bg-slate-900/8 px-2.5 py-0.5 text-sm font-bold dark:bg-white/10">
-                  <svg
-                    aria-hidden="true"
-                    width="12"
-                    height="12"
-                    viewBox="0 0 12 12"
-                  >
-                    <circle
-                      cx="6"
-                      cy="6"
-                      r="5.5"
-                      fill="currentColor"
-                    />
-                  </svg>
-                  Fox 7d
-                </span>
-              </div>
-              <div className="relative mx-3 aspect-[4/5.3] overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20">
-                <Image
-                  src="/pictures/philippe_playing_go.png"
-                  alt={
-                    pt
-                      ? "Philippe Fanaro diante de um goban"
-                      : "Philippe Fanaro at a goban"
-                  }
-                  fill
-                  priority
-                  draggable={false}
-                  sizes="340px"
-                  className="object-cover object-[50%_18%]"
-                />
-              </div>
-              <div className="flex flex-col gap-2.5 px-4 pt-3.5 pb-4">
-                <div className="text-[11px] tracking-[.14em] text-indigo-600 uppercase dark:text-[#a5b4fc]">
-                  {pt
-                    ? "Programador · Professor de Go"
-                    : "Developer · Go teacher"}
-                </div>
-                <CardRow
-                  label="Full Stack"
-                  value="React · TS · Next.js · AI"
-                  divided
-                />
-                <CardRow
-                  label="Go"
-                  value={
-                    pt
-                      ? "Fox 7 dan · Autor"
-                      : "Fox 7 dan · Author"
-                  }
-                />
-              </div>
-            </CardFace>
-            <CardFace foil={foil} back>
-              <div
-                className="flex items-center justify-between px-4 py-3"
-                style={{
-                  fontFamily: "var(--font-space-grotesk)",
-                }}
-              >
-                <span className="text-base font-bold">
-                  {pt ? "Pedras & Stack" : "Stones & Stack"}
-                </span>
-                <Image
-                  src="/logos/fanaro.io.svg"
-                  alt="neofanaro.io"
-                  width={24}
-                  height={24}
-                  draggable={false}
-                />
-              </div>
-              <div
-                className="relative mx-3 flex-1 overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20"
-                style={{
-                  backgroundImage: `url(${goViewerKayaTheme.backgroundImage})`,
-                  backgroundSize: "cover",
-                }}
-              >
-                <GoBoardArt />
-              </div>
-              <div className="grid grid-cols-3 gap-2 px-3 pt-3 pb-3.5">
-                {stackTiles.map((tile) => (
-                  <div
-                    key={tile.label}
-                    className="flex flex-col items-center gap-1 rounded-lg bg-slate-900/6 py-2 text-[10px] font-semibold dark:bg-white/8"
-                  >
+            <div
+              className="grid rounded-2xl"
+              style={{
+                boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
+
+                transform: `rotateX(${spin.x}deg) rotateY(${spin.y}deg)`,
+                transformStyle: "preserve-3d",
+                transition: dragging
+                  ? "box-shadow .3s"
+                  : "transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .3s",
+              }}
+            >
+              <CardFace foil={foil}>
+                <div
+                  className="flex items-center justify-between px-4 py-3"
+                  style={{
+                    fontFamily: "var(--font-space-grotesk)",
+                  }}
+                >
+                  <span className="text-base font-bold">
+                    Philippe Fanaro
+                  </span>
+                  <span className="flex items-center gap-1.5 rounded-full bg-slate-900/8 px-2.5 py-0.5 text-sm font-bold dark:bg-white/10">
                     <svg
                       aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="size-6"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
                     >
-                      {tile.icon}
+                      <circle
+                        cx="6"
+                        cy="6"
+                        r="5.5"
+                        fill="currentColor"
+                      />
                     </svg>
-                    {tile.label}
+                    Fox 7d
+                  </span>
+                </div>
+                <div className="relative mx-3 aspect-[4/5.3] overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20">
+                  <Image
+                    src="/pictures/philippe_playing_go.png"
+                    alt={
+                      pt
+                        ? "Philippe Fanaro diante de um goban"
+                        : "Philippe Fanaro at a goban"
+                    }
+                    fill
+                    priority
+                    draggable={false}
+                    sizes="340px"
+                    className="object-cover object-[50%_18%]"
+                  />
+                </div>
+                <div className="flex flex-col gap-2.5 px-4 pt-3.5 pb-4">
+                  <div className="text-[11px] tracking-[.14em] text-indigo-600 uppercase dark:text-[#a5b4fc]">
+                    {pt
+                      ? "Programador · Professor de Go"
+                      : "Developer · Go teacher"}
                   </div>
-                ))}
-              </div>
-            </CardFace>
+                  <CardRow
+                    label="Full Stack"
+                    value="React · TS · Next.js · AI"
+                    divided
+                  />
+                  <CardRow
+                    label="Go"
+                    value={
+                      pt
+                        ? "Fox 7 dan · Autor"
+                        : "Fox 7 dan · Author"
+                    }
+                  />
+                </div>
+              </CardFace>
+              <CardFace foil={foil} back>
+                <div
+                  className="flex items-center justify-between px-4 py-3"
+                  style={{
+                    fontFamily: "var(--font-space-grotesk)",
+                  }}
+                >
+                  <span className="text-base font-bold">
+                    {pt
+                      ? "Pedras & Stack"
+                      : "Stones & Stack"}
+                  </span>
+                  <Image
+                    src="/logos/fanaro.io.svg"
+                    alt="neofanaro.io"
+                    width={24}
+                    height={24}
+                    draggable={false}
+                  />
+                </div>
+                <div
+                  className="relative mx-3 flex-1 overflow-hidden rounded-lg border border-slate-900/15 dark:border-white/20"
+                  style={{
+                    backgroundImage: `url(${goViewerKayaTheme.backgroundImage})`,
+                    backgroundSize: "cover",
+                  }}
+                >
+                  <GoBoardArt />
+                </div>
+                <div className="grid grid-cols-3 gap-2 px-3 pt-3 pb-3.5">
+                  {stackTiles.map((tile) => (
+                    <div
+                      key={tile.label}
+                      className="flex flex-col items-center gap-1 rounded-lg bg-slate-900/6 py-2 text-[10px] font-semibold dark:bg-white/8"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="size-6"
+                      >
+                        {tile.icon}
+                      </svg>
+                      {tile.label}
+                    </div>
+                  ))}
+                </div>
+              </CardFace>
+            </div>
           </div>
         </div>
       </div>
