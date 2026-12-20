@@ -15,15 +15,6 @@ export function GlassHero() {
   return (
     <section className="glass:flex hidden flex-wrap items-center gap-14 pt-4 sm:pt-8">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-        <span className="glass-chip inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-xs text-(--glass-label)">
-          <span
-            aria-hidden="true"
-            className="size-2 rounded-full bg-[#22c55e] shadow-[0_0_0_3px_rgba(34,197,94,.2)]"
-          />
-          {pt
-            ? "Aberto a alunos e projetos · Brasil"
-            : "Open to students and projects · Brazil"}
-        </span>
         <h1 className="text-5xl leading-none font-bold tracking-[-.03em] text-(--glass-head) sm:text-7xl">
           Philippe Fanaro
         </h1>

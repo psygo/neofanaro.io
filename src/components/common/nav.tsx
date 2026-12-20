@@ -71,8 +71,10 @@ export function Nav({ player }: NavProps) {
 
   return (
     <nav
-      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:[--nav-slot-size:min(40px,calc((100vw-60px)/12.6))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:ring-0 glass:lg:pt-1.5 glass:lg:pb-1.5 mx-auto rounded-full bg-slate-100 pt-2.5 pb-2.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:[--nav-slot-size:min(40px,calc((100vw-60px)/12.6))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:[--nav-padding-y:6px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={{
+        paddingTop: "var(--nav-padding-y, 10px)",
+        paddingBottom: "var(--nav-padding-y, 10px)",
         paddingLeft: "var(--nav-padding-x)",
         paddingRight: "var(--nav-padding-x)",
       }}

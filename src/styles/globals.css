@@ -153,6 +153,7 @@
   --glass-chip: rgba(15, 23, 42, 0.05);
   --glass-chip-border: rgba(15, 23, 42, 0.09);
   --glass-hi: rgba(99, 102, 241, 0.12);
+  --glass-hi-hover: rgba(99, 102, 241, 0.22);
   --glass-hi-border: rgba(99, 102, 241, 0.35);
   --glass-grid: rgba(15, 23, 42, 0.06);
   --glass-accent: #6366f1;
@@ -192,6 +193,7 @@
   --glass-chip: rgba(255, 255, 255, 0.07);
   --glass-chip-border: rgba(255, 255, 255, 0.1);
   --glass-hi: rgba(165, 180, 252, 0.16);
+  --glass-hi-hover: rgba(165, 180, 252, 0.26);
   --glass-hi-border: rgba(165, 180, 252, 0.4);
   --glass-grid: rgba(255, 255, 255, 0.04);
   --glass-orb-1: 0.32;
@@ -380,6 +382,10 @@ html.theme-glass {
   );
 }
 
+.theme-glass .glass-tint-hover:hover {
+  background-color: var(--glass-hi-hover);
+}
+
 .theme-glass .glass-tint-border {
   border-color: var(--glass-hi-border);
 }
@@ -408,8 +414,4 @@ html.theme-glass {
     margin-inline: -0.25rem;
     align-self: center;
   }
-}
-
-.theme-glass .glass-nav {
-  padding-block: 0.375rem;
 }
