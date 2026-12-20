@@ -415,14 +415,14 @@ function CardFace({
 
   return (
     <div
-      className="relative col-start-1 row-start-1 flex rounded-2xl p-1.75 [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
+      className="relative col-start-1 row-start-1 flex rounded-2xl p-1 [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
       style={{
         transform: back ? "rotateY(180deg)" : undefined,
       }}
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 rounded-2xl p-1.75"
+        className="absolute inset-0 rounded-2xl p-1"
         style={{
           background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
           mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
@@ -432,7 +432,7 @@ function CardFace({
           WebkitMaskComposite: "xor",
         }}
       />
-      <div className="relative flex flex-1 flex-col overflow-hidden rounded-[11px] bg-[#e8efff]/80 text-slate-900 dark:bg-[#111a3c]/80 dark:text-[#f8fafc]">
+      <div className="relative flex flex-1 flex-col overflow-hidden rounded-xl bg-[#e8efff]/80 text-slate-900 dark:bg-[#111a3c]/80 dark:text-[#f8fafc]">
         {children}
         <div
           aria-hidden="true"
