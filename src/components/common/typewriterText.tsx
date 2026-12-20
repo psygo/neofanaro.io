@@ -10,12 +10,10 @@ export function TypewriterText({
   text,
   startDelay = 0,
   className,
-  onDone,
 }: {
   text: string
   startDelay?: number
   className?: string
-  onDone?: () => void
 }) {
   const [progress, setProgress] = useState({
     text,
@@ -42,10 +40,6 @@ export function TypewriterText({
   }, [text, startDelay])
 
   const typing = count < text.length
-
-  useEffect(() => {
-    if (!typing) onDone?.()
-  }, [typing, onDone])
 
   return (
     <p

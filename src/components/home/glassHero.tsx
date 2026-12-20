@@ -33,7 +33,6 @@ export function GlassHero() {
         </h1>
         <TypewriterText
           startDelay={2400}
-          onDone={revealNav}
           className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
           text={
             pt
@@ -93,7 +92,7 @@ export function GlassHero() {
           </LangLink>
         </div>
       </div>
-      <GlassTradingCard />
+      <GlassTradingCard onLanded={revealNav} />
     </section>
   )
 }

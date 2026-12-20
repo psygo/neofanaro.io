@@ -170,7 +170,11 @@ const starPoints: [number, number][] = [[4, 5]]
 // tilts toward the pointer, with a holographic sheen and glare
 // that follow it. Grabbing it spins it freely and it settles on
 // whichever face is nearest.
-export function GlassTradingCard() {
+export function GlassTradingCard({
+  onLanded,
+}: {
+  onLanded?: () => void
+}) {
   const lang = useLang()
   const [pointer, setPointer] = useState<Pointer>(resting)
   const [spin, setSpin] = useState<Spin>(restSpin)
@@ -250,7 +254,12 @@ export function GlassTradingCard() {
   const pt = lang === "pt"
 
   return (
-    <div className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80 xl:w-96 xl:max-w-96">
+    <div
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) onLanded?.()
+      }}
+      className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80 xl:w-96 xl:max-w-96"
+    >
       <div
         className="glass-motion"
         style={{
