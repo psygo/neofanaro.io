@@ -362,7 +362,7 @@ export function EyeSurgery({ article }: ArticleProps) {
       </ArticleSection>
       <ArticleSection>
         <ArticleSectionTitle>
-          Appendix: Notes on Feedback
+          Appendix &mdash; Notes on Feedback
         </ArticleSectionTitle>
         <ArticleParagraph>
           Already on the first day after I published this
@@ -474,6 +474,26 @@ export function EyeSurgery({ article }: ArticleProps) {
             blindfolded, but not a single one of them would
             rather play without looking, when it comes to
             performing optimally.
+          </li>
+          <li>
+            Humidifying your eyelids does relieve dryness
+            quite bit, though the effect is much more
+            momentary than eye drops.
+          </li>
+          <li>
+            One friend recommended using eyelid balms to
+            improve dryness during sleep. I&apos;ve tried it
+            a couple times but experienced basically no
+            improvements. Nevertheless, his situation seems
+            much more extreme than mine, and he hasn&apos;t
+            gone through LASIK.
+          </li>
+          <li>
+            Cataract surgery seems to yield not too
+            dissimlar a side-effect, apparently. In that
+            surgery, instead of reshaping the cornea, you
+            replace it entirely, having to find a donor
+            first.
           </li>
         </ArticleUnorderedList>
       </ArticleSection>
