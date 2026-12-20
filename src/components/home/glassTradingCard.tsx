@@ -88,7 +88,7 @@ export function GlassTradingCard() {
             background: `conic-gradient(from ${Math.round(x * 360)}deg,#d7ddf5,#e6c8ee,#eee2b8,#c4ece6,#c3caf0,#d7ddf5)`,
             transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             transformStyle: "preserve-3d",
-            transition: `transform ${hover ? ".12s ease-out" : ".7s cubic-bezier(.2,.8,.2,1)"}, box-shadow .3s`,
+            transition: `transform ${hover ? ".12s ease-out" : "1.4s cubic-bezier(.45,.05,.25,1)"}, box-shadow .3s`,
             boxShadow: `${(0.5 - x) * 50}px ${hover ? 50 : 40}px 80px -20px rgba(15,23,42,.55), 0 0 60px -10px var(--glass-accent)`,
           }}
         >
