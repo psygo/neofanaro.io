@@ -476,7 +476,7 @@ function GlassProjectCard({
       href={project.href}
       target="_blank"
       rel="noreferrer noopener"
-      className="glass-surface flex min-h-49 flex-col gap-3.5 rounded-[22px] p-5.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="glass-surface glass-card flex min-h-49 flex-col gap-3.5 rounded-[22px] p-5.5 text-(--glass-body)"
     >
       <div className="flex items-start justify-between">
         <GlassProjectTile project={project} />

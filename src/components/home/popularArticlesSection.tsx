@@ -206,7 +206,7 @@ function GlassArticleCard({
   return (
     <LangLink
       href={`/articles/${post.path}`}
-      className="glass-surface article-card relative flex h-full flex-col gap-3 overflow-hidden rounded-[22px] p-6.5 text-(--glass-body) transition duration-300 hover:-translate-y-[3px] hover:border-(--glass-label) motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="glass-surface article-card glass-card relative flex h-full flex-col gap-3 overflow-hidden rounded-[22px] p-6.5 text-(--glass-body)"
     >
       {post.thumbnailSrc && (
         <ArticleThumbnailBackdrop src={post.thumbnailSrc} />

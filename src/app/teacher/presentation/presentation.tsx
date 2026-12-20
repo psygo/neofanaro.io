@@ -320,7 +320,7 @@ function GlassPriceCard({
   return (
     <LangLink
       href={price.href}
-      className="glass-tint glass-tint-hover flex flex-col gap-2.5 rounded-xl p-6 transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+      className="glass-surface glass-card flex flex-col gap-2.5 rounded-[22px] p-5.5"
     >
       <span className="text-sm text-(--glass-label)">
         {price.glassLabel[lang]}

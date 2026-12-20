@@ -1,6 +1,11 @@
 "use client"
 
-import { useLayoutEffect, useRef, useState } from "react"
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from "react"
 
 import Image from "next/image"
 import Link from "next/link"
@@ -68,10 +73,28 @@ function useSlidingPill(pathname: string) {
 export function Nav({ player }: NavProps) {
   const pathname = usePathname() || "/"
   const { listRef, box, animate } = useSlidingPill(pathname)
+  const [clickedFrom, setClickedFrom] = useState<
+    string | null
+  >(null)
+  const navigating = clickedFrom === pathname
+
+  function handleClick(e: MouseEvent<HTMLElement>) {
+    const link = (e.target as HTMLElement).closest("a")
+    if (!link) return
+    const target = new URL(link.href, window.location.href)
+    setClickedFrom(
+      target.pathname !== window.location.pathname
+        ? pathname
+        : null,
+    )
+  }
 
   return (
     <nav
-      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:[--nav-slot-size:min(40px,calc((100vw-60px)/12.6))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:[--nav-padding-y:6px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      onClick={handleClick}
+      onMouseLeave={() => setClickedFrom(null)}
+      data-navigating={navigating || undefined}
+      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:[--nav-slot-size:min(40px,calc((100vw-60px)/12.6))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:[--nav-padding-y:4px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={{
         paddingTop: "var(--nav-padding-y, 10px)",
         paddingBottom: "var(--nav-padding-y, 10px)",
@@ -86,7 +109,7 @@ export function Nav({ player }: NavProps) {
       >
         <span
           aria-hidden="true"
-          className={`glass:block pointer-events-none absolute top-0 hidden rounded-full bg-slate-950/6 dark:bg-white/10 ${animate ? "transition-[left,width,opacity] duration-400 ease-[cubic-bezier(.22,1,.36,1)]" : ""}`}
+          className={`glass:block pointer-events-none absolute top-0 hidden rounded-full bg-slate-950/6 dark:bg-white/10 ${animate ? "transition-[left,width,opacity] delay-150 duration-400 ease-[cubic-bezier(.22,1,.36,1)]" : ""}`}
           style={{
             left: box?.left ?? 0,
             width: box?.width ?? 0,

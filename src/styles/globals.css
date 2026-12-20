@@ -153,7 +153,6 @@
   --glass-chip: rgba(15, 23, 42, 0.05);
   --glass-chip-border: rgba(15, 23, 42, 0.09);
   --glass-hi: rgba(99, 102, 241, 0.12);
-  --glass-hi-hover: rgba(99, 102, 241, 0.22);
   --glass-hi-border: rgba(99, 102, 241, 0.35);
   --glass-grid: rgba(15, 23, 42, 0.06);
   --glass-accent: #6366f1;
@@ -193,7 +192,6 @@
   --glass-chip: rgba(255, 255, 255, 0.07);
   --glass-chip-border: rgba(255, 255, 255, 0.1);
   --glass-hi: rgba(165, 180, 252, 0.16);
-  --glass-hi-hover: rgba(165, 180, 252, 0.26);
   --glass-hi-border: rgba(165, 180, 252, 0.4);
   --glass-grid: rgba(255, 255, 255, 0.04);
   --glass-orb-1: 0.32;
@@ -382,8 +380,21 @@ html.theme-glass {
   );
 }
 
-.theme-glass .glass-tint-hover:hover {
-  background-color: var(--glass-hi-hover);
+/* Once a nav link is clicked, the hover highlight steps aside
+   so the sliding pill never overlaps it. */
+.theme-glass .glass-nav[data-navigating] li:hover,
+.theme-glass .glass-nav li[data-nav-active]:hover {
+  background-color: transparent;
+}
+
+/* Every glass card reacts to hover the same way: the border
+   picks up the accent, nothing else moves or changes. */
+.theme-glass .glass-card {
+  transition: border-color 300ms;
+}
+
+.theme-glass .glass-card:hover {
+  border-color: var(--glass-label);
 }
 
 .theme-glass .glass-tint-border {
