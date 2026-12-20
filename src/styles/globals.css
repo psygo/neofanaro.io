@@ -152,6 +152,7 @@
   --glass-scrim: rgba(255, 255, 255, 0.6);
   --glass-chip: rgba(15, 23, 42, 0.05);
   --glass-chip-border: rgba(15, 23, 42, 0.09);
+  --glass-pill: rgba(15, 23, 42, 0.06);
   --glass-hi: rgba(99, 102, 241, 0.12);
   --glass-hi-border: rgba(99, 102, 241, 0.35);
   --glass-grid: rgba(15, 23, 42, 0.06);
@@ -191,6 +192,7 @@
   --glass-scrim: rgba(11, 15, 26, 0.55);
   --glass-chip: rgba(255, 255, 255, 0.07);
   --glass-chip-border: rgba(255, 255, 255, 0.1);
+  --glass-pill: rgba(255, 255, 255, 0.1);
   --glass-hi: rgba(165, 180, 252, 0.16);
   --glass-hi-border: rgba(165, 180, 252, 0.4);
   --glass-grid: rgba(255, 255, 255, 0.04);
@@ -380,21 +382,49 @@ html.theme-glass {
   );
 }
 
-/* Once a nav link is clicked, the hover highlight steps aside
-   so the sliding pill never overlaps it. */
-.theme-glass .glass-nav[data-navigating] li:hover,
+/* Nav hover paints the same color as the active-page pill. Once a
+   link is clicked the hover steps aside, so the sliding pill never
+   overlaps it. */
+.theme-glass .glass-nav li:not(:has(a, button)):hover,
+.theme-glass .glass-nav li > a:hover,
+.theme-glass .glass-nav li > button:hover {
+  background-color: var(--glass-pill);
+}
+
+.theme-glass
+  .glass-nav[data-navigating]
+  li:not(:has(a, button)):hover,
+.theme-glass .glass-nav[data-navigating] li > a:hover,
+.theme-glass .glass-nav[data-navigating] li > button:hover,
 .theme-glass .glass-nav li[data-nav-active]:hover {
   background-color: transparent;
 }
 
-/* Every glass card reacts to hover the same way: the border
-   picks up the accent, nothing else moves or changes. */
+/* Cards, panels and buttons all share one surface; interactive
+   ones (glass-card) react to hover with the border only. */
+.theme-glass .glass-card:not(.article-card),
+.theme-glass .glass-card:not(.article-card):hover,
+.theme-glass .glass-panel {
+  background-color: var(--glass-surface);
+}
+
 .theme-glass .glass-card {
   transition: border-color 300ms;
 }
 
 .theme-glass .glass-card:hover {
   border-color: var(--glass-label);
+}
+
+/* Zebra rows of the data tables, as see-through as the surface. */
+.theme-glass:not(.dark)
+  tr[class*="odd:bg-white"]:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.theme-glass:not(.dark)
+  tr[class*="odd:bg-white"]:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 .theme-glass .glass-tint-border {

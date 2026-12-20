@@ -18,7 +18,7 @@ function StatCard({
   value: string
 }) {
   return (
-    <div className="flex w-36 flex-col gap-1 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+    <div className="glass-panel flex w-36 flex-col gap-1 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
       <span className="text-sm text-slate-500 dark:text-slate-400">
         {label}
       </span>

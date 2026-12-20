@@ -25,7 +25,7 @@ export function PlayerProfile({
         {player.name}
       </h1>
 
-      <div className="flex w-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+      <div className="glass-panel flex w-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
         <p className="text-lg font-semibold">
           {player.name}
         </p>

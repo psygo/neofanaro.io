@@ -121,7 +121,7 @@ type FooterLogoProps = {
 }
 
 const footerLogoStyling =
-  "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:bg-slate-50 sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[14px] glass:hover:bg-(--glass-surface-hover) sm:glass:h-11 sm:glass:w-11"
+  "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-sm transition hover:bg-slate-50 sm:h-10 sm:w-10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800 glass:glass-surface glass-card glass:rounded-[14px] sm:glass:h-11 sm:glass:w-11"
 
 export function FooterLogo({
   src,

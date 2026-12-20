@@ -59,7 +59,7 @@ export function ProfileSection({
         {lang === "pt" ? "Perfil" : "Profile"}
       </h1>
 
-      <div className="flex w-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+      <div className="glass-panel flex w-full flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
         <p className="text-lg font-semibold">
           {player.name}
         </p>
@@ -75,7 +75,7 @@ export function ProfileSection({
         <h2 className="text-lg font-bold">
           {lang === "pt" ? "Detalhes" : "Details"}
         </h2>
-        <div className="flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <div className="glass-panel flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
           <ProfileDetailsForm
             country={player.country}
             nick={player.nick}
@@ -93,7 +93,7 @@ export function ProfileSection({
         <h2 className="text-lg font-bold">
           {lang === "pt" ? "Preferências" : "Preferences"}
         </h2>
-        <div className="flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <div className="glass-panel flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
           <h3 className="font-bold text-slate-700 dark:text-slate-300">
             {lang === "pt" ? "Aparência" : "Appearance"}
           </h3>
@@ -106,7 +106,7 @@ export function ProfileSection({
           <ThemeForm />
           <SiteThemeForm />
         </div>
-        <div className="flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <div className="glass-panel flex w-full flex-col gap-4 rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
           <h3 className="font-bold text-slate-700 dark:text-slate-300">
             {lang === "pt"
               ? "Tabuleiro de Go"
