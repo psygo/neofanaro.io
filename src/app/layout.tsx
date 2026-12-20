@@ -4,7 +4,7 @@ import Script from "next/script"
 
 import "@utils"
 
-import { ThemePreference, WithReactChildren } from "@types"
+import { WithReactChildren } from "@types"
 
 import {
   FALLBACK_SITE_THEME,
@@ -13,6 +13,7 @@ import {
   siteThemeClass,
   THEME_COOKIE,
   toSiteTheme,
+  toThemePreference,
 } from "@utils"
 
 import {
@@ -42,18 +43,6 @@ import {
 } from "@components/goViewer/exports"
 
 export const metadata: Metadata = topLevelMetadata
-
-const themePreferences: ThemePreference[] = [
-  "light",
-  "dark",
-  "system",
-]
-
-function toThemePreference(
-  theme: string | undefined,
-): ThemePreference | undefined {
-  return themePreferences.find((option) => option === theme)
-}
 
 export default async function RootLayout({
   children,

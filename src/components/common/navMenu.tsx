@@ -13,7 +13,7 @@ import { useLang } from "@hooks/useLang"
 import { useIsClient, useThemeToggle } from "@hooks"
 
 import { LangLink } from "./langLink"
-import { MoonIcon, SunIcon } from "./themeToggle"
+import { MoonIcon, SunIcon } from "./themeIcons"
 
 const menuItemClasses =
   "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-slate-700 transition hover:bg-slate-950/5 dark:text-slate-200 dark:hover:bg-white/10"

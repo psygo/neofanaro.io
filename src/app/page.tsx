@@ -6,7 +6,6 @@ import {
 } from "@actions"
 
 import { Main } from "@components/common/main"
-import { ArticlesStatsHeader } from "@components/articles/articlesStatsHeader"
 import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
 import { GlassHero } from "@components/home/glassHero"
