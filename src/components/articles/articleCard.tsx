@@ -101,12 +101,12 @@ export function ArticleCard({ post }: ArticleCardProps) {
 
 function ArticleThumbnail({ src }: { src: string }) {
   return (
-    <div className="neo:rounded-none relative order-first aspect-2/1 w-full shrink-0 overflow-hidden rounded-lg sm:order-last sm:aspect-auto sm:w-48 sm:self-stretch">
+    <div className="neo:rounded-none relative order-first aspect-2/1 w-full shrink-0 overflow-hidden rounded-lg sm:order-last sm:aspect-square sm:w-32 sm:self-center">
       <Image
         src={src}
         alt=""
         fill
-        sizes="(min-width: 640px) 192px, 100vw"
+        sizes="(min-width: 640px) 128px, 100vw"
         className="object-cover"
       />
     </div>
