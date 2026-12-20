@@ -47,17 +47,19 @@ export function SiteThemeProvider({
       initialSiteTheme ?? FALLBACK_SITE_THEME,
     )
 
+  // Re-runs when signing in or out: the server re-renders <html>'s
+  // className, which wipes the theme class set from here, so the
+  // state is resynced and the class below is reapplied.
   useEffect(() => {
-    if (initialSiteTheme) return
-    const stored = window.localStorage.getItem(
-      SITE_THEME_STORAGE_KEY,
-    )
-    const storedSiteTheme = toSiteTheme(stored)
-    if (storedSiteTheme)
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external system (localStorage) on mount, the sanctioned use case for this pattern
-      setSiteThemeState(storedSiteTheme)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    const next =
+      initialSiteTheme ??
+      toSiteTheme(
+        window.localStorage.getItem(SITE_THEME_STORAGE_KEY),
+      ) ??
+      FALLBACK_SITE_THEME
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external system (localStorage) when the signed-in player changes, the sanctioned use case for this pattern
+    setSiteThemeState(next)
+  }, [initialSiteTheme])
 
   useEffect(() => {
     for (const theme of siteThemes) {
@@ -67,7 +69,7 @@ export function SiteThemeProvider({
         theme === siteTheme,
       )
     }
-  }, [siteTheme])
+  }, [siteTheme, initialSiteTheme])
 
   function setSiteTheme(theme: SiteTheme) {
     setSiteThemeState(theme)
