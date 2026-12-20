@@ -22,7 +22,7 @@ export function GlassHero() {
           Philippe Fanaro
         </h1>
         <TypewriterText
-          startDelay={900}
+          startDelay={1800}
           className="max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
           text={
             pt
@@ -32,7 +32,7 @@ export function GlassHero() {
         />
         <div
           className="glass-drop-in flex flex-wrap gap-3"
-          style={{ "--delay": ".5s" } as CSSProperties}
+          style={{ "--delay": "1s" } as CSSProperties}
         >
           <LangLink
             href="/software"
