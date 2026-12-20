@@ -359,6 +359,25 @@ html.theme-glass {
   }
 }
 
+@keyframes glass-card-intro {
+  0% {
+    transform: perspective(1100px) rotateY(-38deg)
+      rotateX(10deg);
+  }
+  55% {
+    transform: perspective(1100px) rotateY(14deg)
+      rotateX(-4deg);
+  }
+  100% {
+    transform: perspective(1100px) rotateY(0) rotateX(0);
+  }
+}
+
+.glass-card-intro {
+  animation: glass-card-intro 1.8s
+    cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-motion,
   .theme-glass .glass-page-slide {

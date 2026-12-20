@@ -19,12 +19,6 @@ function sheenGradient(offset: number) {
 
 const resting: Pointer = { x: 0.5, y: 0.5, hover: false }
 
-function prefersReducedMotion() {
-  return window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches
-}
-
 // Drifts the idle sheen along as the page scrolls; the tiled
 // gradient makes it loop endlessly.
 function useScrollSheen() {
@@ -54,7 +48,6 @@ export function GlassTradingCard() {
   const sheen = useScrollSheen()
 
   function tilt(e: MouseEvent<HTMLDivElement>) {
-    if (prefersReducedMotion()) return
     const r = e.currentTarget.getBoundingClientRect()
     setPointer({
       x: Math.min(
@@ -87,6 +80,7 @@ export function GlassTradingCard() {
       <div
         onMouseMove={tilt}
         onMouseLeave={() => setPointer(resting)}
+        className="glass-card-intro"
         style={{ perspective: 1100 }}
       >
         <div
