@@ -10,17 +10,7 @@ import { useLang } from "@hooks/useLang"
 
 import { articleCategoryColor } from "@styles"
 
-import { localizedText } from "@utils"
-
-import {
-  ArticleCard,
-  ArticleThumbnailBackdrop,
-} from "@components/articles/articleCard"
-import {
-  ArticleDate,
-  ArticleViews,
-} from "@components/articles/articleTitleSection"
-import { LangLink } from "@components/common/langLink"
+import { ArticleCard } from "@components/articles/articleCard"
 import {
   GlassSectionHeader,
   GlassSectionLink,
@@ -59,6 +49,18 @@ function DefaultPopularArticles({
           ? "Artigos Populares"
           : "Popular Articles"}
       </h2>
+      <PopularArticlesCategories articles={articles} />
+    </section>
+  )
+}
+
+function PopularArticlesCategories({
+  articles,
+}: Pick<PopularArticlesSectionProps, "articles">) {
+  const lang = useLang()
+
+  return (
+    <>
       <PopularArticlesCategory
         title="Baduk"
         tag="baduk"
@@ -77,7 +79,7 @@ function DefaultPopularArticles({
         color={articleCategoryColor([])}
         posts={articles.other}
       />
-    </section>
+    </>
   )
 }
 
@@ -118,44 +120,14 @@ function PopularArticlesCategory({
 }
 
 // ---------------------------------------------------------
-// Glass theme: one grid, each card labelled with its category
+// Glass theme: the same cards and category grouping, inside the
+// glass home page's numbered section.
 
 function GlassPopularArticles({
   articles,
   index,
 }: PopularArticlesSectionProps) {
   const lang = useLang()
-
-  const categories = [
-    {
-      title: "Baduk",
-      tags: ["baduk"],
-      posts: articles.baduk,
-    },
-    {
-      title: "Software",
-      tags: ["software"],
-      posts: articles.software,
-    },
-    {
-      title: lang === "pt" ? "Outros" : "Others",
-      tags: [],
-      posts: articles.other,
-    },
-  ]
-
-  // An article can belong to several categories; in one flat grid
-  // it should appear once, under the first category that lists it.
-  const cards = categories
-    .flatMap((category) =>
-      category.posts.map((post) => ({ post, category })),
-    )
-    .filter(
-      ({ post }, i, all) =>
-        all.findIndex(
-          (card) => card.post.id === post.id,
-        ) === i,
-    )
 
   return (
     <section className="glass:flex hidden flex-col gap-7">
@@ -176,69 +148,7 @@ function GlassPopularArticles({
           </GlassSectionLink>
         }
       />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
-        {cards.map(({ post, category }) => (
-          <GlassArticleCard
-            key={post.id}
-            post={post}
-            category={category.title}
-            color={articleCategoryColor(category.tags)}
-          />
-        ))}
-      </div>
+      <PopularArticlesCategories articles={articles} />
     </section>
-  )
-}
-
-type GlassArticleCardProps = {
-  post: ArticleWithVotes
-  category: string
-  color: string
-}
-
-function GlassArticleCard({
-  post,
-  category,
-  color,
-}: GlassArticleCardProps) {
-  const lang = useLang()
-
-  return (
-    <LangLink
-      href={`/articles/${post.path}`}
-      className="glass-surface article-card glass-card relative flex h-full flex-col gap-3 overflow-hidden rounded-[22px] p-6.5 text-(--glass-body)"
-    >
-      {post.thumbnailSrc && (
-        <ArticleThumbnailBackdrop src={post.thumbnailSrc} />
-      )}
-      <span className="relative flex items-center gap-2 text-xs tracking-widest text-(--glass-label) uppercase">
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full"
-          style={{ backgroundColor: color }}
-        />
-        {category}
-      </span>
-      <h3 className="relative text-xl leading-snug font-semibold text-(--glass-head)">
-        {localizedText(post.titleEn, post.titlePt, lang)}
-      </h3>
-      <p className="relative text-sm leading-normal text-(--glass-muted)">
-        {localizedText(
-          post.descriptionEn,
-          post.descriptionPt,
-          lang,
-        )}
-      </p>
-      <div className="relative mt-auto flex items-center gap-3.5 pt-2 text-[13px] text-(--glass-faint)">
-        <ArticleDate
-          date={new Date(post.date)}
-          className="font-normal"
-        />
-        <ArticleViews
-          views={post.views}
-          className="font-normal"
-        />
-      </div>
-    </LangLink>
   )
 }

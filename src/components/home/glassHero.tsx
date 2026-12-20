@@ -26,7 +26,7 @@ export function GlassHero() {
         <div className="flex flex-wrap gap-3">
           <LangLink
             href="/software"
-            className="glass-surface glass-card flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head)"
+            className="glass-surface flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
             {pt ? "Ver Projetos" : "See Projects"}
             <svg
@@ -43,7 +43,7 @@ export function GlassHero() {
           </LangLink>
           <LangLink
             href="/teacher"
-            className="glass-surface glass-card flex items-center gap-2.5 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head)"
+            className="glass-surface flex items-center gap-2.5 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
             <svg
               aria-hidden="true"

@@ -427,6 +427,13 @@ html.theme-glass {
   background-color: rgba(255, 255, 255, 0.5);
 }
 
+.theme-glass .article-tag,
+.theme-glass .article-tag:hover {
+  background-color: var(--glass-chip);
+  border-color: var(--glass-chip-border);
+  color: var(--glass-body);
+}
+
 .theme-glass .glass-tint-border {
   border-color: var(--glass-hi-border);
 }
