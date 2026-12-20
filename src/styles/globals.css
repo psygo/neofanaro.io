@@ -159,7 +159,6 @@
   --glass-accent: #6366f1;
   --glass-orb-1: 0.3;
   --glass-orb-2: 0.18;
-  --glass-stones: 0.6;
 
   --article-category-other: #334155;
 }
@@ -198,7 +197,6 @@
   --glass-grid: rgba(255, 255, 255, 0.04);
   --glass-orb-1: 0.32;
   --glass-orb-2: 0.22;
-  --glass-stones: 0.55;
 
   --color-slate-700: rgba(255, 255, 255, 0.12);
   --color-slate-800: rgba(255, 255, 255, 0.08);
@@ -319,37 +317,6 @@ html.theme-glass {
 @keyframes glass-drift-3 {
   to {
     transform: translate(200px, -220px) scale(1.2);
-  }
-}
-
-/* A stone is placed, holds, and is taken back — one "move"
-   of the slow background game. */
-@keyframes glass-play {
-  0% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  6% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-  9% {
-    transform: scale(1);
-  }
-  78% {
-    opacity: 1;
-  }
-  92%,
-  100% {
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
-@keyframes glass-page-in {
-  from {
-    opacity: 0;
-    transform: translateX(56px);
   }
 }
 
