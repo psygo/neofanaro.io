@@ -1,6 +1,6 @@
 import type { ThemePreference } from "@types"
 
-export const themePreferences: ThemePreference[] = [
+const themePreferences: ThemePreference[] = [
   "light",
   "dark",
   "system",

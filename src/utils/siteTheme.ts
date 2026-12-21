@@ -25,6 +25,9 @@ export function siteThemeClass(
   return siteTheme === "default" ? "" : `theme-${siteTheme}`
 }
 
-// Inline script that flags the home page before first paint, so
-// the glass nav stays hidden until the hero has had its intro.
-export const homeIntroPreloadScript = `if(location.pathname==="/")document.documentElement.classList.add("hero-intro")`
+// The class on <html> that keeps the glass nav and footer hidden
+// until the home hero's intro reveals them (see globals.css).
+export const heroIntroClass = "hero-intro"
+
+// Inline script that flags the home page before first paint.
+export const homeIntroPreloadScript = `if(location.pathname==="/")document.documentElement.classList.add("${heroIntroClass}")`

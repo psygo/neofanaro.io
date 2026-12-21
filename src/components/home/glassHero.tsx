@@ -11,13 +11,14 @@ import { useLang } from "@hooks/useLang"
 import { LangLink } from "@components/common/langLink"
 
 import { GlassTradingCard } from "./glassTradingCard"
+import { heroIntroClass } from "@utils"
+
 import {
+  INTRO_MS,
+  NAV_REVEAL_DELAY_MS,
   hasHomeIntroPlayed,
   markHomeIntroPlayed,
 } from "./homeIntro"
-
-const NAV_REVEAL_DELAY_MS = 3000
-const INTRO_MS = 5400
 
 // The glass theme's home page hero. The default theme keeps
 // <PresentationSection>; each hides under the other's theme.
@@ -29,24 +30,25 @@ export function GlassHero() {
   const dropIn = introDone ? "" : "glass-drop-in"
 
   useEffect(() => {
+    if (skipIntro) return
     const finish = setTimeout(() => {
       markHomeIntroPlayed()
       setIntroDone(true)
     }, INTRO_MS)
     return () => clearTimeout(finish)
-  }, [])
+  }, [skipIntro])
 
   useEffect(() => {
     if (skipIntro) return
     const root = document.documentElement
-    root.classList.add("hero-intro")
+    root.classList.add(heroIntroClass)
     const reveal = setTimeout(
-      () => root.classList.remove("hero-intro"),
+      () => root.classList.remove(heroIntroClass),
       NAV_REVEAL_DELAY_MS,
     )
     return () => {
       clearTimeout(reveal)
-      root.classList.remove("hero-intro")
+      root.classList.remove(heroIntroClass)
     }
   }, [skipIntro])
 
