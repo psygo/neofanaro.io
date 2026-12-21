@@ -16,7 +16,7 @@ The commit SHA of the last full audit is tracked in `.claude/last-audit-commit`.
 git rev-list $(cat .claude/last-audit-commit)..HEAD --count
 ```
 
-If it's 10 or more, run a full codebase audit first (architecture consistency, dead code, duplicated logic, schema drift) using the `code-review` or `adversarial-reviewer` skill against the full `main` branch rather than a diff, then update `.claude/last-audit-commit` to the current `HEAD` SHA before continuing with the requested task.
+If it's 10 or more, start the audit immediately and on your own — never ask whether to run it, the user has already approved it here. Run a full codebase audit first (architecture consistency, dead code, duplicated logic, schema drift) using the `code-review` or `adversarial-reviewer` skill against the full `main` branch rather than a diff, then update `.claude/last-audit-commit` to the current `HEAD` SHA before continuing with the requested task.
 
 ## Don't touch article content text
 
