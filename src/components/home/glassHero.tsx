@@ -31,7 +31,7 @@ export function GlassHero() {
 
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
-      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
+      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6 max-sm:items-center max-sm:text-center">
         <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] sm:text-7xl">
           <span className="glass-holo-text">
             Philippe Fanaro
@@ -46,7 +46,7 @@ export function GlassHero() {
             : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on those two quite distinct fields."}
         </p>
         <div
-          className="glass-drop-in flex flex-wrap gap-3"
+          className="glass-drop-in flex flex-wrap gap-3 max-sm:justify-center"
           style={{ "--delay": "1.4s" } as CSSProperties}
         >
           <LangLink
