@@ -6,7 +6,7 @@ export type ArticleWidthSliderProps = {
   maxWidth: number
   limit: number
   setMaxWidth: (w: number) => void
-  setIsDragging: (v: boolean) => void
+  setIsDragging?: (v: boolean) => void
 }
 
 export function ArticleWidthSlider({
@@ -36,7 +36,7 @@ export function ArticleWidthSlider({
       )
     }
     const onMouseUp = () => {
-      if (dragState.current) setIsDragging(false)
+      if (dragState.current) setIsDragging?.(false)
       dragState.current = null
     }
     document.addEventListener("mousemove", onMouseMove)
@@ -55,7 +55,7 @@ export function ArticleWidthSlider({
           startX: e.clientX,
           startWidth: maxWidth,
         }
-        setIsDragging(true)
+        setIsDragging?.(true)
       }}
       className="not-prose hidden shrink-0 cursor-ew-resize rounded p-1 text-gray-400 select-none hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200 sm:block"
       title="Drag to resize"

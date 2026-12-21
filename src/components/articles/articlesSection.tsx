@@ -9,6 +9,11 @@ import {
 
 import { get_articles } from "@actions"
 
+import {
+  glassMainMaxWidthRem,
+  mainMaxWidthRem,
+} from "@styles"
+
 import { OrderBy, SortDirection } from "@types"
 
 import { articleMatchesSearch } from "@utils"
@@ -21,9 +26,11 @@ import { Modal } from "@components/common/modal"
 import { MultiSelect } from "@components/common/multiSelect"
 import { Pagination } from "@components/common/pagination"
 import { Select } from "@components/common/select"
+import { useSiteTheme } from "@components/common/siteThemeProvider"
 
 import { ArticleCard } from "./articleCard"
 import { ArticleSearch } from "./articleSearch"
+import { ArticleWidthSlider } from "./articleWidthSlider"
 
 const ARTICLES_PER_PAGE = 10
 
@@ -49,6 +56,14 @@ function directionFromUrl(
 export function ArticlesSection() {
   const lang = useLang()
   const { articles, setArticles, allTags } = useArticles()
+  const { siteTheme } = useSiteTheme()
+  const [maxWidth, setMaxWidth] = useState<number | null>(
+    null,
+  )
+  const widthLimit =
+    siteTheme === "glass"
+      ? glassMainMaxWidthRem
+      : mainMaxWidthRem
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -177,7 +192,14 @@ export function ArticlesSection() {
   )
 
   return (
-    <section className="flex flex-col items-center gap-3">
+    <section
+      className="mx-auto flex w-full flex-col items-center gap-3"
+      style={
+        maxWidth === null
+          ? undefined
+          : { maxWidth: `${maxWidth}rem` }
+      }
+    >
       <div className="flex w-full flex-row items-center justify-between px-6">
         <h2 className="text-2xl font-black">
           {lang === "pt" ? "Artigos" : "Articles"}
@@ -205,6 +227,11 @@ export function ArticlesSection() {
               <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z" />
             </svg>
           </button>
+          <ArticleWidthSlider
+            maxWidth={maxWidth ?? widthLimit}
+            limit={widthLimit}
+            setMaxWidth={setMaxWidth}
+          />
         </div>
       </div>
       <Modal
