@@ -411,6 +411,14 @@ html.theme-glass {
   );
 }
 
+.theme-glass .article-card:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--glass-surface-hover) 90%,
+    transparent
+  );
+}
+
 /* Nav hover paints the same color as the active-page pill. Once a
    link is clicked the hover steps aside, so the sliding pill never
    overlaps it. */
