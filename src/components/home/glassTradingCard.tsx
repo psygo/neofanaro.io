@@ -133,7 +133,7 @@ export function GlassTradingCard() {
   const pt = lang === "pt"
 
   return (
-    <div className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] sm:w-80 xl:w-96 xl:max-w-96">
+    <div className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96">
       <div
         className="glass-motion"
         style={{
