@@ -10,7 +10,11 @@ import { ArticleWithComments } from "@types"
 
 import { useLang } from "@hooks"
 
-import { mainMaxWidthRem } from "@styles"
+import {
+  glassArticleWidthRem,
+  glassMainMaxWidthRem,
+  mainMaxWidthRem,
+} from "@styles"
 
 import { localizedText } from "@utils"
 
@@ -112,8 +116,13 @@ export function Article({
             maxWidth={
               maxWidth ??
               (siteTheme === "glass"
-                ? mainMaxWidthRem
+                ? glassArticleWidthRem
                 : DEFAULT_MAX_WIDTH_REM)
+            }
+            limit={
+              siteTheme === "glass"
+                ? glassMainMaxWidthRem
+                : mainMaxWidthRem
             }
             setMaxWidth={setMaxWidth}
             setIsDragging={setIsDragging}

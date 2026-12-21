@@ -35,7 +35,7 @@ export default async function ArticlePage({
     : undefined
 
   return (
-    <Main>
+    <Main wide>
       <CpiSuspense>
         {article && ArticleComponent ? (
           <ArticleComponent article={article} />

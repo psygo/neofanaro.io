@@ -103,10 +103,13 @@ export const garamondFontStack =
 // ---------------------------------------------------------
 // Global Styles
 
-// <Main>'s own sm:max-w-200 (200 * 0.25rem), kept here so the
-// article width slider can let an article stretch exactly as wide
-// as the page allows.
+// <Main>'s own sm:max-w-200 (200 * 0.25rem) and, in the glass
+// theme, its wide sm:max-w-290 minus the 2rem of side padding,
+// kept here so the article width slider can let an article stretch
+// exactly as wide as the page allows.
 export const mainMaxWidthRem = 50
+export const glassMainMaxWidthRem = 70.5
+export const glassArticleWidthRem = 50
 
 export const containerOutline =
   "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-violet-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"

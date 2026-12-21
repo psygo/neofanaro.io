@@ -2,16 +2,16 @@
 
 import { useEffect, useRef } from "react"
 
-import { mainMaxWidthRem } from "@styles"
-
 export type ArticleWidthSliderProps = {
   maxWidth: number
+  limit: number
   setMaxWidth: (w: number) => void
   setIsDragging: (v: boolean) => void
 }
 
 export function ArticleWidthSlider({
   maxWidth,
+  limit,
   setMaxWidth,
   setIsDragging,
 }: ArticleWidthSliderProps) {
@@ -27,7 +27,7 @@ export function ArticleWidthSlider({
         (e.clientX - dragState.current.startX) / 8
       setMaxWidth(
         Math.min(
-          mainMaxWidthRem,
+          limit,
           Math.max(
             20,
             dragState.current.startWidth + delta,
@@ -45,7 +45,7 @@ export function ArticleWidthSlider({
       document.removeEventListener("mousemove", onMouseMove)
       document.removeEventListener("mouseup", onMouseUp)
     }
-  }, [setMaxWidth, setIsDragging])
+  }, [limit, setMaxWidth, setIsDragging])
 
   return (
     <button
