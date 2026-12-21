@@ -12,7 +12,6 @@ import { localizedText } from "@utils"
 import { LangLink } from "../common/langLink"
 import { VoteButtons } from "./voteButtons"
 import {
-  ArticleCategories,
   ArticleDate,
   ArticleLangs,
   ArticleSeriesLabels,
@@ -43,7 +42,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
           className={`neo:rounded-none neo:border-[3px] neo:border-black neo:bg-white neo:shadow-[6px_6px_0_0_#000] neo:transition-[transform,box-shadow] neo:duration-150 neo:ease-linear neo:hover:translate-x-0.75 neo:hover:translate-y-0.75 neo:hover:bg-white neo:hover:shadow-[2px_2px_0_0_#000] neo:dark:border-white neo:dark:bg-slate-900 neo:dark:shadow-[6px_6px_0_0_#fff] neo:dark:hover:bg-slate-900 neo:dark:hover:shadow-[2px_2px_0_0_#fff] glass-card relative flex flex-col gap-4 overflow-hidden sm:flex-row ${cardDecoration}`}
         >
           <div className="relative flex min-w-0 flex-1 flex-col gap-3">
-            <ArticleCategories tags={post.tags} />
+            {/* <ArticleCategories tags={post.tags} /> */}
             <ArticleTitle>{title}</ArticleTitle>
             <ArticleSeriesLabels series={post.series} />
             <div className="flex flex-wrap items-center gap-3">
