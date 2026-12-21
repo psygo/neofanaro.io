@@ -125,40 +125,41 @@ export function articleCategoryColor(tags: string[]) {
   return otherCategoryColor
 }
 
-// Every category color `tags` belongs to, unlike
-// articleCategoryColor's exclusionary first-match — an article
-// tagged "baduk", "software", and "others" all at once belongs to
-// all three. An article matching none of them still falls back to
-// "other", same as articleCategoryColor.
-export function articleCategoryColors(
-  tags: string[],
-): string[] {
-  const colors: string[] = []
-  if (tags.includes("baduk"))
-    colors.push(badukCategoryColor)
-  if (tags.includes("software"))
-    colors.push(softwareCategoryColor)
-  if (tags.includes("others") || tags.includes("other"))
-    colors.push(otherCategoryColor)
-  return colors.length > 0 ? colors : [otherCategoryColor]
-}
+export type ArticleCategoryKey =
+  | "baduk"
+  | "software"
+  | "other"
 
-// A `background` value for a left-border-style category strip: a
-// solid color for a single category, or a hard-stop gradient
-// banding each matching category's color top to bottom when an
-// article belongs to more than one. Always a `linear-gradient(...)`
-// (even for one color) so it's a valid `backgroundImage` value.
-export function articleCategoryBorderBackground(
-  tags: string[],
-): string {
-  const colors = articleCategoryColors(tags)
-  const bandSize = 100 / colors.length
-  const stops = colors.map((color, i) => {
-    const start = i * bandSize
-    const end = start + bandSize
-    return `${color} ${start}%, ${color} ${end}%`
-  })
-  return `linear-gradient(to bottom, ${stops.join(", ")})`
+// Every category `tags` belongs to, unlike articleCategoryColor's
+// exclusionary first-match — an article tagged "baduk", "software",
+// and "others" all at once belongs to all three. An article matching
+// none of them still falls back to "other".
+export function articleCategories(tags: string[]): {
+  key: ArticleCategoryKey
+  color: string
+}[] {
+  const categories: {
+    key: ArticleCategoryKey
+    color: string
+  }[] = []
+  if (tags.includes("baduk"))
+    categories.push({
+      key: "baduk",
+      color: badukCategoryColor,
+    })
+  if (tags.includes("software"))
+    categories.push({
+      key: "software",
+      color: softwareCategoryColor,
+    })
+  if (tags.includes("others") || tags.includes("other"))
+    categories.push({
+      key: "other",
+      color: otherCategoryColor,
+    })
+  return categories.length > 0
+    ? categories
+    : [{ key: "other", color: otherCategoryColor }]
 }
 
 // ---------------------------------------------------------

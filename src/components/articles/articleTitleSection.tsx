@@ -1,5 +1,7 @@
 import { useRouter } from "next/navigation"
 
+import { articleCategories } from "@styles"
+
 import { ArticleSeries, WithReactChildren } from "@types"
 
 import { useLang } from "@hooks"
@@ -134,6 +136,42 @@ export function ArticleTags({ tags }: ArticleTagsProps) {
     <div className="flex flex-wrap gap-2">
       {tags.map((tag, i) => (
         <ArticleTag key={i}>{tag}</ArticleTag>
+      ))}
+    </div>
+  )
+}
+
+export function CategoryDot({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden
+      className="size-2.5 shrink-0 rounded-full"
+      style={{ backgroundColor: color }}
+    />
+  )
+}
+
+const categoryLabels = {
+  baduk: { en: "Baduk", pt: "Baduk" },
+  software: { en: "Software", pt: "Software" },
+  other: { en: "Others", pt: "Outros" },
+}
+
+export function ArticleCategories({
+  tags,
+}: ArticleTagsProps) {
+  const lang = useLang()
+
+  return (
+    <div className="flex flex-wrap gap-x-4 gap-y-1">
+      {articleCategories(tags).map(({ key, color }) => (
+        <span
+          key={key}
+          className="glass:text-(--glass-label) flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300"
+        >
+          <CategoryDot color={color} />
+          {categoryLabels[key][lang === "pt" ? "pt" : "en"]}
+        </span>
       ))}
     </div>
   )

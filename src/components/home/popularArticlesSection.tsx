@@ -11,6 +11,7 @@ import { useLang } from "@hooks/useLang"
 import { articleCategoryColor } from "@styles"
 
 import { ArticleCard } from "@components/articles/articleCard"
+import { CategoryDot } from "@components/articles/articleTitleSection"
 import {
   GlassSectionHeader,
   GlassSectionLink,
@@ -104,10 +105,7 @@ function PopularArticlesCategory({
         href={`/articles?tags=${encodeURIComponent(tag)}`}
         className="flex w-fit items-center gap-2 text-lg font-bold no-underline hover:underline"
       >
-        <span
-          className="size-2.5 rounded-full"
-          style={{ backgroundColor: color }}
-        />
+        <CategoryDot color={color} />
         <h3>{title}</h3>
       </Link>
       <div className="flex flex-col gap-3">
