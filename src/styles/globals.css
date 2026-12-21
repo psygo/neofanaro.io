@@ -360,6 +360,66 @@ html.theme-glass {
     cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
 }
 
+.theme-glass {
+  --holo: linear-gradient(
+    115deg,
+    #d63384,
+    #d98b1f,
+    #0e9aa7,
+    #6d4aff,
+    #d63384
+  );
+}
+
+.theme-glass.dark {
+  --holo: linear-gradient(
+    115deg,
+    #ff9ec7,
+    #ffd98a,
+    #9ff5f7,
+    #b9a4ff,
+    #ff9ec7
+  );
+}
+
+@keyframes glass-holo-drift {
+  to {
+    background-position: -300% 0;
+  }
+}
+
+.glass-holo-text {
+  background-image: var(--holo);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glass-holo-drift 9s linear infinite;
+}
+
+.glass-holo-border {
+  position: relative;
+}
+
+.glass-holo-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background-image: var(--holo);
+  background-size: 300% 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: glass-holo-drift 9s linear infinite;
+}
+
 .theme-glass .glass-nav {
   transition: opacity 1.6s ease;
 }

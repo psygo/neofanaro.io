@@ -32,8 +32,10 @@ export function GlassHero() {
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-        <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] text-(--glass-head) sm:text-7xl">
-          Philippe Fanaro
+        <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] sm:text-7xl">
+          <span className="glass-holo-text">
+            Philippe Fanaro
+          </span>
         </h1>
         <p
           className="glass-drop-in max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
@@ -49,7 +51,7 @@ export function GlassHero() {
         >
           <LangLink
             href="/software"
-            className="glass-surface flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
+            className="glass-surface glass-holo-border flex items-center gap-2 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
             {pt ? "Ver Projetos" : "See Projects"}
             <svg
@@ -66,7 +68,7 @@ export function GlassHero() {
           </LangLink>
           <LangLink
             href="/teacher"
-            className="glass-surface flex items-center gap-2.5 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
+            className="glass-surface glass-holo-border flex items-center gap-2.5 rounded-[14px] px-5.5 py-3.5 font-semibold text-(--glass-head) transition hover:bg-(--glass-surface-hover)"
           >
             {pt ? "Agende uma Aula" : "Book a Lesson"}
             <svg
