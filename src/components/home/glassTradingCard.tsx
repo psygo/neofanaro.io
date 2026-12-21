@@ -53,7 +53,11 @@ const restSpin: Spin = { x: 0, y: 0 }
 // tilts toward the pointer, with a holographic sheen and glare
 // that follow it. Grabbing it spins it freely and it settles on
 // whichever face is nearest.
-export function GlassTradingCard() {
+export function GlassTradingCard({
+  skipIntro = false,
+}: {
+  skipIntro?: boolean
+}) {
   const lang = useLang()
   const [pointer, setPointer] = useState<Pointer>(resting)
   const [spin, setSpin] = useState<Spin>(restSpin)
@@ -133,7 +137,9 @@ export function GlassTradingCard() {
   const pt = lang === "pt"
 
   return (
-    <div className="glass-card-fan mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96">
+    <div
+      className={`${skipIntro ? "" : "glass-card-fan"} mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96`}
+    >
       <div
         className="glass-motion"
         style={{
@@ -147,7 +153,7 @@ export function GlassTradingCard() {
           onPointerUp={handleUp}
           onPointerCancel={handleUp}
           onPointerLeave={handleLeave}
-          className={`glass-card-intro select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
+          className={`${skipIntro ? "glass-card-resting" : "glass-card-intro"} select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
           style={{
             perspective: 1100,
             touchAction: "pan-y",

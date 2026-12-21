@@ -11,29 +11,33 @@ import { useLang } from "@hooks/useLang"
 import { LangLink } from "@components/common/langLink"
 
 import { GlassTradingCard } from "./glassTradingCard"
+import {
+  hasHomeIntroPlayed,
+  markHomeIntroPlayed,
+} from "./homeIntro"
 
 const NAV_REVEAL_DELAY_MS = 3000
 const INTRO_MS = 5400
-
-let introPlayed = false
 
 // The glass theme's home page hero. The default theme keeps
 // <PresentationSection>; each hides under the other's theme.
 export function GlassHero() {
   const lang = useLang()
   const pt = lang === "pt"
-  const [introDone, setIntroDone] = useState(introPlayed)
+  const [skipIntro] = useState(hasHomeIntroPlayed)
+  const [introDone, setIntroDone] = useState(skipIntro)
   const dropIn = introDone ? "" : "glass-drop-in"
 
   useEffect(() => {
     const finish = setTimeout(() => {
-      introPlayed = true
+      markHomeIntroPlayed()
       setIntroDone(true)
     }, INTRO_MS)
     return () => clearTimeout(finish)
   }, [])
 
   useEffect(() => {
+    if (skipIntro) return
     const root = document.documentElement
     root.classList.add("hero-intro")
     const reveal = setTimeout(
@@ -44,7 +48,7 @@ export function GlassHero() {
       clearTimeout(reveal)
       root.classList.remove("hero-intro")
     }
-  }, [])
+  }, [skipIntro])
 
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
@@ -116,7 +120,7 @@ export function GlassHero() {
           </LangLink>
         </div>
       </div>
-      <GlassTradingCard />
+      <GlassTradingCard skipIntro={skipIntro} />
     </section>
   )
 }

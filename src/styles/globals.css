@@ -448,6 +448,10 @@ html.theme-glass {
     glass-card-sway 9s ease-in-out 6.8s infinite;
 }
 
+.glass-card-resting {
+  animation: glass-card-sway 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glass-motion,
   .theme-glass .glass-page-slide {
