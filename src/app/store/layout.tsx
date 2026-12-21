@@ -21,7 +21,7 @@ export default async function StoreLayout({
   ])
 
   return (
-    <Main>
+    <Main wide>
       <StoreProvider
         products={products}
         initialCart={cart}

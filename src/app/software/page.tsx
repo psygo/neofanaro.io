@@ -8,7 +8,7 @@ export default async function Software() {
   const stars = await get_software_work_github_stars()
 
   return (
-    <Main>
+    <Main wide>
       <SoftwareWorkSection stars={stars} />
     </Main>
   )
