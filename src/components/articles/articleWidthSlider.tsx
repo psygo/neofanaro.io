@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react"
 export type ArticleWidthSliderProps = {
   maxWidth: number
   limit: number
+  className?: string
+  iconSize?: number
   setMaxWidth: (w: number) => void
   setIsDragging?: (v: boolean) => void
 }
@@ -12,6 +14,8 @@ export type ArticleWidthSliderProps = {
 export function ArticleWidthSlider({
   maxWidth,
   limit,
+  className = "not-prose hidden shrink-0 cursor-ew-resize rounded p-1 text-gray-400 select-none hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200 sm:block",
+  iconSize = 26,
   setMaxWidth,
   setIsDragging,
 }: ArticleWidthSliderProps) {
@@ -57,12 +61,12 @@ export function ArticleWidthSlider({
         }
         setIsDragging?.(true)
       }}
-      className="not-prose hidden shrink-0 cursor-ew-resize rounded p-1 text-gray-400 select-none hover:bg-gray-100 hover:text-gray-600 active:bg-gray-200 sm:block"
+      className={className}
       title="Drag to resize"
     >
       <svg
-        width={26}
-        height={26}
+        width={iconSize}
+        height={iconSize}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

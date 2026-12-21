@@ -6,6 +6,8 @@ import {
 } from "next/font/google"
 import localFont from "next/font/local"
 
+import type { SiteTheme } from "@types"
+
 // ---------------------------------------------------------
 // Fonts
 
@@ -103,66 +105,52 @@ export const garamondFontStack =
 // ---------------------------------------------------------
 // Global Styles
 
-// <Main>'s own sm:max-w-200 (200 * 0.25rem) and, in the glass
-// theme, its wide sm:max-w-290 minus the 2rem of side padding,
-// kept here so the article width slider can let an article stretch
-// exactly as wide as the page allows.
-export const mainMaxWidthRem = 50
-export const glassMainMaxWidthRem = 70.5
-export const glassArticleWidthRem = 50
-
-export const containerOutline =
-  "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-violet-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
-
-export const cardDecoration =
-  "rounded-xl border-2 border-gray-300 px-6 pt-3 pb-3.5 shadow-md transition-all duration-300 ease-in-out hover:bg-violet-100 hover:shadow-xl hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
-
-const badukCategoryColor = "oklch(79.5% 0.184 86.047)"
-const softwareCategoryColor = "oklch(66.6% 0.179 58.318)"
-const otherCategoryColor = "var(--article-category-other)"
-
-export function articleCategoryColor(tags: string[]) {
-  if (tags.includes("baduk")) return badukCategoryColor
-  if (tags.includes("software"))
-    return softwareCategoryColor
-  return otherCategoryColor
+// The article column's starting width and how far the width slider
+// may stretch it: <Main>'s sm:max-w-200 (50rem) or, in the glass
+// theme, its wide sm:max-w-290 (72.5rem) minus 2rem of side padding.
+// The glass start mirrors --article-max-width in globals.css.
+export function articleWidthRem(siteTheme: SiteTheme) {
+  return siteTheme === "glass"
+    ? { initial: 50, limit: 70.5 }
+    : { initial: 42, limit: 50 }
 }
+
+export const toolbarButton =
+  "flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 p-2 text-gray-600 hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+
+const interactiveSurface =
+  "rounded-xl border-gray-300 transition-all duration-300 ease-in-out hover:bg-violet-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
+
+export const containerOutline = `border px-4 pt-3 pb-3.5 ${interactiveSurface}`
+
+export const cardDecoration = `border-2 px-6 pt-3 pb-3.5 shadow-md hover:shadow-xl ${interactiveSurface}`
 
 export type ArticleCategoryKey =
   | "baduk"
   | "software"
   | "other"
 
-// Every category `tags` belongs to, unlike articleCategoryColor's
-// exclusionary first-match — an article tagged "baduk", "software",
-// and "others" all at once belongs to all three. An article matching
-// none of them still falls back to "other".
-export function articleCategories(tags: string[]): {
-  key: ArticleCategoryKey
-  color: string
-}[] {
-  const categories: {
-    key: ArticleCategoryKey
-    color: string
-  }[] = []
-  if (tags.includes("baduk"))
-    categories.push({
-      key: "baduk",
-      color: badukCategoryColor,
-    })
-  if (tags.includes("software"))
-    categories.push({
-      key: "software",
-      color: softwareCategoryColor,
-    })
+export const articleCategoryColors: Record<
+  ArticleCategoryKey,
+  string
+> = {
+  baduk: "oklch(79.5% 0.184 86.047)",
+  software: "oklch(66.6% 0.179 58.318)",
+  other: "var(--article-category-other)",
+}
+
+// Every category `tags` belongs to — an article tagged "baduk",
+// "software", and "others" all at once belongs to all three. An
+// article matching none of them falls back to "other".
+export function articleCategories(
+  tags: string[],
+): ArticleCategoryKey[] {
+  const categories: ArticleCategoryKey[] = []
+  if (tags.includes("baduk")) categories.push("baduk")
+  if (tags.includes("software")) categories.push("software")
   if (tags.includes("others") || tags.includes("other"))
-    categories.push({
-      key: "other",
-      color: otherCategoryColor,
-    })
-  return categories.length > 0
-    ? categories
-    : [{ key: "other", color: otherCategoryColor }]
+    categories.push("other")
+  return categories.length > 0 ? categories : ["other"]
 }
 
 // ---------------------------------------------------------

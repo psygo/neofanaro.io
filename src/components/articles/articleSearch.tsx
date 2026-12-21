@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react"
 
+import { toolbarButton } from "@styles"
+
 import { useLang } from "@hooks/useLang"
 
 type ArticleSearchProps = {
@@ -65,7 +67,7 @@ export function ArticleSearch({
               : "Close"
             : label
         }
-        className={`${controlClassName} flex cursor-pointer items-center justify-center p-2 hover:bg-gray-100 dark:hover:bg-slate-700`}
+        className={`${toolbarButton} cursor-pointer`}
       >
         <svg
           className="size-4"

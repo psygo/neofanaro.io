@@ -8,7 +8,7 @@ import { ArticleWithVotes } from "@types"
 
 import { useLang } from "@hooks/useLang"
 
-import { articleCategoryColor } from "@styles"
+import { articleCategoryColors } from "@styles"
 
 import { ArticleCard } from "@components/articles/articleCard"
 import { CategoryDot } from "@components/articles/articleTitleSection"
@@ -65,19 +65,19 @@ function PopularArticlesCategories({
       <PopularArticlesCategory
         title="Baduk"
         tag="baduk"
-        color={articleCategoryColor(["baduk"])}
+        color={articleCategoryColors.baduk}
         posts={articles.baduk}
       />
       <PopularArticlesCategory
         title="Software"
         tag="software"
-        color={articleCategoryColor(["software"])}
+        color={articleCategoryColors.software}
         posts={articles.software}
       />
       <PopularArticlesCategory
         title={lang === "pt" ? "Outros" : "Others"}
         tag="others"
-        color={articleCategoryColor([])}
+        color={articleCategoryColors.other}
         posts={articles.other}
       />
     </>

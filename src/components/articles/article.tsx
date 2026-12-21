@@ -10,11 +10,7 @@ import { ArticleWithComments } from "@types"
 
 import { useLang } from "@hooks"
 
-import {
-  glassArticleWidthRem,
-  glassMainMaxWidthRem,
-  mainMaxWidthRem,
-} from "@styles"
+import { articleWidthRem } from "@styles"
 
 import { localizedText } from "@utils"
 
@@ -41,14 +37,13 @@ type ArticleProps = {
 
 // An article's own default width outside the glass theme, which
 // fills its column — the slider below lets it stretch up to that.
-const DEFAULT_MAX_WIDTH_REM = 42
-
 export function Article({
   article,
   children,
 }: ArticleProps) {
   const lang = useLang()
   const { siteTheme } = useSiteTheme()
+  const widthRem = articleWidthRem(siteTheme)
   const [maxWidth, setMaxWidth] = useState<number | null>(
     null,
   )
@@ -113,17 +108,8 @@ export function Article({
             )}
           </ArticleTitle>
           <ArticleWidthSlider
-            maxWidth={
-              maxWidth ??
-              (siteTheme === "glass"
-                ? glassArticleWidthRem
-                : DEFAULT_MAX_WIDTH_REM)
-            }
-            limit={
-              siteTheme === "glass"
-                ? glassMainMaxWidthRem
-                : mainMaxWidthRem
-            }
+            maxWidth={maxWidth ?? widthRem.initial}
+            limit={widthRem.limit}
             setMaxWidth={setMaxWidth}
             setIsDragging={setIsDragging}
           />

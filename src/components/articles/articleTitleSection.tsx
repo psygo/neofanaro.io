@@ -1,6 +1,9 @@
 import { useRouter } from "next/navigation"
 
-import { articleCategories } from "@styles"
+import {
+  articleCategories,
+  articleCategoryColors,
+} from "@styles"
 
 import { ArticleSeries, WithReactChildren } from "@types"
 
@@ -164,12 +167,12 @@ export function ArticleCategories({
 
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-1">
-      {articleCategories(tags).map(({ key, color }) => (
+      {articleCategories(tags).map((key) => (
         <span
           key={key}
           className="glass:text-(--glass-label) flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-300"
         >
-          <CategoryDot color={color} />
+          <CategoryDot color={articleCategoryColors[key]} />
           {categoryLabels[key][lang === "pt" ? "pt" : "en"]}
         </span>
       ))}

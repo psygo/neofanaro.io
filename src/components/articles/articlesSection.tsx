@@ -9,10 +9,7 @@ import {
 
 import { get_articles } from "@actions"
 
-import {
-  glassMainMaxWidthRem,
-  mainMaxWidthRem,
-} from "@styles"
+import { articleWidthRem, toolbarButton } from "@styles"
 
 import { OrderBy, SortDirection } from "@types"
 
@@ -60,10 +57,7 @@ export function ArticlesSection() {
   const [maxWidth, setMaxWidth] = useState<number | null>(
     null,
   )
-  const widthLimit =
-    siteTheme === "glass"
-      ? glassMainMaxWidthRem
-      : mainMaxWidthRem
+  const widthLimit = articleWidthRem(siteTheme).limit
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -213,7 +207,7 @@ export function ArticlesSection() {
             type="button"
             onClick={() => setFiltersOpen(true)}
             title={lang === "pt" ? "Filtros" : "Filters"}
-            className="flex cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-gray-50 p-2 text-gray-600 hover:bg-gray-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className={`${toolbarButton} cursor-pointer`}
           >
             <svg
               className="size-4"
@@ -230,6 +224,8 @@ export function ArticlesSection() {
           <ArticleWidthSlider
             maxWidth={maxWidth ?? widthLimit}
             limit={widthLimit}
+            className={`${toolbarButton} not-prose hidden cursor-ew-resize select-none sm:flex`}
+            iconSize={16}
             setMaxWidth={setMaxWidth}
           />
         </div>
