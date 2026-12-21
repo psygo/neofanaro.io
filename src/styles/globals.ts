@@ -109,10 +109,10 @@ export const garamondFontStack =
 export const mainMaxWidthRem = 50
 
 export const containerOutline =
-  "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-gray-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
+  "rounded-xl border border-gray-300 px-4 pt-3 pb-3.5 transition-all duration-300 ease-in-out hover:bg-violet-100 hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
 
 export const cardDecoration =
-  "rounded-xl border-2 border-gray-300 px-6 pt-3 pb-3.5 shadow-md transition-all duration-300 ease-in-out hover:bg-gray-100 hover:shadow-xl hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
+  "rounded-xl border-2 border-gray-300 px-6 pt-3 pb-3.5 shadow-md transition-all duration-300 ease-in-out hover:bg-violet-100 hover:shadow-xl hover:duration-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-violet-950/50 glass:glass-surface glass:rounded-[22px] glass:hover:bg-(--glass-surface-hover)"
 
 const badukCategoryColor = "oklch(79.5% 0.184 86.047)"
 const softwareCategoryColor = "oklch(66.6% 0.179 58.318)"

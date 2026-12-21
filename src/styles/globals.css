@@ -414,9 +414,13 @@ html.theme-glass {
 .theme-glass .article-card:hover {
   background-color: color-mix(
     in srgb,
-    var(--glass-surface-hover) 90%,
+    #8b5cf6 var(--article-card-hover-purple, 16%),
     transparent
   );
+}
+
+.theme-glass:not(.dark) .article-card:hover {
+  --article-card-hover-purple: 13%;
 }
 
 /* Nav hover paints the same color as the active-page pill. Once a
