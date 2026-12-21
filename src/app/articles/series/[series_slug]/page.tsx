@@ -14,7 +14,7 @@ export default async function Series({ params }: Props) {
   const series = await get_series_with_articles(series_slug)
 
   return (
-    <Main wide>
+    <Main>
       <CpiSuspense>
         {series ? <SeriesPage series={series} /> : <></>}
       </CpiSuspense>
