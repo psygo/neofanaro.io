@@ -28,7 +28,7 @@ export default async function Articles({
   )
 
   return (
-    <Main>
+    <Main wide>
       <CpiSuspense>
         <ArticlesProvider initialArticles={articles || []}>
           <ArticlesSection />
