@@ -5,7 +5,10 @@ import { cardDecoration } from "@styles"
 import { ArticleWithVotes, WithReactChildren } from "@types"
 
 import { useLang } from "@hooks/useLang"
-import { localizedText } from "@utils"
+import {
+  localizedText,
+  withTerminalPunctuation,
+} from "@utils"
 
 // import { CountryFlag } from "@components/common/countryFlag"
 
@@ -66,10 +69,12 @@ export function ArticleCard({ post }: ArticleCardProps) {
               />
             </div>
             <ArticleDescription>
-              {localizedText(
-                post.descriptionEn,
-                post.descriptionPt,
-                lang,
+              {withTerminalPunctuation(
+                localizedText(
+                  post.descriptionEn,
+                  post.descriptionPt,
+                  lang,
+                ),
               )}
             </ArticleDescription>
           </div>
