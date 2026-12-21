@@ -2,20 +2,12 @@
 
 ## Priorities
 
-- Change the main website's OG preview image. And the one on the Github page.
-
-- Add a mention to Tianyuan with the info from Travis (All Things Go)
-- Ethical Dan Series
-- Edits for the Eye Surgery article:
-  - Cirurgia de cataratas tem um problema parecido, segundo Haruo Kitano. A diferença é que troca-se a lente, ao invés de redesenhá-la.
-
+- How long the article read takes (on the article card and page)
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.
 - Timeline for my career.
   - I could even use what I developed for Wikipedia.
 - Referenced articles on each post, as an additional programmatic section at the end of each post.
-- Create RSS Feed for the website
-- Email newsletter
 
 ## Bugs
 
@@ -23,6 +15,7 @@
 
 ## Go
 
+- Ethical Dan Series
 - Arrogance vs Confidence
   - Zlatan
 - The Next Level: Hidden Sente
@@ -47,7 +40,6 @@
 
 ### Edits
 
-- Add a mention to the next shapes in the series, such as the [_scorpion_](https://senseis.xmp.net/?ScorpionShape) and.
 - Some other Mammoth's Jump examples, maybe keep it for a follow-up article (add a section to those articles with the series catalog):
   - [From a game against Ariel (move 66)](https://online-go.com/game/91113672)
   - [Two examples from one of Go Games Series videos](https://youtu.be/dM-riBSFGKI?t=113)
@@ -77,22 +69,15 @@
 
 ## Features
 
-- How long the article read takes (on the article card and page)
-- Dark Theme
 - CV download button
 - Add a React Three Fiber animation for my website.
 - Add the Petroleo theme.
 - Progress bar for articles.
   - Notion's section progress bar seems pretty elegant and minimal.
 - Footnotes for articles
-- Create features around article series
 
 ## Code and CI Improvements
 
 ### Code
 
 - Use the Fontawesome package instead of pasting SVGs
-
-### CI
-
-- Create a staging/branching environment for the project.
