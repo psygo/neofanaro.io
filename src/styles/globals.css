@@ -420,8 +420,13 @@ html.theme-glass {
   animation: glass-holo-drift 9s linear infinite;
 }
 
-.theme-glass .glass-nav {
+.theme-glass .glass-nav,
+.theme-glass footer {
   transition: opacity 1.6s ease;
+}
+
+.theme-glass.hero-intro footer {
+  opacity: 0;
 }
 
 .theme-glass.hero-intro .glass-nav {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { cookies } from "next/headers"
-import Script from "next/script"
 
 import "@utils"
 
@@ -67,9 +66,7 @@ export default async function RootLayout({
     >
       <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
         <GlassBackdrop />
-        <Script
-          id="home-intro-preload"
-          strategy="beforeInteractive"
+        <script
           dangerouslySetInnerHTML={{
             __html: homeIntroPreloadScript,
           }}
