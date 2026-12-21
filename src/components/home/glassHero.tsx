@@ -1,6 +1,10 @@
 "use client"
 
-import { useEffect, type CSSProperties } from "react"
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+} from "react"
 
 import { useLang } from "@hooks/useLang"
 
@@ -9,12 +13,25 @@ import { LangLink } from "@components/common/langLink"
 import { GlassTradingCard } from "./glassTradingCard"
 
 const NAV_REVEAL_DELAY_MS = 3000
+const INTRO_MS = 5400
+
+let introPlayed = false
 
 // The glass theme's home page hero. The default theme keeps
 // <PresentationSection>; each hides under the other's theme.
 export function GlassHero() {
   const lang = useLang()
   const pt = lang === "pt"
+  const [introDone, setIntroDone] = useState(introPlayed)
+  const dropIn = introDone ? "" : "glass-drop-in"
+
+  useEffect(() => {
+    const finish = setTimeout(() => {
+      introPlayed = true
+      setIntroDone(true)
+    }, INTRO_MS)
+    return () => clearTimeout(finish)
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -32,13 +49,15 @@ export function GlassHero() {
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-7rem)] flex-wrap content-center items-center gap-14">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6 max-[919px]:items-center max-[919px]:text-center">
-        <h1 className="glass-drop-in text-5xl leading-none font-bold tracking-[-.03em] sm:text-7xl">
+        <h1
+          className={`${dropIn} text-5xl leading-none font-bold tracking-[-.03em] sm:text-7xl`}
+        >
           <span className="glass-holo-text">
             Philippe Fanaro
           </span>
         </h1>
         <p
-          className="glass-drop-in max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl"
+          className={`${dropIn} max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl`}
           style={{ "--delay": "2.4s" } as CSSProperties}
         >
           {pt
@@ -46,7 +65,7 @@ export function GlassHero() {
             : "I build full-stack products and teach the game of Go. This is where I share my work and useful writing on those two quite distinct fields."}
         </p>
         <div
-          className="glass-drop-in flex flex-wrap gap-3 max-[919px]:justify-center"
+          className={`${dropIn} flex flex-wrap gap-3 max-[919px]:justify-center`}
           style={{ "--delay": "1.4s" } as CSSProperties}
         >
           <LangLink
