@@ -17,6 +17,11 @@ import {
   ArticleQuote,
   ArticleBlockQuote,
 } from "../articleContent"
+import { GoViewerBoard } from "../../goViewer/goViewerBoard"
+import { GoViewer } from "../../goViewer/goViewer"
+import { GoViewerPlayers } from "../../goViewer/goViewerPlayers"
+import { GoViewerControls } from "../../goViewer/goViewerControls"
+import { GoViewerLegend } from "../../goViewer/goViewerLegend"
 
 export function BestGamesOf2026({ article }: ArticleProps) {
   return (
@@ -49,6 +54,17 @@ export function BestGamesOf2026({ article }: ArticleProps) {
             <ArticleLink href="https://www.youtube.com/playlist?list=PLeL-TssJiolY">
               Philippe Fanaro &mdash; Go - Pro Games
               Playlist
+            </ArticleLink>
+          </li>
+          <li>
+            <ArticleLink href="https://www.youtube.com/playlist?list=PLaeM8oicpwJo">
+              Philippe Fanaro &mdash; Go - AI vs Human
+              Playlist
+            </ArticleLink>
+          </li>
+          <li>
+            <ArticleLink href="https://www.youtube.com/playlist?list=PLdJ5Llv4K60Q">
+              Philippe Fanaro &mdash; Go - AI Playlist
             </ArticleLink>
           </li>
         </ArticleUnorderedList>
@@ -287,11 +303,94 @@ export function BestGamesOf2026({ article }: ArticleProps) {
         </ArticleSubSection>
       </ArticleSection>
       <ArticleSection>
-        <ArticleSectionTitle>Outro</ArticleSectionTitle>
+        <ArticleSectionTitle>
+          Outro &mdash; AlphaGo GreenSpot and Shin Jinseo 9p
+          vs KataGo
+        </ArticleSectionTitle>
         <ArticleParagraph>
           Any other epic games from 2026 I didn&apos;t
           cover? Let me know in the comments!
         </ArticleParagraph>
+        <ArticleParagraph>
+          But before we end this article, I couldn&apos;t
+          get away without mentioning the &quot;Shin Jinseo
+          9p vs KataGo on a 2-Stone Handicap&quot; match
+          this year. That was done to commemorate 10 years
+          since the historical &quot;Lee Sedol 9p vs{" "}
+          <ArticleLink href="https://senseis.xmp.net/?AlphaGo">
+            AlphaGo
+          </ArticleLink>
+          &quot; match, which, as we all know, changed Go
+          forever, and ushered in a new era for AI not only
+          for this more-than-2,000 years old game, but for
+          the whole world.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          Initially, the event was supposed to be Shin
+          Jinseo 9p vs AlphaGo, but we had to be content
+          with a lower profile set of games between a newer,
+          much improved &mdash; at least 1 stone stronger
+          than KataGo &mdash; version of AlphaGo &mdash;
+          codenamed &quot;AlphaGo GreenSpot (
+          <ArticleLink href="https://online-go.com/player/2002470/">
+            cGreenSpot
+          </ArticleLink>
+          ). It played a set of 7 more or less quick games
+          against anonymous Korean pros online, at absurd
+          handicaps, ranging from 6 to 3 stones. And then
+          proceeded to simply disappear, leaving everyone
+          speechless, confused and disappointed.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          So much so that I believe the Korea Baduk
+          Association (KBA) decided to organize their own
+          version of the event, versus KataGo.
+          Unfortunately, even though KataGo had broken
+          through in the preceding months to become the best
+          AI for the first time, it did&apos;t seem to be
+          tailored for handicap play, its moves being way
+          too proper, for the most part.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          Spoiler alert, but Shin Jinseo 9p managed to win
+          the match 2-1, after losing a work of art of a
+          game for the series&apos; opener. And that
+          included a very unexpected third move, a 3-space,
+          high approach:
+        </ArticleParagraph>
+        <GoViewer sgf="/articles/best-games-of-2026/sjs_vs_katago_1.sgf">
+          <GoViewerBoard
+            startAt="end"
+            interactive={true}
+            showMoveNumbers
+            showCapturedStones
+          />
+          <GoViewerPlayers
+            playerBlack="Shin Jinseo 9p"
+            playerWhite="KataGo"
+          />
+          <GoViewerControls />
+          <GoViewerLegend>
+            KataGo&apos;s very unexpected 3-space high
+            approach to the top-right corner.
+          </GoViewerLegend>
+        </GoViewer>
+        <ArticleParagraph>
+          <ArticleLink href="https://www.youtube.com/@JianqiuChen">
+            Go Game Series
+          </ArticleLink>{" "}
+          covered all the games for that match, check his
+          commentary out:
+        </ArticleParagraph>
+        <ArticleYouTubeIframe
+          src="https://www.youtube.com/embed/9R3htMM33dc"
+          title="Go Game Series - The Painting of God [Katago VS Shin Jinseo Game 1] Full English Commentary"
+        />
+        <ArticleAiSenseiIframe
+          src="https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/HMYKPoPsZ4Y4Fbu1BC62"
+          title="Shin Jinseo 9p vs KataGo &mdash; Game 1"
+          move={84}
+        />
       </ArticleSection>
     </Article>
   )
