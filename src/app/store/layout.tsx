@@ -28,8 +28,10 @@ export default async function StoreLayout({
         signedIn={!!player}
         isModerator={!!player?.moderator}
       >
-        <StoreHeader />
-        {children}
+        <div className="flex flex-col gap-12">
+          <StoreHeader />
+          {children}
+        </div>
       </StoreProvider>
     </Main>
   )
