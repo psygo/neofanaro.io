@@ -97,7 +97,7 @@ export function Nav({ player }: NavProps) {
       onClick={handleClick}
       onMouseLeave={() => setClickedFrom(null)}
       data-navigating={navigating || undefined}
-      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:max-sm:[--nav-icon-size:calc(var(--nav-slot-size)*0.62)] glass:[--nav-count:var(--nav-count-small)] glass:sm:[--nav-count:var(--nav-count-wide)] glass:[--nav-slot-size:min(40px,calc((100vw_-_47px_-_(var(--nav-count)_-_1)*3px)/(var(--nav-count)*1.4)))] glass:[--nav-item-width:calc(var(--nav-slot-size)*1.4)] glass:[--nav-padding-y:4px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="glass-nav glass:glass-surface glass:[--nav-padding-x:6px] glass:[--nav-gap:3px] glass:lg:[--nav-gap:6px] glass:max-sm:[--nav-icon-size:calc(var(--nav-item-width)-2*round(nearest,calc((var(--nav-item-width)-var(--nav-slot-size)*0.62)/2),1px))] glass:[--nav-count:var(--nav-count-small)] glass:sm:[--nav-count:var(--nav-count-wide)] glass:[--nav-slot-size:min(40px,calc((100vw_-_47px_-_(var(--nav-count)_-_1)*3px)/(var(--nav-count)*1.4)))] glass:[--nav-item-width:round(nearest,calc(var(--nav-slot-size)*1.4),1px)] glass:[--nav-padding-y:4px] glass:ring-0 mx-auto rounded-full bg-slate-100 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
       style={
         {
           "--nav-count-small": player?.moderator ? 7 : 6,
