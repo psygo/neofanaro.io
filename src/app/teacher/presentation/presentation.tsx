@@ -326,7 +326,7 @@ function GlassPriceCard({
         {price.glassLabel[lang]}
       </span>
       <span
-        className="text-[min(1.875rem,21cqw)] font-bold whitespace-nowrap text-(--glass-head) sm:text-[min(40px,21cqw)]"
+        className="text-[min(1.875rem,28cqw)] font-bold whitespace-nowrap text-(--glass-head) sm:text-[min(40px,28cqw)]"
         style={{ fontFamily: "var(--font-space-grotesk)" }}
       >
         {price.price[lang]}
