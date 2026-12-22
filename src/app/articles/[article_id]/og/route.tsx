@@ -4,6 +4,8 @@ import { get_article } from "@actions"
 
 const WIDTH = 1200
 const HEIGHT = 630
+const CACHE_CONTROL =
+  "public, s-maxage=86400, stale-while-revalidate=604800"
 
 async function thumbnailDataUrl(
   origin: string,
@@ -130,6 +132,10 @@ export async function GET(
         </div>
       </div>
     </div>,
-    { width: WIDTH, height: HEIGHT },
+    {
+      width: WIDTH,
+      height: HEIGHT,
+      headers: { "cache-control": CACHE_CONTROL },
+    },
   )
 }
