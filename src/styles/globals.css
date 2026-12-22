@@ -425,6 +425,7 @@ html.theme-glass {
   transition: opacity 1.6s ease;
 }
 
+.theme-glass.hero-intro .home-skeleton,
 .theme-glass.hero-intro footer {
   opacity: 0;
 }

@@ -1,10 +1,10 @@
 import { NotFoundMessage } from "@components/not-found/notFoundMessage"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 
 export default function NotFound() {
   return (
-    <CpiSuspense>
+    <SkeletonSuspense>
       <NotFoundMessage />
-    </CpiSuspense>
+    </SkeletonSuspense>
   )
 }

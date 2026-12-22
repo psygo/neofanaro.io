@@ -20,7 +20,8 @@ import { useLang } from "@hooks/useLang"
 
 import { LangLink } from "./langLink"
 import { NavMenu } from "./navMenu"
-import { CpiSuspense } from "./cpiSuspense"
+import { Skeleton } from "./skeleton"
+import { SkeletonSuspense } from "./skeletonSuspense"
 import { ThemeToggle } from "./themeToggle"
 
 type NavProps = {
@@ -130,9 +131,11 @@ export function Nav({ player }: NavProps) {
         <StoreLogo />
         {player?.moderator && <AnalyticsLogo />}
         <div className="contents max-sm:hidden">
-          <CpiSuspense>
+          <SkeletonSuspense
+            fallback={<Skeleton className="size-9" />}
+          >
             <LanguageIcon />
-          </CpiSuspense>
+          </SkeletonSuspense>
           <ThemeToggle />
           <UserIcon player={player} />
         </div>

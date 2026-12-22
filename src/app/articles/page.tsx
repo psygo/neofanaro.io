@@ -4,7 +4,7 @@ import { ArticlesProvider } from "@providers"
 
 import { Main } from "@components/common/main"
 import { ArticlesSection } from "@components/articles/articlesSection"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 
 type Props = {
   searchParams: Promise<{ draft?: string; lang?: string }>
@@ -29,11 +29,11 @@ export default async function Articles({
 
   return (
     <Main wide>
-      <CpiSuspense>
+      <SkeletonSuspense>
         <ArticlesProvider initialArticles={articles || []}>
           <ArticlesSection />
         </ArticlesProvider>
-      </CpiSuspense>
+      </SkeletonSuspense>
     </Main>
   )
 }

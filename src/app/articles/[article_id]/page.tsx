@@ -4,7 +4,7 @@ import { generateArticleMetadataHelper } from "@server"
 import { get_article_with_comments } from "@actions"
 
 import { Main } from "@components/common/main"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 import { loadArticleComponent } from "@components/articles/entries/registry"
 
 type ArticlePageProps = {
@@ -36,13 +36,13 @@ export default async function ArticlePage({
 
   return (
     <Main wide>
-      <CpiSuspense>
+      <SkeletonSuspense>
         {article && ArticleComponent ? (
           <ArticleComponent article={article} />
         ) : (
           <></>
         )}
-      </CpiSuspense>
+      </SkeletonSuspense>
     </Main>
   )
 }

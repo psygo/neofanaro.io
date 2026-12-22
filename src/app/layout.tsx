@@ -31,7 +31,7 @@ import { Nav } from "@components/common/nav"
 import { Footer } from "@components/common/footer"
 import { GlassBackdrop } from "@components/glass/glassBackdrop"
 import { CommandPalette } from "@components/common/commandPalette"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 import { HtmlLangSync } from "@components/common/htmlLangSync"
 import { PageViewTracker } from "@components/common/pageViewTracker"
 import { ThemeProvider } from "@components/common/themeProvider"
@@ -75,10 +75,10 @@ export default async function RootLayout({
           <SiteThemeProvider
             initialSiteTheme={initialSiteTheme}
           >
-            <CpiSuspense>
+            <SkeletonSuspense fallback={null}>
               <HtmlLangSync />
               <CommandPalette />
-            </CpiSuspense>
+            </SkeletonSuspense>
             <PageViewTracker />
             <GoViewerPreferencesProvider
               preferences={
@@ -92,11 +92,11 @@ export default async function RootLayout({
                   : undefined
               }
             >
-              <CpiSuspense>
+              <SkeletonSuspense>
                 <Nav player={player} />
                 {children}
                 <Footer />
-              </CpiSuspense>
+              </SkeletonSuspense>
             </GoViewerPreferencesProvider>
           </SiteThemeProvider>
         </ThemeProvider>

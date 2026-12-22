@@ -15,7 +15,7 @@ import {
   FanaroLinkedIn,
   GithubLogo,
 } from "@components/common/footer"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 import {
   GlassSectionHeader,
   GlassSectionLink,
@@ -50,7 +50,7 @@ export function SoftwareWorkSection({
           <SoftwareStackLogos />
         </div>
         <div className="flex w-full flex-col gap-4">
-          <CpiSuspense>
+          <SkeletonSuspense>
             <Gia />
             <WikipediaTimeline />
             <Aquarifolio />
@@ -68,13 +68,13 @@ export function SoftwareWorkSection({
               stars={stars}
             />
             <Lang101 />
-          </CpiSuspense>
+          </SkeletonSuspense>
         </div>
         <SoftwareCvButtons />
       </section>
-      <CpiSuspense>
+      <SkeletonSuspense>
         <GlassProjectsSection stars={stars} index={index} />
-      </CpiSuspense>
+      </SkeletonSuspense>
     </>
   )
 }

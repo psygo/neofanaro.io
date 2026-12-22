@@ -1,7 +1,7 @@
 import { WithReactChildren } from "@types"
 
 import { Main } from "@components/common/main"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 
 import { TeacherTabs } from "./teacherTabs"
 
@@ -10,10 +10,10 @@ export default function TeacherLayout({
 }: WithReactChildren) {
   return (
     <Main wide>
-      <CpiSuspense>
+      <SkeletonSuspense>
         <TeacherTabs />
         {children}
-      </CpiSuspense>
+      </SkeletonSuspense>
     </Main>
   )
 }

@@ -1,7 +1,7 @@
 import { get_series_with_articles } from "@actions"
 
 import { Main } from "@components/common/main"
-import { CpiSuspense } from "@components/common/cpiSuspense"
+import { SkeletonSuspense } from "@components/common/skeletonSuspense"
 import { SeriesPage } from "@components/articles/seriesPage"
 
 type Props = {
@@ -15,9 +15,9 @@ export default async function Series({ params }: Props) {
 
   return (
     <Main wide>
-      <CpiSuspense>
+      <SkeletonSuspense>
         {series ? <SeriesPage series={series} /> : <></>}
-      </CpiSuspense>
+      </SkeletonSuspense>
     </Main>
   )
 }

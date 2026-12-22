@@ -9,6 +9,7 @@ import { Main } from "@components/common/main"
 import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
 import { GlassHero } from "@components/home/glassHero"
+import { HomeSkeleton } from "@components/home/homeSkeleton"
 
 import { GoProfPresentationSection } from "./teacher/presentation/presentation"
 import { SoftwareWorkSection } from "./software/software"
@@ -38,7 +39,7 @@ async function HomeSections() {
 export default function Home() {
   return (
     <Main wide>
-      <Suspense fallback={null}>
+      <Suspense fallback={<HomeSkeleton />}>
         <PresentationSection />
         <GlassHero />
         <HomeSections />
