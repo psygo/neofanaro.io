@@ -40,7 +40,7 @@ export function TeacherTabs() {
           setClickedFrom(pathname)
       }}
       onMouseLeave={() => setClickedFrom(null)}
-      className="relative mx-auto flex w-50 gap-2 rounded-full bg-slate-100 p-1.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+      className="glass:glass-surface glass:ring-0 relative mx-auto flex w-50 gap-2 rounded-full bg-slate-100 p-1.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
     >
       <div
         className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-0.625rem)] rounded-full bg-slate-950/5 transition-transform delay-150 duration-300 ease-out dark:bg-white/10"

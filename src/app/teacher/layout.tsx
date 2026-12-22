@@ -11,7 +11,7 @@ export default function TeacherLayout({
   return (
     <Main wide>
       <SkeletonSuspense>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-6">
           <TeacherTabs />
           {children}
         </div>
