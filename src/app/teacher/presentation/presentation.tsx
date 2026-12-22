@@ -320,13 +320,13 @@ function GlassPriceCard({
   return (
     <LangLink
       href={price.href}
-      className="glass-surface glass-card flex flex-col gap-2.5 rounded-[22px] p-5.5"
+      className="glass-surface glass-card @container flex flex-col gap-2.5 rounded-[22px] p-5.5"
     >
       <span className="text-sm text-(--glass-label)">
         {price.glassLabel[lang]}
       </span>
       <span
-        className="text-3xl font-bold text-(--glass-head) sm:text-[40px]"
+        className="text-[min(1.875rem,21cqw)] font-bold whitespace-nowrap text-(--glass-head) sm:text-[min(40px,21cqw)]"
         style={{ fontFamily: "var(--font-space-grotesk)" }}
       >
         {price.price[lang]}
