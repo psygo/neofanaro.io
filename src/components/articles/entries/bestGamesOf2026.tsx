@@ -300,6 +300,32 @@ export function BestGamesOf2026({ article }: ArticleProps) {
             title="Baduk TV - Li Qincheng 9p vs Byun Sangil 9p - Samsung Cup - Final - Game 3"
             move={84}
           />
+          <ArticleParagraph>
+            After the Samsung Cup debacle, Li Qincheng 9p
+            continued to perform well, while still playing
+            extremely quickly, which goes to show how
+            mentally strong he is.
+          </ArticleParagraph>
+          <ArticleParagraph>
+            So far, he managed to get to the 2026-2027
+            Chunlan Cup final against Shin Jinseo 9p, and is
+            going deep in the 2026-2027 World Kiseonjeon
+            &mdash; the Korean name for World Kisei. That
+            last run even included a win against Park
+            Junghwan 9p, the tournament&apos;s defending
+            champion, in which he left his opponent so
+            flustered and awed that he didn&apos;t resign
+            and choose to count an 18-point loss.
+          </ArticleParagraph>
+          <ArticleYouTubeIframe
+            src="https://www.youtube.com/embed/mehSPjYkNeY"
+            title="Lee Hyunwook - Li Qincheng 9p vs Park Junghwan 9p - World Kiseonjeon 2026-2027 - Round of 16"
+          />
+          <ArticleAiSenseiIframe
+            src="https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/f61453b2-47cf-4e6f-adda-12faaa1d64c3"
+            title="Li Qincheng 9p vs Park Junghwan 9p - World Kiseonjeon 2026-2027 - Round of 16"
+            move={84}
+          />
         </ArticleSubSection>
       </ArticleSection>
       <ArticleSection>
@@ -354,7 +380,7 @@ export function BestGamesOf2026({ article }: ArticleProps) {
         <ArticleParagraph>
           Spoiler alert, but Shin Jinseo 9p managed to win
           the match 2-1, after losing a work of art of a
-          game for the series&apos; opener. And that
+          game for the series&apos;s opener. And that
           included a very unexpected third move, a 3-space,
           high approach:
         </ArticleParagraph>
