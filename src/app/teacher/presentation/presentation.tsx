@@ -296,7 +296,7 @@ function GlassGoProfPresentation({
           </ul>
           <GoTeacherLinks className="mt-1" />
         </div>
-        <div className="grid flex-[1_1_320px] grid-cols-1 content-center gap-3.5 @min-[372px]:grid-cols-2">
+        <div className="grid flex-[1_1_320px] grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] content-center gap-3.5">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
           <CourseVideo
@@ -320,13 +320,13 @@ function GlassPriceCard({
   return (
     <LangLink
       href={price.href}
-      className="glass-surface glass-card @container flex flex-col gap-2.5 rounded-[22px] p-5.5"
+      className="glass-surface glass-card flex flex-col gap-2.5 rounded-[22px] p-5.5"
     >
       <span className="text-sm text-(--glass-label)">
         {price.glassLabel[lang]}
       </span>
       <span
-        className="text-[min(1.875rem,21cqw)] font-bold whitespace-nowrap text-(--glass-head) sm:text-[min(40px,21cqw)]"
+        className="text-3xl font-bold whitespace-nowrap text-(--glass-head) sm:text-[40px]"
         style={{ fontFamily: "var(--font-space-grotesk)" }}
       >
         {price.price[lang]}
