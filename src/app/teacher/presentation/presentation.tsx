@@ -296,7 +296,7 @@ function GlassGoProfPresentation({
           </ul>
           <GoTeacherLinks className="mt-1" />
         </div>
-        <div className="grid flex-[1_1_320px] grid-cols-1 content-center gap-3.5 @min-[372px]:grid-cols-2">
+        <div className="grid flex-[1_1_320px] grid-cols-2 content-center gap-3.5">
           <GlassPriceCard price={lessonPrices.single} />
           <GlassPriceCard price={lessonPrices.pack} />
           <CourseVideo
@@ -322,7 +322,7 @@ function GlassPriceCard({
       href={price.href}
       className="glass-surface glass-card @container flex flex-col gap-2.5 rounded-[22px] p-5.5"
     >
-      <span className="text-sm text-(--glass-label)">
+      <span className="text-[min(0.875rem,14cqw)] whitespace-nowrap text-(--glass-label)">
         {price.glassLabel[lang]}
       </span>
       <span
