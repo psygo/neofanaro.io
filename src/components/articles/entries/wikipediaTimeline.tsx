@@ -226,6 +226,77 @@ export function WikipediaTimeline({
       </ArticleSection>
       <ArticleSection>
         <ArticleSectionTitle>
+          December 2026 Update
+        </ArticleSectionTitle>
+        <ArticleParagraph>
+          I was expecting some sort of petty and
+          bureaucratic Wikipedian to complain about my
+          timeline edits. But I didn&apos;t anticipate it
+          would be a system administrator claiming it was
+          inappropriate for Wikipedia because it complicates
+          editing the articles. Out of all excuses, this is
+          really one of the silliest, since my timeline
+          syntax isn&apos;t that hard, and 99.99% of
+          Wikipedia use is about reading articles, not
+          editing them.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          On this{" "}
+          <ArticleLink href="https://en.wikipedia.org/wiki/User_talk:Fanaro009#Timeline_components_-_Inappropriate_for_Wikipedia">
+            Timeline components - Inappropriate for
+            Wikipedia
+          </ArticleLink>{" "}
+          topic, user{" "}
+          <ArticleLink href="https://en.wikipedia.org/wiki/User:Izno">
+            Izno
+          </ArticleLink>{" "}
+          basically chose to ignore my counter-arguments in
+          a very childish way while accusing me of using
+          LLMs for my answers, despite anyone with half a
+          brain recognizing no LLMs talk they way I did.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          He started out by undoing what I had created for
+          the{" "}
+          <ArticleLink href="https://en.wikipedia.org/wiki/Timeline_of_first_images_of_Earth_from_space">
+            Timeline of first images of Earth from space
+          </ArticleLink>{" "}
+          article, but proceeded to simply delete the
+          contents of my{" "}
+          <ArticleLink href="https://en.wikipedia.org/w/index.php?title=Timeline_of_Go&redirect=no">
+            Timeline of Go
+          </ArticleLink>{" "}
+          article, claiming again that it was inappropriate
+          for Wikipedia, even though that page had new
+          content from Sensei&apos;s Library{" "}
+          <ArticleLink href="https://senseis.xmp.net/?GoHistory">
+            Go History
+          </ArticleLink>
+          . There are plenty of other timeline articles on
+          Wikipedia that do not use my component, and he
+          could have simply reformatted my content to a
+          table or bullet list, instead we end up with a
+          redirect to the{" "}
+          <ArticleLink href="https://en.wikipedia.org/w/index.php?title=History_of_Go&redirect=yes">
+            History of Go
+          </ArticleLink>{" "}
+          article.
+        </ArticleParagraph>
+        <ArticleParagraph>
+          If I tried to get into an edit war with him, I
+          would potentially be blocked, and he has all the
+          power, since he is a Wikipedia system
+          administrator. It sounds unprofessional and
+          juvenile that Wikipedia doesn&apos;t have a voting
+          system for changes after 25 years of existence.
+          Still we have to deal with users who unilaterally
+          impose themselves even when faced with no
+          complaints and only compliments from everyone
+          else, including other picky Wikipedians.
+        </ArticleParagraph>
+      </ArticleSection>
+      <ArticleSection>
+        <ArticleSectionTitle>
           References
         </ArticleSectionTitle>
         <ArticleUnorderedList>
