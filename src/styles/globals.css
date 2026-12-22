@@ -339,6 +339,19 @@ html.theme-glass {
   }
 }
 
+.theme-glass .scroll-reveal {
+  opacity: 0;
+  transform: translateY(64px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.theme-glass .scroll-reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
 .glass-drop-in {
   animation: glass-drop-in 3s cubic-bezier(0.2, 0.8, 0.2, 1)
     var(--delay, 0.1s) both;

@@ -10,6 +10,7 @@ import { PopularArticlesSection } from "@components/home/popularArticlesSection"
 import { PresentationSection } from "@components/home/presentationSection"
 import { GlassHero } from "@components/home/glassHero"
 import { HomeSkeleton } from "@components/home/homeSkeleton"
+import { ScrollReveal } from "@components/home/scrollReveal"
 
 import { GoProfPresentationSection } from "./teacher/presentation/presentation"
 import { SoftwareWorkSection } from "./software/software"
@@ -22,16 +23,22 @@ async function HomeSections() {
 
   return (
     <>
-      <SoftwareWorkSection
-        stars={softwareWorkStars}
-        index="01"
-      />
-      <GoProfPresentationSection index="02" />
+      <ScrollReveal>
+        <SoftwareWorkSection
+          stars={softwareWorkStars}
+          index="01"
+        />
+      </ScrollReveal>
+      <ScrollReveal>
+        <GoProfPresentationSection index="02" />
+      </ScrollReveal>
       {/* <ArticlesStatsHeader /> */}
-      <PopularArticlesSection
-        articles={popularArticles}
-        index="03"
-      />
+      <ScrollReveal>
+        <PopularArticlesSection
+          articles={popularArticles}
+          index="03"
+        />
+      </ScrollReveal>
     </>
   )
 }
