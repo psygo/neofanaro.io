@@ -326,16 +326,6 @@ html.theme-glass {
   }
 }
 
-@keyframes glass-card-intro {
-  0% {
-    transform: perspective(1100px) rotateY(-46deg)
-      rotateX(8deg);
-  }
-  100% {
-    transform: perspective(1100px) rotateY(0) rotateX(0);
-  }
-}
-
 @keyframes glass-drop-in {
   from {
     opacity: 0;
@@ -343,10 +333,9 @@ html.theme-glass {
   }
 }
 
-@keyframes glass-card-fan {
+@keyframes glass-card-fade-in {
   from {
     opacity: 0;
-    transform: translate(10vw, -70vh) rotate(18deg);
   }
 }
 
@@ -355,9 +344,8 @@ html.theme-glass {
     var(--delay, 0.1s) both;
 }
 
-.glass-card-fan {
-  animation: glass-card-fan 4.6s
-    cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+.glass-card-fade-in {
+  animation: glass-card-fade-in 3s ease 1.8s both;
 }
 
 .theme-glass {
@@ -447,15 +435,9 @@ html.theme-glass {
   }
 }
 
-.glass-card-intro {
-  animation:
-    glass-card-intro 5s cubic-bezier(0.16, 1, 0.3, 1) 1.8s
-      both,
-    glass-card-sway 9s ease-in-out 6.8s infinite;
-}
-
-.glass-card-resting {
-  animation: glass-card-sway 9s ease-in-out infinite;
+.glass-card-sway {
+  animation: glass-card-sway 9s ease-in-out
+    var(--sway-delay, 0s) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

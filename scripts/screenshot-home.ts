@@ -54,7 +54,7 @@ async function main() {
   await page.addStyleTag({
     content: `section[class*="glass:flex"] ~ * { visibility: hidden }
       section[class*="glass:flex"] { min-height: calc(${height}px - 7rem) !important }
-      .glass-card-intro { animation: none !important; transform: ${CARD_POSE} !important }`,
+      .glass-card-sway { animation: none !important; transform: ${CARD_POSE} !important }`,
   })
 
   const clip = await page.evaluate(
@@ -63,7 +63,7 @@ async function main() {
         .querySelector(".glass-nav")!
         .getBoundingClientRect()
       const card = document
-        .querySelector(".glass-card-fan")!
+        .querySelector(".glass-card-fade-in")!
         .getBoundingClientRect()
       const top = Math.max(0, nav.top - margin)
       return {

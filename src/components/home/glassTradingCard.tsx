@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent,
 } from "react"
 
@@ -138,7 +139,7 @@ export function GlassTradingCard({
 
   return (
     <div
-      className={`${skipIntro ? "" : "glass-card-fan"} mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96`}
+      className={`${skipIntro ? "" : "glass-card-fade-in"} mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96`}
     >
       <div
         className="glass-motion"
@@ -153,9 +154,14 @@ export function GlassTradingCard({
           onPointerUp={handleUp}
           onPointerCancel={handleUp}
           onPointerLeave={handleLeave}
-          className={`${skipIntro ? "glass-card-resting" : "glass-card-intro"} select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
+          className={`glass-card-sway select-none ${dragging ? "cursor-grabbing" : "cursor-pointer"}`}
           style={{
             perspective: 1100,
+            ...(skipIntro
+              ? {}
+              : ({
+                  "--sway-delay": "4.8s",
+                } as CSSProperties)),
             touchAction: "pan-y",
           }}
         >
