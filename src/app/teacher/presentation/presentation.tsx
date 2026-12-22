@@ -255,7 +255,7 @@ function GlassGoProfPresentation({
 
   return (
     <div className="glass:flex hidden flex-col gap-6">
-      <section className="glass-surface @container flex flex-wrap gap-12 rounded-[32px] p-7 sm:p-12">
+      <section className="glass-surface @container flex flex-wrap gap-x-12 gap-y-5.5 rounded-[32px] p-7 sm:p-12">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4.5">
           <GlassSectionHeader
             index={index}
