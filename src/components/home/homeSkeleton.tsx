@@ -1,7 +1,7 @@
 import {
   ContentSkeleton,
   Skeleton,
-} from "../common/skeleton"
+} from "@components/common/skeleton"
 
 function HeroSkeleton() {
   return (

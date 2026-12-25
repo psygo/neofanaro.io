@@ -8,10 +8,11 @@ import {
 
 import { useLang } from "@hooks/useLang"
 
+import { heroIntroClass } from "@utils"
+
 import { LangLink } from "@components/common/langLink"
 
 import { GlassTradingCard } from "./glassTradingCard"
-import { heroIntroClass } from "@utils"
 
 import {
   INTRO_MS,

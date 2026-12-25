@@ -35,8 +35,6 @@ type ArticleProps = {
   children: React.ReactNode
 }
 
-// An article's own default width outside the glass theme, which
-// fills its column — the slider below lets it stretch up to that.
 export function Article({
   article,
   children,

@@ -18,6 +18,7 @@ import {
   CardRow,
   type Foil,
 } from "./glassCardFaces"
+import { SWAY_DELAY_MS } from "./homeIntro"
 
 type Pointer = { x: number; y: number; hover: boolean }
 
@@ -160,7 +161,7 @@ export function GlassTradingCard({
             ...(skipIntro
               ? {}
               : ({
-                  "--sway-delay": "4.8s",
+                  "--sway-delay": `${SWAY_DELAY_MS}ms`,
                 } as CSSProperties)),
             touchAction: "pan-y",
           }}

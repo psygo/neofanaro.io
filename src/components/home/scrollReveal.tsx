@@ -4,15 +4,18 @@ import { useEffect, useRef, useState } from "react"
 
 import type { WithReactChildren } from "@types"
 
+import { useSiteTheme } from "../common/siteThemeProvider"
+
 export function ScrollReveal({
   children,
 }: WithReactChildren) {
   const ref = useRef<HTMLDivElement>(null)
+  const { siteTheme } = useSiteTheme()
   const [revealed, setRevealed] = useState(false)
 
   useEffect(() => {
     const node = ref.current
-    if (!node) return
+    if (!node || siteTheme !== "glass") return
 
     const revealIfReached = () => {
       if (
@@ -32,7 +35,7 @@ export function ScrollReveal({
     revealIfReached()
 
     return cleanup
-  }, [])
+  }, [siteTheme])
 
   return (
     <div
