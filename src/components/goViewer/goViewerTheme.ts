@@ -275,14 +275,7 @@ function resolveBlackStone(
           blackStoneColor:
             goViewerBookishTheme.blackStoneColor,
         }
-      : {
-          blackStoneFill:
-            goViewerKifubaraTheme.blackStoneFill,
-          blackStoneColor:
-            goViewerKifubaraTheme.blackStoneColor,
-          blackStoneBorderColor:
-            goViewerKifubaraTheme.blackStoneBorderColor,
-        }
+      : {}
 
   switch (preference) {
     case "bookish":
@@ -339,14 +332,7 @@ function resolveWhiteStone(
           whiteStoneBorderColor:
             goViewerBookishTheme.whiteStoneBorderColor,
         }
-      : {
-          whiteStoneFill:
-            goViewerKifubaraTheme.whiteStoneFill,
-          whiteStoneColor:
-            goViewerKifubaraTheme.whiteStoneColor,
-          whiteStoneBorderColor:
-            goViewerKifubaraTheme.whiteStoneBorderColor,
-        }
+      : {}
 
   switch (preference) {
     case "bookish":
