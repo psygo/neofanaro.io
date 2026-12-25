@@ -24,6 +24,8 @@ import {
   defaultBlackStoneColor,
   defaultWhiteStoneBorderColor,
   defaultWhiteStoneColor,
+  kifubaraBlackStoneId,
+  kifubaraWhiteStoneId,
   goViewerKayaTheme,
   resolveGoViewerTheme,
 } from "./goViewerTheme"
@@ -82,6 +84,31 @@ function hoshiPoints(
 // measures the actual rendered glyph after paint and nudges it by
 // exactly the gap between its true ink center and the target `y`, so
 // it's correct regardless of which font ends up rendering it.
+function KifubaraStoneGradients() {
+  return (
+    <defs>
+      <radialGradient
+        id={kifubaraBlackStoneId}
+        cx="38%"
+        cy="32%"
+        r="75%"
+      >
+        <stop offset="0%" stopColor="#55504a" />
+        <stop offset="100%" stopColor="#17130f" />
+      </radialGradient>
+      <radialGradient
+        id={kifubaraWhiteStoneId}
+        cx="38%"
+        cy="32%"
+        r="80%"
+      >
+        <stop offset="0%" stopColor="#ffffff" />
+        <stop offset="100%" stopColor="#e4ddcc" />
+      </radialGradient>
+    </defs>
+  )
+}
+
 function CenteredText({
   x,
   y,
@@ -341,7 +368,7 @@ export function GoViewerBoard({
   whiteStoneImage: whiteStoneImageProp,
   blackStoneColor: blackStoneColorProp,
   whiteStoneColor: whiteStoneColorProp,
-  blackStoneBorderColor,
+  blackStoneBorderColor: blackStoneBorderColorProp,
   whiteStoneBorderColor: whiteStoneBorderColorProp,
   hideLinesBetweenStones = true,
   backgroundImage: backgroundImageProp,
@@ -382,6 +409,13 @@ export function GoViewerBoard({
     whiteStoneColorProp ??
     preferenceTheme.whiteStoneColor ??
     defaultWhiteStoneColor
+  const blackStoneBorder =
+    blackStoneBorderColorProp ??
+    preferenceTheme.blackStoneBorderColor
+  const blackStoneFill =
+    blackStoneColorProp ?? preferenceTheme.blackStoneFill
+  const whiteStoneFill =
+    whiteStoneColorProp ?? preferenceTheme.whiteStoneFill
   const whiteStoneBorderColor =
     whiteStoneBorderColorProp ??
     preferenceTheme.whiteStoneBorderColor ??
@@ -894,6 +928,7 @@ export function GoViewerBoard({
           display: "block",
         }}
       >
+        <KifubaraStoneGradients />
         {horizontalSegments}
         {verticalSegments}
 
@@ -981,11 +1016,11 @@ export function GoViewerBoard({
                       cx={pixelX(col)}
                       cy={pixelY(row)}
                       r={stoneRadius}
-                      fill={blackStoneColor}
-                      stroke={blackStoneBorderColor}
-                      strokeWidth={
-                        blackStoneBorderColor ? 1 : 0
+                      fill={
+                        blackStoneFill ?? blackStoneColor
                       }
+                      stroke={blackStoneBorder}
+                      strokeWidth={blackStoneBorder ? 1 : 0}
                     />
                   ))}
                 {displayStone === "W" &&
@@ -1002,7 +1037,9 @@ export function GoViewerBoard({
                       cx={pixelX(col)}
                       cy={pixelY(row)}
                       r={stoneRadius}
-                      fill={whiteStoneColor}
+                      fill={
+                        whiteStoneFill ?? whiteStoneColor
+                      }
                       stroke={whiteStoneBorderColor}
                       strokeWidth={
                         whiteStoneBorderColor ? 1 : 0

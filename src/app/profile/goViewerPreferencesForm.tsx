@@ -37,6 +37,7 @@ const stoneOptions: SelectOption[] = [
   { value: "desert", label: "Desert" },
   { value: "hikaru", label: "Hikaru" },
   { value: "kaya", label: "Kaya" },
+  { value: "kifubara", label: "Kifubara" },
 ]
 
 const fontOptions: SelectOption[] = [

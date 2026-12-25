@@ -97,6 +97,21 @@ export const goViewerKayaTheme = {
   whiteStoneColor: "#f5f5f5",
 }
 
+// Shaded, matte stones after the board on Kifubara (the same look
+// as goban-web's "kifubara" theme): radial-gradient fills, defined
+// in <KifubaraStoneGradients>, with a fine outline. The colors are
+// what move numbers and marks draw in on top of each stone.
+export const kifubaraBlackStoneId = "kifubara-black-stone"
+export const kifubaraWhiteStoneId = "kifubara-white-stone"
+const goViewerKifubaraTheme = {
+  blackStoneFill: `url(#${kifubaraBlackStoneId})`,
+  blackStoneColor: "#17130f",
+  blackStoneBorderColor: "#16130f",
+  whiteStoneFill: `url(#${kifubaraWhiteStoneId})`,
+  whiteStoneColor: "#f4efe4",
+  whiteStoneBorderColor: "#cfc8b8",
+}
+
 // ---------------------------------------------------------
 // Preference resolution — combines the 4 independent user
 // preferences (board background, black stone, white stone, board
@@ -121,8 +136,11 @@ export type GoViewerResolvedTheme = {
   gridColor?: string
   blackStoneImage?: string
   blackStoneColor?: string
+  blackStoneFill?: string
+  blackStoneBorderColor?: string
   whiteStoneImage?: string
   whiteStoneColor?: string
+  whiteStoneFill?: string
   whiteStoneBorderColor?: string
   fontFamily?: string
 }
@@ -142,6 +160,7 @@ const stonePreferences: GoViewerStonePreference[] = [
   "desert",
   "hikaru",
   "kaya",
+  "kifubara",
 ]
 const fontPreferences: GoViewerFontPreference[] = [
   "auto",
@@ -245,7 +264,10 @@ function resolveBlackStone(
   siteTheme: SiteTheme,
 ): Pick<
   GoViewerResolvedTheme,
-  "blackStoneImage" | "blackStoneColor"
+  | "blackStoneImage"
+  | "blackStoneColor"
+  | "blackStoneFill"
+  | "blackStoneBorderColor"
 > {
   if (preference === "auto")
     return siteTheme === "light"
@@ -253,7 +275,14 @@ function resolveBlackStone(
           blackStoneColor:
             goViewerBookishTheme.blackStoneColor,
         }
-      : {}
+      : {
+          blackStoneFill:
+            goViewerKifubaraTheme.blackStoneFill,
+          blackStoneColor:
+            goViewerKifubaraTheme.blackStoneColor,
+          blackStoneBorderColor:
+            goViewerKifubaraTheme.blackStoneBorderColor,
+        }
 
   switch (preference) {
     case "bookish":
@@ -280,6 +309,15 @@ function resolveBlackStone(
         blackStoneImage: goViewerKayaTheme.blackStoneImage,
         blackStoneColor: goViewerKayaTheme.blackStoneColor,
       }
+    case "kifubara":
+      return {
+        blackStoneFill:
+          goViewerKifubaraTheme.blackStoneFill,
+        blackStoneColor:
+          goViewerKifubaraTheme.blackStoneColor,
+        blackStoneBorderColor:
+          goViewerKifubaraTheme.blackStoneBorderColor,
+      }
   }
 }
 
@@ -290,6 +328,7 @@ function resolveWhiteStone(
   GoViewerResolvedTheme,
   | "whiteStoneImage"
   | "whiteStoneColor"
+  | "whiteStoneFill"
   | "whiteStoneBorderColor"
 > {
   if (preference === "auto")
@@ -300,7 +339,14 @@ function resolveWhiteStone(
           whiteStoneBorderColor:
             goViewerBookishTheme.whiteStoneBorderColor,
         }
-      : {}
+      : {
+          whiteStoneFill:
+            goViewerKifubaraTheme.whiteStoneFill,
+          whiteStoneColor:
+            goViewerKifubaraTheme.whiteStoneColor,
+          whiteStoneBorderColor:
+            goViewerKifubaraTheme.whiteStoneBorderColor,
+        }
 
   switch (preference) {
     case "bookish":
@@ -328,6 +374,15 @@ function resolveWhiteStone(
       return {
         whiteStoneImage: goViewerKayaTheme.whiteStoneImage,
         whiteStoneColor: goViewerKayaTheme.whiteStoneColor,
+      }
+    case "kifubara":
+      return {
+        whiteStoneFill:
+          goViewerKifubaraTheme.whiteStoneFill,
+        whiteStoneColor:
+          goViewerKifubaraTheme.whiteStoneColor,
+        whiteStoneBorderColor:
+          goViewerKifubaraTheme.whiteStoneBorderColor,
       }
   }
 }

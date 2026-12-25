@@ -41,6 +41,7 @@ export type GoViewerStonePreference =
   | "desert"
   | "hikaru"
   | "kaya"
+  | "kifubara"
 
 export type GoViewerFontPreference =
   | "auto"
