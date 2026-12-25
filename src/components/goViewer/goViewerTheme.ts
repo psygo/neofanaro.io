@@ -97,19 +97,16 @@ export const goViewerKayaTheme = {
   whiteStoneColor: "#f5f5f5",
 }
 
-// Shaded, matte stones after the board on Kifubara (the same look
-// as goban-web's "kifubara" theme): radial-gradient fills, defined
-// in <KifubaraStoneGradients>, with a fine outline. The colors are
-// what move numbers and marks draw in on top of each stone.
+// Gradient stones after goban-web's "kifubara" theme, with no
+// outline. The colors are what marks draw in on top of each stone.
 export const kifubaraBlackStoneId = "kifubara-black-stone"
 export const kifubaraWhiteStoneId = "kifubara-white-stone"
 const goViewerKifubaraTheme = {
   blackStoneFill: `url(#${kifubaraBlackStoneId})`,
   blackStoneColor: "#17130f",
-  blackStoneBorderColor: "#16130f",
   whiteStoneFill: `url(#${kifubaraWhiteStoneId})`,
   whiteStoneColor: "#f4efe4",
-  whiteStoneBorderColor: "#cfc8b8",
+  whiteStoneBorderColor: "none",
 }
 
 // ---------------------------------------------------------
@@ -308,8 +305,6 @@ function resolveBlackStone(
           goViewerKifubaraTheme.blackStoneFill,
         blackStoneColor:
           goViewerKifubaraTheme.blackStoneColor,
-        blackStoneBorderColor:
-          goViewerKifubaraTheme.blackStoneBorderColor,
       }
   }
 }
