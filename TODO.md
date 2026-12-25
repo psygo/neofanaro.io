@@ -2,6 +2,21 @@
 
 ## Priorities
 
+- Competitive Go Compendium Series
+  - Use the clock strategically, against your opponent.
+  - Pair Go-specific tips
+  - When behind, complicate the game, play moves that are difficult to answer, not necessarily the best.
+  - When ahead, simplify the game.
+  - When facing someone you dislike, prepare yourself mentally beforehand to leave your feelings for after the game.
+  - Be careful about exposing your thoughts through emotions and body language during the game.
+  - Online, play your moves immediately if they're obvious, it can fluster your opponent.
+  - Your thinking time is also your opponent's thinking time, so shorten it if possible.
+  - Practice tsumegos before playing, in order to enter games already warmed up.
+    - It's better to make mistakes before the game.
+  - According to Alexandre Amaro, mistakes attract mistakes, good moves attract good moves.
+    - Take the flow, break the flow.
+    - Not exactly for this, but "A pedra pune" ("A bola pune")
+
 - How long the article read takes (on the article card and page)
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.

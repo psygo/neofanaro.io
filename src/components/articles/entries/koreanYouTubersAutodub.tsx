@@ -110,7 +110,9 @@ export function KoreanYouTubersAutodub({
               <ArticleTableCell>1p</ArticleTableCell>
             </ArticleTableRow>
             <ArticleTableRow>
-              <ArticleTableCell>프로연우</ArticleTableCell>
+              <ArticleTableCell>
+                바알남[바둑알려주는남자]
+              </ArticleTableCell>
               <ArticleTableCell>
                 <ArticleLink href="https://www.youtube.com/@%EB%B0%94%EB%91%91%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94%EB%82%A8%EC%9E%90">
                   @바둑알려주는남자
@@ -125,7 +127,9 @@ export function KoreanYouTubersAutodub({
               <ArticleTableCell>Unknown</ArticleTableCell>
             </ArticleTableRow>
             <ArticleTableRow>
-              <ArticleTableCell>프로연우</ArticleTableCell>
+              <ArticleTableCell>
+                최고의 한 수[바둑]
+              </ArticleTableCell>
               <ArticleTableCell>
                 <ArticleLink href="https://www.youtube.com/@%EC%B5%9C%EA%B3%A0%EC%9D%98%ED%95%9C%EC%88%98">
                   @최고의한수
@@ -172,6 +176,21 @@ export function KoreanYouTubersAutodub({
                 Commentary
               </ArticleTableCell>
               <ArticleTableCell>Unkown</ArticleTableCell>
+            </ArticleTableRow>
+            <ArticleTableRow>
+              <ArticleTableCell>쉬운바둑</ArticleTableCell>
+              <ArticleTableCell>
+                <ArticleLink href="https://www.youtube.com/@TheMylove1244">
+                  @TheMylove1244
+                </ArticleLink>
+              </ArticleTableCell>
+              <ArticleTableCell className="text-center">
+                Partially
+              </ArticleTableCell>
+              <ArticleTableCell>
+                Joseki and Patterns
+              </ArticleTableCell>
+              <ArticleTableCell>Unknown</ArticleTableCell>
             </ArticleTableRow>
             <ArticleTableRow>
               <ArticleTableCell>
