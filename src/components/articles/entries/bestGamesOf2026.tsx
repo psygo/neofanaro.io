@@ -32,12 +32,13 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           Introduction
         </ArticleSectionTitle>
         <ArticleParagraph>
-          The year of our lord 2026 is closing out and
-          we&apos;ve had many epic games to cherish.
+          2026 is closing out and we&apos;ve had many epic
+          games to cherish. Let&apos;s take a look at some
+          of them.
         </ArticleParagraph>
         <ArticleParagraph>
-          Here are two other resources for you if you would
-          like to check out more outstanding games:
+          Here are some other resources if you would like to
+          check out more outstanding games:
         </ArticleParagraph>
         <ArticleUnorderedList>
           <li>
@@ -99,15 +100,15 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           <ArticleParagraph>
             Both Korean 9p&apos;s played like demigods, so
             close to AI almost the entire game, with the
-            game constantly on a knife&apos;s edge. Baduk TV
-            had to hide their AI evaluation bar from the
-            stream multiple times during the match, due to
+            match constantly on a knife&apos;s edge. Baduk
+            TV had to hide their AI evaluation bar from the
+            stream multiple times during their clash, due to
             AI going crazy with its estimates.
           </ArticleParagraph>
           <ArticleParagraph>
             SJS&apos;s face when the fight for the ko on the
-            right and the multiple dragons escalated
-            summarizes everything pretty well:
+            right escalated summarizes everything pretty
+            well:
           </ArticleParagraph>
           <ArticleImageWithLegend
             src="/articles/best-games-of-2026/sjs_wtf_face.jpeg"
@@ -164,10 +165,13 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           </ArticleSubSectionTitle>
           <ArticleParagraph>
             After losing yet another world championship
-            title to Shin Jinseo 9p, Byun Sangil 9p faced
-            his nemesis once again, for the Korean National
-            Team League on Baduk TV, on September 24th,
-            2026.
+            title to Shin Jinseo 9p &mdash; the{" "}
+            <ArticleLink href="https://senseis.xmp.net/?QuzhouLankeCupWorldGoOpen">
+              Quzhou-Lanke Cup World Go Open
+            </ArticleLink>{" "}
+            &mdash; , Byun Sangil 9p faced his nemesis once
+            again, for the Korean National Team League on
+            Baduk TV, on September 24th, 2026.
           </ArticleParagraph>
           <ArticleYouTubeIframe
             src="https://www.youtube.com/embed/a45BnGx7UDM"
@@ -176,7 +180,8 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           <ArticleParagraph>
             From an invasion in the bottom-left, SJS (Black)
             started gambling with having half the board in
-            exchange for dying with the invader group.
+            exchange for dying with the invader group,
+            creating a gigantic judgment contest.
           </ArticleParagraph>
           <ArticleAiSenseiIframe
             src="https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/5c3b02a3-d941-47a2-aa42-0cfbfcfc783f"
@@ -190,13 +195,13 @@ export function BestGamesOf2026({ article }: ArticleProps) {
             Meijin Title Match - Game 7
           </ArticleSubSectionTitle>
           <ArticleParagraph>
-            In the final game for the prestigious and
+            In the final game of the prestigious and
             historical{" "}
             <ArticleLink href="https://senseis.xmp.net/?Meijin">
               Meijin
             </ArticleLink>{" "}
             title, Shibano and Ichiriki both went all-in
-            from start to finish.
+            from start to finish, as per usual.
           </ArticleParagraph>
           <ArticleParagraph>
             Starting with one of the most complex post-AI
@@ -229,14 +234,14 @@ export function BestGamesOf2026({ article }: ArticleProps) {
             Zihao struggled with byo-yomi.
           </ArticleParagraph>
           <ArticleParagraph>
-            However, the 2 last games of the final will
-            likely make him change his approach to time
-            management. The whole Go community watched as he
-            played quickly during key moments which could
-            have completely change the outcome of the game.
-            During both of Byun Sangil 9p&apos;s wins in the
-            final, Li Qincheng still had more than an hour
-            on the clock:
+            However, the 2 last games of the final will or
+            should likely make him change his approach to
+            time management. The whole Go community watched
+            as he played quickly during key moments which
+            could have completely changed the outcome of the
+            game. During both of Byun Sangil 9p&apos;s wins
+            in the final, Li Qincheng 9p still had more than
+            an hour on the clock:
           </ArticleParagraph>
           <ArticleQuote>
             Spending an hour thinking or spending your whole
@@ -248,23 +253,26 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           <ArticleParagraph>
             Li Qincheng 9p is still not that old (b. 1998),
             so he&apos;ll have other opportunities to turn
-            things around, but some world class players have
-            historically only had one chance.
+            things around &mdash; he is not a new pro
+            though, and he&apos;s had plenty of prior,
+            similar events in his career already &mdash;,
+            but some world class players have historically
+            only had one chance.
           </ArticleParagraph>
           <ArticleParagraph>
             All that said, as Go Games Series&apos;s
-            Jiangqiu Chen emphasizes, it looks more and more
-            as if this behavior is actually a psychological
-            impediment or limitation for Li Qincheng 9p,
-            maybe he has extreme difficulties to be able to
-            focus for long stretches of time.
+            Jiangqiu Chen 8d Fox emphasizes, it looks more
+            and more as if this behavior is actually a
+            psychological impediment or limitation for Li
+            Qincheng 9p, maybe he has extreme difficulties
+            to be able to focus for long stretches of time.
           </ArticleParagraph>
           <ArticleBlockQuote>
             Another player who had similar issues was{" "}
             <ArticleLink href="https://senseis.xmp.net/?XieKe">
               Xie Ke 9p
             </ArticleLink>
-            , who lost the prestigious{" "}
+            , who ended up losing the prestigious{" "}
             <ArticleLink href="https://senseis.xmp.net/?IngCup">
               Ing Cup
             </ArticleLink>{" "}
@@ -308,14 +316,15 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           </ArticleParagraph>
           <ArticleParagraph>
             So far, he managed to get to the 2026-2027
-            Chunlan Cup final against Shin Jinseo 9p, and is
-            going deep in the 2026-2027 World Kiseonjeon
+            Chunlan Cup final against Shin Jinseo 9p, and
+            went deep in the 2026-2027 World Kiseonjeon
             &mdash; the Korean name for World Kisei. That
             last run even included a win against Park
             Junghwan 9p, the tournament&apos;s defending
             champion, in which he left his opponent so
-            flustered and awed that he didn&apos;t resign
-            and choose to count an 18-point loss.
+            flustered and awed that Park Junghwan 9p
+            didn&apos;t resign and choose to count an
+            18-point loss.
           </ArticleParagraph>
           <ArticleYouTubeIframe
             src="https://www.youtube.com/embed/mehSPjYkNeY"
@@ -339,7 +348,7 @@ export function BestGamesOf2026({ article }: ArticleProps) {
         </ArticleParagraph>
         <ArticleParagraph>
           But before we end this article, I couldn&apos;t
-          get away without mentioning the &quot;Shin Jinseo
+          get away with not mentioning the &quot;Shin Jinseo
           9p vs KataGo on a 2-Stone Handicap&quot; match
           this year. That was done to commemorate 10 years
           since the historical &quot;Lee Sedol 9p vs{" "}
@@ -349,40 +358,42 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           &quot; match, which, as we all know, changed Go
           forever, and ushered in a new era for AI not only
           for this more-than-2,000 years old game, but for
-          the whole world.
+          the world as a whole.
         </ArticleParagraph>
         <ArticleParagraph>
           Initially, the event was supposed to be Shin
-          Jinseo 9p vs AlphaGo, but we had to be content
-          with a lower profile set of games between a newer,
-          much improved &mdash; at least 1 stone stronger
-          than KataGo &mdash; version of AlphaGo &mdash;
-          codenamed &quot;AlphaGo GreenSpot (
+          Jinseo 9p vs AlphaGo, but we had to unfortunately
+          be content with a lower profile set of games
+          between a newer, much improved &mdash; at least 1
+          stone stronger than KataGo at the time &mdash;
+          version of AlphaGo &mdash; codenamed &quot;AlphaGo
+          GreenSpot&quot; (
           <ArticleLink href="https://online-go.com/player/2002470/">
             cGreenSpot
           </ArticleLink>
           ). It played a set of 7 more or less quick games
           against anonymous Korean pros online, at absurd
-          handicaps, ranging from 6 to 3 stones. And then
+          handicaps, ranging from 6 to 3 stones &mdash; the
+          initial pros in the series were weaker. And then
           proceeded to simply disappear, leaving everyone
           speechless, confused and disappointed.
         </ArticleParagraph>
         <ArticleParagraph>
           So much so that I believe the Korea Baduk
           Association (KBA) decided to organize their own
-          version of the event, versus KataGo.
-          Unfortunately, even though KataGo had broken
-          through in the preceding months to become the best
-          AI for the first time, it did&apos;t seem to be
-          tailored for handicap play, its moves being way
-          too proper, for the most part.
+          version of the event, versus KataGo. Regrettably,
+          even though KataGo had broken through in the
+          preceding months to become the best AI for the
+          first time, it did&apos;t seem tailored for
+          handicap play, its moves being way too proper, for
+          the most part.
         </ArticleParagraph>
         <ArticleParagraph>
-          Spoiler alert, but Shin Jinseo 9p managed to win
-          the match 2-1, after losing a work of art of a
-          game for the series&apos;s opener. And that
-          included a very unexpected third move, a 3-space,
-          high approach:
+          Spoiler alert: Shin Jinseo 9p managed to win the
+          match 2-1, after losing a work of art of a game
+          for the series&apos;s opener. And that included a
+          very unexpected third move, a 3-space high
+          approach:
         </ArticleParagraph>
         <GoViewer sgf="/articles/best-games-of-2026/sjs_vs_katago_1.sgf">
           <GoViewerBoard
@@ -416,6 +427,19 @@ export function BestGamesOf2026({ article }: ArticleProps) {
           src="https://ai-sensei.com/game/wCbiGfZSh7TjX5eXM8TDgvMzi5u2/HMYKPoPsZ4Y4Fbu1BC62"
           title="Shin Jinseo 9p vs KataGo &mdash; Game 1"
           move={84}
+        />
+        <ArticleParagraph>
+          There were some other notable AI games during the
+          year too, but I won&apos;t list them here,
+          I&apos;ll leave most of the YouTube playlists I
+          mentioned in the introduction. Maybe I&apos;ll
+          list only this one from TelegraphGo, KataGo at
+          100k playouts vs KataGo at 100M playouts (+ mind
+          reading), generated by a supercomputer:
+        </ArticleParagraph>
+        <ArticleYouTubeIframe
+          src="https://www.youtube.com/embed/I2_KqMNH6sE"
+          title="TelegraphGo - Christmas Special! How Close is KataGo to Perfect Play?"
         />
       </ArticleSection>
     </Article>
