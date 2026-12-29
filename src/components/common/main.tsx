@@ -12,7 +12,7 @@ export function Main({
 }: MainProps) {
   return (
     <main
-      className={`mx-auto flex w-full max-w-full flex-col gap-12 px-2 sm:max-w-200 sm:px-4 ${wide ? "glass:gap-20 sm:glass:max-w-290 sm:glass:gap-24" : ""}`}
+      className={`mx-auto flex w-full max-w-full flex-col gap-12 sm:max-w-200 sm:px-4 ${wide ? "glass:gap-20 sm:glass:max-w-290 sm:glass:gap-24" : ""}`}
     >
       {children}
     </main>

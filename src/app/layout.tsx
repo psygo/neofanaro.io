@@ -64,7 +64,7 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${latexFont.variable} ${newComputerModernFont.variable} ${interFont.variable} ${spaceGroteskFont.variable} h-full antialiased ${siteThemeClass(initialSiteTheme)}`}
     >
-      <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-4 py-5.5 text-slate-950 sm:gap-10 dark:bg-slate-950 dark:text-slate-50">
+      <body className="glass:bg-transparent glass:dark:bg-transparent flex min-h-full flex-col gap-12 bg-gray-50 px-2 py-5.5 text-slate-950 sm:gap-10 sm:px-4 dark:bg-slate-950 dark:text-slate-50">
         <GlassBackdrop />
         <script
           dangerouslySetInnerHTML={{
