@@ -548,7 +548,7 @@ html.theme-glass {
 
 .theme-glass .article-width {
   border-radius: 32px;
-  padding: 1.25rem;
+  padding: 1.25rem 1rem;
   background-color: var(--glass-reading-surface);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
