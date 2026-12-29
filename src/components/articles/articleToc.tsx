@@ -75,17 +75,17 @@ export function ArticleTableOfContents() {
     <div ref={ref} className="mt-12">
       {sections.length > 0 && (
         <>
-          <h2 className="mt-0 text-2xl font-bold">
+          <h2 className="mt-0 text-[22px] font-bold">
             {lang === "pt" ? "Índice" : "Table of Contents"}
           </h2>
-          <ol className="flex list-none flex-col gap-0 pl-5 text-[13pt]">
+          <ol className="flex list-none flex-col gap-0 pl-5 text-[12pt]">
             {sections.map((section) => (
               <li key={section.id} className="mt-0 mb-0">
                 <a
                   href={`#${section.id}`}
                   className="flex no-underline underline-offset-4 hover:underline hover:decoration-[1.5px]"
                 >
-                  <span className="inline-block w-5.5 shrink-0 tabular-nums">
+                  <span className="inline-block w-5 shrink-0 tabular-nums">
                     {section.number}.
                   </span>
                   <span>{section.title}</span>
@@ -102,7 +102,7 @@ export function ArticleTableOfContents() {
                             href={`#${subsection.id}`}
                             className="flex no-underline underline-offset-4 hover:underline hover:decoration-[1.5px]"
                           >
-                            <span className="inline-block w-9 shrink-0 tabular-nums">
+                            <span className="inline-block w-8 shrink-0 tabular-nums">
                               {subsection.number}.
                             </span>
                             <span>{subsection.title}</span>
