@@ -65,7 +65,9 @@ export function EthicalSandbagging({
           teaching game at best. But, of course, there are
           plenty of stubborn and proud players who
           don&apos;t accept the offer, alas, what else can I
-          do...
+          do... &mdash; on the 1 dan Fox account I use for
+          creating English videos, out of 50 games, 68% (34)
+          were ties, 32% (16) were wins.
         </ArticleParagraph>
         <ArticleParagraph>
           I won&apos;t be here claiming this is actually
