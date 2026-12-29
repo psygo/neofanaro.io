@@ -21,6 +21,7 @@ import {
   articleMatchesSearch,
   articleStatuses,
   articleStatusesFromParams,
+  capitalize,
   defaultArticleStatuses,
   sameArticleStatuses,
 } from "@utils"
@@ -360,7 +361,8 @@ export function ArticlesSection({
                 : statuses
             }
             onChange={handleStatusesChange}
-            placeholder="published"
+            placeholder="Published"
+            formatOption={capitalize}
           />
         )}
       </Modal>

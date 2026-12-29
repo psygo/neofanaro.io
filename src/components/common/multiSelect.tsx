@@ -7,6 +7,7 @@ type MultiSelectProps = {
   selected: string[]
   onChange: (selected: string[]) => void
   placeholder?: string
+  formatOption?: (option: string) => string
 }
 
 export function MultiSelect({
@@ -14,6 +15,7 @@ export function MultiSelect({
   selected,
   onChange,
   placeholder = "Select...",
+  formatOption = (option) => option,
 }: MultiSelectProps) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -63,7 +65,7 @@ export function MultiSelect({
                 key={s}
                 className="rounded-full bg-gray-200 px-2 py-0.5 text-xs text-gray-700 dark:bg-slate-700 dark:text-slate-200"
               >
-                {s}
+                {formatOption(s)}
               </span>
             ))
           ) : (
@@ -115,7 +117,7 @@ export function MultiSelect({
                     </svg>
                   )}
                 </span>
-                {option}
+                {formatOption(option)}
               </button>
             )
           })}
