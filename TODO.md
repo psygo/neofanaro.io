@@ -17,6 +17,10 @@
     - Take the flow, break the flow.
     - Not exactly for this, but "A pedra pune" ("A bola pune")
 
+- Relacionamento com o Go é análogo a relacionamento com namorada.
+  - O jeito com que eu lidava era tóxico, ficando por uns meses e depois desistindo por um tempo.
+  - Se obrigar a jogar é uma maneira de ter um pouco de chateacao agora para diversao no futuro.
+
 - How long the article read takes (on the article card and page)
 - Add a "Highlighted" or "Featured" articles section.
   - Maybe both to the articles and home pages.
@@ -30,7 +34,6 @@
 
 ## Go
 
-- Ethical Dan Series
 - Arrogance vs Confidence
   - Zlatan
 - The Next Level: Hidden Sente
