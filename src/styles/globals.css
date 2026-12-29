@@ -468,6 +468,15 @@ html.theme-glass {
   --article-max-width: 50rem;
 }
 
+/* The bar holding those pills takes the same indigo edge. */
+.theme-glass .glass-track {
+  border-color: color-mix(
+    in srgb,
+    var(--glass-hi-border) 75%,
+    transparent
+  );
+}
+
 /* The active pill of the nav and its sub navs: the theme's indigo highlight, tinted and
    edged like a selected control. */
 .theme-glass .glass-pill {
