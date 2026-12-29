@@ -90,7 +90,7 @@ export function NavMenu({
         <div
           role="menu"
           onClick={() => setOpen(false)}
-          className="glass:glass-popover absolute top-full right-0 z-50 mt-3 flex w-56 flex-col gap-0.5 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
+          className="glass-track glass:glass-popover glass:border glass:ring-0 absolute top-full right-0 z-50 mt-3 flex w-56 flex-col gap-0.5 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
         >
           <Link
             role="menuitem"
