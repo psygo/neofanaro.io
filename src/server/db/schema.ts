@@ -124,6 +124,9 @@ export const players = pgTable("players", {
     .notNull(),
   theme: text("theme").default("dark").notNull(),
   siteTheme: text("site_theme").default("glass").notNull(),
+  articleCard: boolean("article_card")
+    .default(true)
+    .notNull(),
   goViewerBackground: text("go_viewer_background")
     .default("auto")
     .notNull(),

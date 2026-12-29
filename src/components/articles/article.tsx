@@ -15,6 +15,7 @@ import { articleWidthRem } from "@styles"
 import { localizedText } from "@utils"
 
 import { useSiteTheme } from "../common/siteThemeProvider"
+import { ArticleCardToggle } from "./articleCardToggle"
 import { ArticleComments } from "./articleComments"
 // import { ArticleProgressBar } from "./articleProgressBar"
 import { ArticleViewTracker } from "./articleViewTracker"
@@ -126,6 +127,7 @@ export function Article({
         <div className="mt-1">
           <ArticleVoteWidget articleId={article.id} />
         </div>
+        <ArticleCardToggle />
       </ArticleTitleSection>
       {children}
       <ArticleComments

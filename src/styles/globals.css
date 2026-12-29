@@ -548,7 +548,7 @@ html.theme-glass {
 
 .theme-glass .article-width {
   border-radius: 32px;
-  padding: 1.25rem 1rem;
+  padding: 1.25rem 1.125rem;
   background-color: var(--glass-reading-surface);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -560,16 +560,13 @@ html.theme-glass {
   }
 }
 
-/* On a phone the reading box would only spend width: the text sits
-   straight on the page, inside its 16px gutter. */
-@media (max-width: 39.999rem) {
-  .theme-glass .article-width {
-    border: 0;
-    border-radius: 0;
-    background-color: transparent;
-    box-shadow: none;
-    padding-inline: 0;
-  }
+/* "Card" off: the text sits straight on the page. */
+.theme-glass.article-flat .article-width {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  padding-inline: 0;
 }
 
 .theme-glass .go-viewer-controls {
