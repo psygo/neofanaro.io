@@ -246,6 +246,13 @@
       "when": 1797778245163,
       "tag": "0034_public_shooting_star",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798563793053,
+      "tag": "0035_add_product_price_brl",
+      "breakpoints": true
     }
   ]
 }

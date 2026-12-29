@@ -15,6 +15,7 @@ export type ProductFromDb = {
   descriptionEn: string
   descriptionPt: string
   priceCents: number
+  priceCentsBrl: number | null
   tags: string[]
   active: boolean
   images: ProductImage[]

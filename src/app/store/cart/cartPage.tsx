@@ -10,7 +10,10 @@ import { useLang } from "@hooks"
 
 import { localizedText } from "@utils"
 
-import { formatPrice } from "../formatPrice"
+import {
+  formatCartTotal,
+  formatProductPrice,
+} from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
 import { useStore } from "../storeProvider"
 
@@ -22,7 +25,6 @@ export function CartPage() {
   const {
     products,
     cart,
-    cartTotalCents,
     cartError,
     setQuantity,
     checkout,
@@ -98,10 +100,7 @@ export function CartPage() {
                       )}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-slate-400">
-                      {formatPrice(
-                        product.priceCents,
-                        lang,
-                      )}
+                      {formatProductPrice(product, lang)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -142,7 +141,13 @@ export function CartPage() {
               {lang === "pt" ? "Total" : "Total"}
             </p>
             <p className="font-bold">
-              {formatPrice(cartTotalCents, lang)}
+              {formatCartTotal(
+                items.map((product) => ({
+                  product,
+                  quantity: cart[product.id] ?? 0,
+                })),
+                lang,
+              )}
             </p>
           </div>
           <button

@@ -417,6 +417,7 @@ export const productsTable = pgTable("products", {
   descriptionEn: text("description_en").notNull(),
   descriptionPt: text("description_pt").notNull(),
   priceCents: integer("price_cents").notNull(),
+  priceCentsBrl: integer("price_cents_brl"),
   tags: json().notNull().default([]),
   active: boolean().notNull().default(true),
   // Set together: a digital product's deliverable, uploaded to Vercel

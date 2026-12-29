@@ -21,7 +21,7 @@ import { ArticleImageLightbox } from "@components/articles/articleImageLightbox"
 import { MarkdownText } from "@components/common/markdownText"
 import { ProductFormatTags } from "@components/common/productFormatTags"
 
-import { formatPrice } from "../formatPrice"
+import { formatProductPrice } from "../formatPrice"
 import { primaryButtonClasses } from "../storeHeader"
 import { useStore } from "../storeProvider"
 import { getWisePayUrl } from "../wisePayUrl"
@@ -165,7 +165,7 @@ export function ProductDetail({
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-gray-200 pt-4 dark:border-slate-700">
             <p className="text-xl font-bold">
-              {formatPrice(product.priceCents, lang)}
+              {formatProductPrice(product, lang)}
             </p>
             <div className="flex items-center gap-3">
               {isWisePayment ? (

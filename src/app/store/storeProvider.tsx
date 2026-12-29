@@ -20,7 +20,6 @@ type StoreContextValue = {
   products: ProductFromDb[]
   cart: Cart
   cartCount: number
-  cartTotalCents: number
   signedIn: boolean
   isModerator: boolean
   cartError: "not_signed_in" | null
@@ -112,11 +111,6 @@ export function StoreProvider({
     (sum, qty) => sum + qty,
     0,
   )
-  const cartTotalCents = products.reduce(
-    (sum, product) =>
-      sum + (cart[product.id] ?? 0) * product.priceCents,
-    0,
-  )
 
   return (
     <StoreContext.Provider
@@ -124,7 +118,6 @@ export function StoreProvider({
         products,
         cart,
         cartCount,
-        cartTotalCents,
         signedIn,
         isModerator,
         cartError,

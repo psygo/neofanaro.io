@@ -127,6 +127,21 @@ export function ProductForm({
         />
       </label>
       <label className={labelClasses}>
+        Price (BRL, optional — falls back to USD)
+        <input
+          name="priceReais"
+          type="number"
+          step="0.01"
+          min="0"
+          defaultValue={
+            product?.priceCentsBrl != null
+              ? (product.priceCentsBrl / 100).toFixed(2)
+              : undefined
+          }
+          className={inputClasses}
+        />
+      </label>
+      <label className={labelClasses}>
         Tags (comma-separated)
         <input
           name="tags"

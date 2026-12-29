@@ -18,7 +18,7 @@ import {
 import { MarkdownText } from "@components/common/markdownText"
 import { ProductFormatTags } from "@components/common/productFormatTags"
 
-import { formatPrice } from "./formatPrice"
+import { formatProductPrice } from "./formatPrice"
 import { useStore } from "./storeProvider"
 
 export function Store() {
@@ -102,7 +102,7 @@ function ProductCard({
       </div>
       <div className="flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-slate-700">
         <p className="font-bold whitespace-nowrap">
-          {formatPrice(product.priceCents, lang)}
+          {formatProductPrice(product, lang)}
         </p>
         {inCart && (
           <p className="text-xs text-gray-500 dark:text-slate-400">
