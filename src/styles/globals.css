@@ -513,6 +513,14 @@ html.theme-glass {
 .theme-glass .glass-nav li[data-nav-active]:hover {
   background-color: transparent;
   box-shadow: none;
+  transition-delay: 150ms;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
 }
 
 /* Cards, panels and buttons all share one surface; interactive

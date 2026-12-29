@@ -52,7 +52,7 @@ export function TeacherTabs() {
         <LangLink
           key={tab.href}
           href={tab.href}
-          className={`relative z-10 flex-1 rounded-full px-2 py-1.5 text-center text-sm font-semibold text-slate-700 transition duration-300 dark:text-slate-300 ${i === activeIndex || navigating ? "" : "glass-pill-hover hover:bg-slate-950/5 dark:hover:bg-white/10"}`}
+          className={`relative z-10 flex-1 rounded-full px-2 py-1.5 text-center text-sm font-semibold text-slate-700 transition duration-300 dark:text-slate-300 ${i === activeIndex || navigating ? "delay-150 ease-out" : "glass-pill-hover hover:bg-slate-950/5 dark:hover:bg-white/10"}`}
         >
           {lang === "pt" ? tab.label.pt : tab.label.en}
         </LangLink>
