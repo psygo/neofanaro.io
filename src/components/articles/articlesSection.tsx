@@ -11,9 +11,19 @@ import { get_articles } from "@actions"
 
 import { articleWidthRem, toolbarButton } from "@styles"
 
-import { OrderBy, SortDirection } from "@types"
+import {
+  ArticleStatus,
+  OrderBy,
+  SortDirection,
+} from "@types"
 
-import { articleMatchesSearch } from "@utils"
+import {
+  articleMatchesSearch,
+  articleStatuses,
+  articleStatusesFromParams,
+  defaultArticleStatuses,
+  sameArticleStatuses,
+} from "@utils"
 
 import { useLang } from "@hooks/useLang"
 
@@ -36,6 +46,18 @@ function tagsFromUrl(searchParams: URLSearchParams) {
   return raw ? raw.split(",").filter(Boolean) : []
 }
 
+function statusesFromUrl(
+  searchParams: URLSearchParams,
+  isAdmin: boolean,
+) {
+  return isAdmin
+    ? articleStatusesFromParams(
+        searchParams.get("status"),
+        searchParams.get("draft"),
+      )
+    : defaultArticleStatuses
+}
+
 function orderByFromUrl(searchParams: URLSearchParams) {
   return searchParams.get("orderBy") === "views"
     ? OrderBy.views
@@ -50,7 +72,20 @@ function directionFromUrl(
     : "desc"
 }
 
-export function ArticlesSection() {
+type ArticlesSectionProps = {
+  isAdmin: boolean
+}
+
+type Filters = {
+  tags: string[]
+  orderBy: OrderBy
+  direction: SortDirection
+  statuses: ArticleStatus[]
+}
+
+export function ArticlesSection({
+  isAdmin,
+}: ArticlesSectionProps) {
   const lang = useLang()
   const { articles, setArticles, allTags } = useArticles()
   const { siteTheme } = useSiteTheme()
@@ -64,6 +99,9 @@ export function ArticlesSection() {
   const [selectedTags, setSelectedTags] = useState<
     string[]
   >(() => tagsFromUrl(searchParams))
+  const [statuses, setStatuses] = useState<ArticleStatus[]>(
+    () => statusesFromUrl(searchParams, isAdmin),
+  )
   const [orderBy, setOrderBy] = useState(() =>
     orderByFromUrl(searchParams),
   )
@@ -103,40 +141,70 @@ export function ArticlesSection() {
   // fetched server-side for `allTags`/`initialArticles`, so refetch
   // once against them.
   useEffect(() => {
-    const tags = tagsFromUrl(searchParams)
-    const initialOrderBy = orderByFromUrl(searchParams)
-    const initialDirection = directionFromUrl(searchParams)
+    const initial: Filters = {
+      tags: tagsFromUrl(searchParams),
+      orderBy: orderByFromUrl(searchParams),
+      direction: directionFromUrl(searchParams),
+      statuses,
+    }
     if (
-      tags.length > 0 ||
-      initialOrderBy !== OrderBy.date ||
-      initialDirection !== "desc"
+      initial.tags.length > 0 ||
+      initial.orderBy !== OrderBy.date ||
+      initial.direction !== "desc"
     ) {
-      refetch(tags, initialOrderBy, initialDirection, false)
+      refetch(initial, false)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   async function refetch(
-    tags: string[],
-    newOrderBy: OrderBy,
-    newDirection: SortDirection,
+    filters: Filters,
     resetPage = true,
   ) {
     const filtered = await get_articles(
-      newOrderBy,
-      false,
-      tags.length > 0 ? tags : undefined,
-      newDirection,
+      filters.orderBy,
+      filters.statuses,
+      filters.tags.length > 0 ? filters.tags : undefined,
+      filters.direction,
     )
     if (filtered) setArticles(filtered)
     if (resetPage) setPage(1)
   }
 
+  const filters: Filters = {
+    tags: selectedTags,
+    orderBy,
+    direction,
+    statuses,
+  }
+
   function handleTagsChange(tags: string[]) {
     setSelectedTags(tags)
-    refetch(tags, orderBy, direction, false)
+    refetch({ ...filters, tags }, false)
     updateParams({
       tags: tags.length > 0 ? tags.join(",") : null,
+      page: null,
+    })
+  }
+
+  function handleStatusesChange(selected: string[]) {
+    const next = (
+      selected.length > 0
+        ? articleStatuses.filter((s) =>
+            selected.includes(s),
+          )
+        : defaultArticleStatuses
+    ) as ArticleStatus[]
+    setStatuses(next)
+    refetch({ ...filters, statuses: next }, false)
+    updateParams({
+      status: sameArticleStatuses(
+        next,
+        defaultArticleStatuses,
+      )
+        ? null
+        : next.join(","),
+      draft: null,
       page: null,
     })
   }
@@ -153,7 +221,7 @@ export function ArticlesSection() {
     const newOrderBy =
       value === "views" ? OrderBy.views : OrderBy.date
     setOrderBy(newOrderBy)
-    refetch(selectedTags, newOrderBy, direction, false)
+    refetch({ ...filters, orderBy: newOrderBy }, false)
     updateParams({
       orderBy:
         newOrderBy === OrderBy.views ? "views" : null,
@@ -164,7 +232,7 @@ export function ArticlesSection() {
   function handleDirectionChange(value: string) {
     const newDirection = value as SortDirection
     setDirection(newDirection)
-    refetch(selectedTags, orderBy, newDirection, false)
+    refetch({ ...filters, direction: newDirection }, false)
     updateParams({
       direction: newDirection === "asc" ? "asc" : null,
       page: null,
@@ -280,6 +348,21 @@ export function ArticlesSection() {
               : "All topics"
           }
         />
+        {isAdmin && (
+          <MultiSelect
+            options={articleStatuses}
+            selected={
+              sameArticleStatuses(
+                statuses,
+                defaultArticleStatuses,
+              )
+                ? []
+                : statuses
+            }
+            onChange={handleStatusesChange}
+            placeholder="published"
+          />
+        )}
       </Modal>
       <div className="flex w-full flex-col gap-3">
         {visibleArticles.length === 0 && (

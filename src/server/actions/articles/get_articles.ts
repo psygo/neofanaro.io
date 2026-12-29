@@ -11,6 +11,7 @@ import {
 
 import {
   ArticleFromDb,
+  ArticleStatus,
   ArticleWithVotes,
   OrderBy,
   SortDirection,
@@ -46,23 +47,22 @@ export async function get_article(path: string) {
 
 export async function get_articles(
   orderBy: OrderBy = OrderBy.date,
-  includeDrafts: boolean | "only" = false,
+  statuses: ArticleStatus[] = ["published"],
   tags?: string[],
   direction: SortDirection = "desc",
 ): Promise<ArticleWithVotes[] | undefined> {
   try {
-    // "hidden" articles never show up in a listing, regardless of
-    // includeDrafts — they're only reachable by someone visiting their
-    // path directly.
-    const draftCondition =
-      includeDrafts === "only"
-        ? eq(articlesTable.status, "draft")
-        : includeDrafts
-          ? inArray(articlesTable.status, [
-              "published",
-              "draft",
-            ])
-          : eq(articlesTable.status, "published")
+    // Only a moderator can list anything but published articles; a
+    // hidden one is otherwise reachable only by visiting its path.
+    const player = await getCurrentPlayer()
+    const allowedStatuses =
+      player?.moderator && statuses.length > 0
+        ? statuses
+        : ["published" as const]
+    const draftCondition = inArray(
+      articlesTable.status,
+      allowedStatuses,
+    )
 
     const tagCondition =
       tags && tags.length > 0
@@ -72,8 +72,6 @@ export async function get_articles(
     const condition = tagCondition
       ? and(draftCondition, tagCondition)
       : draftCondition
-
-    const player = await getCurrentPlayer()
 
     const sortColumn =
       orderBy === OrderBy.date

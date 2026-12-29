@@ -1,5 +1,6 @@
 export * from "./array"
 export * from "./articleSearch"
+export * from "./articleStatus"
 export * from "./countries"
 export * from "./formatDate"
 export * from "./gameResult"
