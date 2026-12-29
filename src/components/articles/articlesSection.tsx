@@ -47,16 +47,11 @@ function tagsFromUrl(searchParams: URLSearchParams) {
   return raw ? raw.split(",").filter(Boolean) : []
 }
 
-function statusesFromUrl(
-  searchParams: URLSearchParams,
-  isAdmin: boolean,
-) {
-  return isAdmin
-    ? articleStatusesFromParams(
-        searchParams.get("status"),
-        searchParams.get("draft"),
-      )
-    : defaultArticleStatuses
+function statusesFromUrl(searchParams: URLSearchParams) {
+  return articleStatusesFromParams(
+    searchParams.get("status"),
+    searchParams.get("draft"),
+  )
 }
 
 function orderByFromUrl(searchParams: URLSearchParams) {
@@ -101,7 +96,7 @@ export function ArticlesSection({
     string[]
   >(() => tagsFromUrl(searchParams))
   const [statuses, setStatuses] = useState<ArticleStatus[]>(
-    () => statusesFromUrl(searchParams, isAdmin),
+    () => statusesFromUrl(searchParams),
   )
   const [orderBy, setOrderBy] = useState(() =>
     orderByFromUrl(searchParams),

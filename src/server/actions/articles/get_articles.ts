@@ -17,6 +17,8 @@ import {
   SortDirection,
 } from "@types"
 
+import { defaultArticleStatuses } from "@utils"
+
 import { getCurrentPlayer } from "@server/auth/session"
 import { getSeriesByArticleIds } from "@server/utils/articleSeries"
 import { db, articlesTable, articleVotesTable } from "@db"
@@ -52,13 +54,14 @@ export async function get_articles(
   direction: SortDirection = "desc",
 ): Promise<ArticleWithVotes[] | undefined> {
   try {
-    // Only a moderator can list anything but published articles; a
-    // hidden one is otherwise reachable only by visiting its path.
+    // Drafts are open to anyone through the URL; a hidden article
+    // is listed only for a moderator.
     const player = await getCurrentPlayer()
+    const visible = player?.moderator
+      ? statuses
+      : statuses.filter((status) => status !== "hidden")
     const allowedStatuses =
-      player?.moderator && statuses.length > 0
-        ? statuses
-        : ["published" as const]
+      visible.length > 0 ? visible : defaultArticleStatuses
     const draftCondition = inArray(
       articlesTable.status,
       allowedStatuses,
