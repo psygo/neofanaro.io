@@ -27,7 +27,7 @@ export function Store() {
 
   return (
     <section className="flex flex-col gap-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {products.map((product) => (
           <ProductCard
             key={product.id}
@@ -68,7 +68,7 @@ function ProductCard({
             src={thumbnail.src}
             alt={thumbnail.alt}
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-contain"
           />
         )}
