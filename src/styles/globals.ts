@@ -123,7 +123,7 @@ const interactiveSurface =
 
 export const containerOutline = `border px-4 pt-3 pb-3.5 ${interactiveSurface}`
 
-export const cardDecoration = `border-2 px-6 pt-3 pb-3.5 shadow-md hover:shadow-xl ${interactiveSurface}`
+export const cardDecoration = `border-2 px-4.5 pt-3 pb-3.5 shadow-md hover:shadow-xl ${interactiveSurface}`
 
 export type ArticleCategoryKey =
   | "baduk"
