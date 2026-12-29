@@ -468,16 +468,17 @@ html.theme-glass {
   --article-max-width: 50rem;
 }
 
-/* The active-page pill: the theme's indigo highlight, tinted and
+/* The active pill of the nav and its sub navs: the theme's indigo highlight, tinted and
    edged like a selected control. */
-.theme-glass .glass-nav-pill {
+.theme-glass .glass-pill {
   background: var(--glass-hi);
   border: 1px solid var(--glass-hi-border);
 }
 
-/* Nav hover paints a fainter version of the active-page pill. Once a
+/* Nav (and sub nav) hover paints a fainter version of the active pill. Once a
    link is clicked the hover steps aside, so the sliding pill never
    overlaps it. */
+.theme-glass .glass-pill-hover:hover,
 .theme-glass .glass-nav li:not(:has(a, button)):hover,
 .theme-glass .glass-nav li > a:hover,
 .theme-glass .glass-nav li > button:hover {

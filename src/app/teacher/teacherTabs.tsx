@@ -43,7 +43,7 @@ export function TeacherTabs() {
       className="glass:glass-surface glass:ring-0 relative mx-auto flex w-50 gap-2 rounded-full bg-slate-100 p-1.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"
     >
       <div
-        className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-0.625rem)] rounded-full bg-slate-950/5 transition-transform delay-150 duration-300 ease-out dark:bg-white/10"
+        className="glass-pill absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-0.625rem)] rounded-full bg-slate-950/5 transition-transform delay-150 duration-300 ease-out dark:bg-white/10"
         style={{
           transform: `translateX(calc(${activeIndex} * (100% + 0.5rem)))`,
         }}
@@ -52,7 +52,7 @@ export function TeacherTabs() {
         <LangLink
           key={tab.href}
           href={tab.href}
-          className={`relative z-10 flex-1 rounded-full px-2 py-1.5 text-center text-sm font-semibold text-slate-700 transition duration-300 dark:text-slate-300 ${i === activeIndex || navigating ? "" : "hover:bg-slate-950/5 dark:hover:bg-white/10"}`}
+          className={`relative z-10 flex-1 rounded-full px-2 py-1.5 text-center text-sm font-semibold text-slate-700 transition duration-300 dark:text-slate-300 ${i === activeIndex || navigating ? "" : "glass-pill-hover hover:bg-slate-950/5 dark:hover:bg-white/10"}`}
         >
           {lang === "pt" ? tab.label.pt : tab.label.en}
         </LangLink>

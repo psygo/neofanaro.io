@@ -116,7 +116,7 @@ export function Nav({ player }: NavProps) {
       >
         <span
           aria-hidden="true"
-          className={`glass:block glass-nav-pill pointer-events-none absolute top-0 hidden rounded-full ${animate ? "transition-[left,width,opacity] delay-150 duration-400 ease-[cubic-bezier(.22,1,.36,1)]" : ""}`}
+          className={`glass:block glass-pill pointer-events-none absolute top-0 hidden rounded-full ${animate ? "transition-[left,width,opacity] delay-150 duration-400 ease-[cubic-bezier(.22,1,.36,1)]" : ""}`}
           style={{
             left: box?.left ?? 0,
             width: box?.width ?? 0,
