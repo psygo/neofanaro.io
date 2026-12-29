@@ -134,7 +134,6 @@ export type GoViewerResolvedTheme = {
   blackStoneImage?: string
   blackStoneColor?: string
   blackStoneFill?: string
-  blackStoneBorderColor?: string
   whiteStoneImage?: string
   whiteStoneColor?: string
   whiteStoneFill?: string
@@ -261,10 +260,7 @@ function resolveBlackStone(
   siteTheme: SiteTheme,
 ): Pick<
   GoViewerResolvedTheme,
-  | "blackStoneImage"
-  | "blackStoneColor"
-  | "blackStoneFill"
-  | "blackStoneBorderColor"
+  "blackStoneImage" | "blackStoneColor" | "blackStoneFill"
 > {
   if (preference === "auto")
     return siteTheme === "light"

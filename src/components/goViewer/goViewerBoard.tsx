@@ -368,7 +368,7 @@ export function GoViewerBoard({
   whiteStoneImage: whiteStoneImageProp,
   blackStoneColor: blackStoneColorProp,
   whiteStoneColor: whiteStoneColorProp,
-  blackStoneBorderColor: blackStoneBorderColorProp,
+  blackStoneBorderColor,
   whiteStoneBorderColor: whiteStoneBorderColorProp,
   hideLinesBetweenStones = true,
   backgroundImage: backgroundImageProp,
@@ -409,9 +409,6 @@ export function GoViewerBoard({
     whiteStoneColorProp ??
     preferenceTheme.whiteStoneColor ??
     defaultWhiteStoneColor
-  const blackStoneBorder =
-    blackStoneBorderColorProp ??
-    preferenceTheme.blackStoneBorderColor
   const blackStoneFill =
     blackStoneColorProp ?? preferenceTheme.blackStoneFill
   const whiteStoneFill =
@@ -1019,8 +1016,10 @@ export function GoViewerBoard({
                       fill={
                         blackStoneFill ?? blackStoneColor
                       }
-                      stroke={blackStoneBorder}
-                      strokeWidth={blackStoneBorder ? 1 : 0}
+                      stroke={blackStoneBorderColor}
+                      strokeWidth={
+                        blackStoneBorderColor ? 1 : 0
+                      }
                     />
                   ))}
                 {displayStone === "W" &&
