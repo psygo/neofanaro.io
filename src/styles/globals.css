@@ -209,6 +209,7 @@
    area past short pages match the backdrop. */
 html.theme-glass {
   background-color: var(--glass-bg);
+  scrollbar-gutter: stable;
 }
 
 .theme-glass body {
