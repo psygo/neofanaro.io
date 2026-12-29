@@ -13,10 +13,10 @@ export function ArticleCardToggle() {
       type="button"
       onClick={toggleCard}
       aria-pressed={showCard}
-      className={`glass:flex mt-1 hidden w-fit cursor-pointer items-center gap-1.5 rounded-full px-2 py-0.5 text-sm transition duration-300 ${
+      className={`glass:flex mt-1 hidden w-fit cursor-pointer items-center gap-1.5 rounded-2xl border border-(--glass-chip-border) px-2 py-0.5 text-xs font-semibold transition duration-300 ${
         showCard
-          ? "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
-          : "text-slate-500 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800"
+          ? "bg-(--glass-chip) text-(--glass-body)"
+          : "text-slate-500 hover:bg-(--glass-chip) dark:text-slate-400"
       }`}
     >
       <svg
