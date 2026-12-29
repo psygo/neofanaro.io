@@ -469,25 +469,26 @@ html.theme-glass {
   --article-max-width: 50rem;
 }
 
-/* The active pill of the nav and its sub navs: the theme's indigo highlight, tinted and
-   edged like a selected control. */
-.theme-glass .glass-pill {
-  background: var(--glass-hi);
-  border: 1px solid transparent;
+/* The bars holding the pills are as thick-edged as the article cards. */
+.theme-glass .glass-track {
+  border-width: 2px;
 }
 
-/* Nav (and sub nav) hover paints a fainter version of the active pill. Once a
-   link is clicked the hover steps aside, so the sliding pill never
-   overlaps it. */
+/* The active pill of the nav and its sub navs: a tag chip, like the
+   topics on the article cards. */
+.theme-glass .glass-pill {
+  background: var(--glass-chip);
+  border: 1px solid var(--glass-chip-border);
+}
+
+/* Nav (and sub nav) hover paints the chip fill alone. Once a link is
+   clicked the hover steps aside, so the sliding pill never overlaps
+   it. */
 .theme-glass .glass-pill-hover:hover,
 .theme-glass .glass-nav li:not(:has(a, button)):hover,
 .theme-glass .glass-nav li > a:hover,
 .theme-glass .glass-nav li > button:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--glass-hi) 55%,
-    transparent
-  );
+  background-color: var(--glass-chip);
 }
 
 .theme-glass
