@@ -38,7 +38,6 @@
 - Arrogance vs Confidence
   - Zlatan
 - The Next Level: Hidden Sente
-- [When Pokemon Meets Go - igo9x9](https://igo9x9.github.io/sikatsu/?fbclid=IwZXh0bgNhZW0CMTEAAR25eianS882sdLzwENkpSJuYJxtONL7IR2elfehZkUJKNGV1HqLsQVM8hM_aem_ZmFrZWR1bW15MTZieXRlcw)
 - [Double Elephant's Jump](https://youtu.be/B90PL_TuWPo?t=418)
 - Tips for Crawling on the Second Line
   - 5 on the second line creates an eye.
@@ -54,7 +53,6 @@
     - If improvement is non-linear (typically sigma curves), then that implies jumps.
     - Since improving in Go is ultimately reaching for excellence, and we also need jumps, that means we will need experiences which push us through hard and abruptly.
     - That's why getting push-backs from teachers and friends on lackluster patterns we play is so essential.
-- [Tewari Delight #1](https://youtu.be/c3GU2td0To8)
 
 ### Edits
 
