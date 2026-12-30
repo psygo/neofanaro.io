@@ -71,7 +71,7 @@ export function Punigo({ article }: ArticleProps) {
             internal
             href="https://psygo.github.io/fanaro.io/articles/revisao_no_seongho/revisao_no_seongho.html"
           >
-            old post from 2017
+            old post from 2018
           </ArticleLink>{" "}
           about a Go school in Korea, I showed how these
           alternative, animated, colorful ways of playing
