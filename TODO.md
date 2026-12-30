@@ -20,6 +20,7 @@
 - Relacionamento com o Go é análogo a relacionamento com namorada.
   - O jeito com que eu lidava era tóxico, ficando por uns meses e depois desistindo por um tempo.
   - Se obrigar a jogar é uma maneira de ter um pouco de chateacao agora para diversao no futuro.
+  - Pep Guardiola e o técnico de LPO.
 
 - How long the article read takes (on the article card and page)
 - Add a "Highlighted" or "Featured" articles section.

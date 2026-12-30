@@ -68,7 +68,7 @@ export function ResizableMedia({
         onPointerUp={() => (drag.current = null)}
         onPointerCancel={() => (drag.current = null)}
         onDoubleClick={() => setWidth(defaultWidth)}
-        className="not-prose pointer-fine:flex absolute inset-y-0 right-0 hidden w-4 cursor-ew-resize touch-none items-center justify-center"
+        className="not-prose absolute inset-y-0 right-0 hidden w-4 cursor-ew-resize touch-none items-center justify-center pointer-fine:flex"
       >
         <span className="h-12 w-1.5 rounded-full bg-slate-900/40 opacity-0 transition-opacity group-hover:opacity-100 dark:bg-white/50" />
       </button>

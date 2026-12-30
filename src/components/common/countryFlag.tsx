@@ -4,7 +4,9 @@ import * as Flags from "country-flag-icons/react/3x2"
 
 const flagComponents = Flags as unknown as Record<
   string,
-  ComponentType<SVGProps<SVGSVGElement> & { title?: string }>
+  ComponentType<
+    SVGProps<SVGSVGElement> & { title?: string }
+  >
 >
 
 type CountryFlagProps = {
@@ -23,5 +25,10 @@ export function CountryFlag({
   const Flag = flagComponents[countryCode]
   if (!Flag) return null
 
-  return <Flag className={className} title={title ?? undefined} />
+  return (
+    <Flag
+      className={className}
+      title={title ?? undefined}
+    />
+  )
 }

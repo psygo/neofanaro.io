@@ -20,9 +20,13 @@ export async function update_profile_details(
     return { errorCode: "not_signed_in" }
   }
 
-  const country = String(formData.get("country") || "").trim()
+  const country = String(
+    formData.get("country") || "",
+  ).trim()
   const nick = String(formData.get("nick") || "").trim()
-  const ogsLink = String(formData.get("ogsLink") || "").trim()
+  const ogsLink = String(
+    formData.get("ogsLink") || "",
+  ).trim()
 
   await db
     .update(players)

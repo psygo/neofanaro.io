@@ -34,8 +34,13 @@ export const countries: Country[] = countryCodes
     namePt: tryDisplayName(ptNames, code),
   }))
   .filter(
-    (country): country is { code: string; nameEn: string; namePt: string | null } =>
-      country.nameEn !== null,
+    (
+      country,
+    ): country is {
+      code: string
+      nameEn: string
+      namePt: string | null
+    } => country.nameEn !== null,
   )
   .map((country) => ({
     code: country.code,
