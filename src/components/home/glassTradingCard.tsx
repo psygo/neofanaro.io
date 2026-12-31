@@ -140,7 +140,7 @@ export function GlassTradingCard({
 
   return (
     <div
-      className={`${skipIntro ? "" : "glass-card-fade-in"} mx-auto w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96`}
+      className={`${skipIntro ? "" : "glass-card-fade-in"} w-full max-w-80 flex-[0_0_auto] max-sm:[zoom:0.85] sm:w-80 xl:w-96 xl:max-w-96`}
     >
       <div
         className="glass-motion"

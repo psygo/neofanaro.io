@@ -55,7 +55,7 @@ export function GlassHero() {
 
   return (
     <section className="glass:flex hidden min-h-[calc(100svh-9.625rem)] flex-wrap content-center items-center justify-center gap-14">
-      <div className="flex max-w-172 min-w-0 flex-[1_1_480px] flex-col gap-6 max-[919px]:items-center max-[919px]:text-center">
+      <div className="flex max-w-140 min-w-0 flex-[1_1_480px] flex-col gap-6 max-[919px]:items-center max-[919px]:text-center">
         <h1
           className={`${dropIn} text-5xl leading-none font-bold tracking-[-.03em] sm:text-7xl`}
         >
@@ -64,7 +64,7 @@ export function GlassHero() {
           </span>
         </h1>
         <p
-          className={`${dropIn} max-w-140 text-lg leading-relaxed text-(--glass-body) sm:text-xl`}
+          className={`${dropIn} text-lg leading-relaxed text-(--glass-body) sm:text-xl`}
           style={{ "--delay": "2.4s" } as CSSProperties}
         >
           {pt
